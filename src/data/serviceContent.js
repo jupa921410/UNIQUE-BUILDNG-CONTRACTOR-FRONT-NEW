@@ -1,6 +1,6 @@
 export const serviceContent = [
   {
-    id: 'condo-renovations', title: 'Condo Renovations', subtitle: 'Thoughtful updates for condo living',
+    id: 'condo-renovations', title: 'Condo Renovations', h1: 'Condo Renovations in Tampa Bay, FL', subtitle: 'Thoughtful updates for condo living',
     desc: 'Condo renovations in Tampa Bay, FL, including kitchens, bathrooms and flooring. Coordinate building access, association requirements and finishes with our team.',
     fullDesc: 'A condo renovation begins with the unit and the building around it. We review your goals, existing layout, building rules and material selections before defining the work.\n\nOur team coordinates kitchen, bathroom and flooring improvements, including delivery access, shared-space protection, trade scheduling and applicable permit requirements. Building management and association approvals are addressed as part of project planning.',
     tags: ['Condo Kitchens', 'Bathrooms', 'Flooring', 'Building Coordination'],
@@ -8,7 +8,7 @@ export const serviceContent = [
   },
   {
     id: 'new-construction',
-    title: 'New Construction',
+    title: 'New Construction', h1: 'New Home Construction in Tampa Bay, FL',
     subtitle: 'Built from the ground up',
     desc: 'Complete project management from foundation to finish. We coordinate permits, inspections, and all aspects of building your dream home in compliance with Florida regulations.',
     fullDesc: `Building a new home is one of life's most significant milestones, a journey of turning a vision into a tangible reality. At Unique Building Contractors, we ensure this journey is as seamless as the final result. From the initial groundbreaking to the final architectural details, we manage every phase with meticulous attention to detail and unwavering commitment to quality.
@@ -31,7 +31,7 @@ We believe that a custom home should reflect the personality of its owner. That'
     title: 'Remodeling',
     subtitle: 'Renovate & renew',
     seoTitle: 'Licensed Remodeling Contractor in Clearwater & Tampa Bay',
-    h1: 'Home Remodeling Contractor in Clearwater & Tampa Bay',
+    h1: 'Home Remodeling in Tampa Bay, FL',
     metaDesc: 'Whole-home and interior remodeling by a Florida-licensed contractor (CBC1268844). Permits, trades and inspections handled in Clearwater and Tampa Bay.',
     desc: 'Transform your existing space with full-scale renovations. From storm damage repairs to complete interior overhauls, we bring fresh life to every room.',
     fullDesc: `Remodeling is about more than just changing a space; it's about reimagining how you live. Whether you're looking to modernize an aging property or repair damage from the elements, our remodeling services offer the perfect blend of structural integrity and aesthetic excellence. We specialize in turning outdated houses into contemporary homes that reflect today's lifestyles.
@@ -54,7 +54,7 @@ From high-end interior finishes and sophisticated lighting designs to complete k
     title: 'Additions',
     subtitle: 'Expand your space',
     seoTitle: 'Home Addition Contractors in Tampa & Clearwater, FL',
-    h1: 'Home Additions in Tampa & Clearwater, FL',
+    h1: 'Home Additions in Tampa Bay, FL',
     metaDesc: 'Licensed home addition contractor in Tampa, Clearwater and Tampa Bay: room and primary-suite additions, in-law suites, garage conversions. Permits handled.',
     desc: "Add square footage and functionality with expertly crafted home additions. New rooms, expanded living areas, and garage conversions designed to match your home's style.",
     fullDesc: `When your home no longer fits your lifestyle, you don't necessarily need to move. Our home addition services allow you to grow your living area while significantly increasing your property value. We specialize in creating expansions that feel like a natural, intentional extension of your original architecture, rather than an afterthought.
@@ -128,7 +128,7 @@ From there, Unique Building Contractors manages the project as the Florida Certi
 
   {
     id: 'flooring',
-    title: 'Flooring',
+    title: 'Flooring', h1: 'Flooring Installation in Tampa Bay, FL',
     subtitle: 'Premium surfaces',
     desc: 'Expert installation of hardwood, tile, luxury vinyl, and stone flooring. Precision cuts and flawless finishes that define every room\'s character.',
     fullDesc: `The right flooring is the foundation of your home's aesthetic, setting the tone for every room and providing the tactile surface you interact with most. We provide expert installation of high-durability, premium materials that provide both comfort and lasting beauty, from the timeless warmth of hardwood to the sleek sophistication of large-format tile.
@@ -149,7 +149,7 @@ Whether you choose solid or engineered hardwood, luxury vinyl plank (LVP), or na
 
   {
     id: 'projectmanagement',
-    title: 'Construction Management Services',
+    title: 'Construction Management Services', h1: 'Construction Management in Tampa Bay, FL',
     subtitle: 'Professional Oversight',
     desc: 'Streamlined planning, coordination, and execution for seamless project delivery from concept to completion.',
     fullDesc: `Effective project management is the backbone of any successful construction endeavor. Our management services provide professional oversight that ensures your project stays on schedule, within budget, and adheres to the highest quality standards. We act as your advocate, coordinating every moving part of the construction process so you don't have to.

@@ -20,10 +20,10 @@ export const BUSINESS_INFO = {
   longitude: -82.695,
   license: 'CBC1268844',
   hours: [
-    { days: 'Monday – Friday', time: '8:00 AM – 4:00 PM' },
+    { days: 'Monday – Friday', time: '8:00 a.m.–4:00 p.m.' },
     { days: 'Saturday – Sunday', time: 'Closed' },
   ],
-  hoursText: 'Monday–Friday 8:00 AM–4:00 PM · Saturday & Sunday closed',
+  hoursText: 'Monday–Friday 8:00 a.m.–4:00 p.m. · Saturday & Sunday closed',
 };
 
 export const businessSchema = {
@@ -50,7 +50,7 @@ export const businessSchema = {
     'https://www.tiktok.com/@uniquebuildingcontractor',
   ],
   hasMap: 'https://www.google.com/maps/place/Unique+Building+Contractors+llc/data=!4m2!3m1!1s0x0:0x9f23fe4a466eb85a',
-  // Office hours confirmed by the owner (Nov 2026): Mon–Fri 8 AM–4 PM, closed weekends.
+  // Office hours confirmed by the owner (Nov 2026): Mon–Fri 8:00 a.m.–4:00 p.m., closed weekends.
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:00' },
   ],

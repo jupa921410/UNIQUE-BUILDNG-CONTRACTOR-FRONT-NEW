@@ -17,17 +17,27 @@ DirectorySlash Off
   RewriteRule ^portfolio/bathroom-remodel/?$ /portfolio/bathroom-remodel-st-petersburg-fl [R=301,L]
   RewriteRule ^portfolio/remodeling-project/?$ /portfolio/remodeling-project-clearwater-beach-fl [R=301,L]
   RewriteRule ^portfolio/complete-bathroom-remodeling/?$ /portfolio/complete-bathroom-remodeling-zephyrhills-fl [R=301,L]
+  RewriteRule ^portfolio/3/?$ /portfolio [R=301,L]
+  RewriteRule ^portfolio/new-home/?$ /portfolio/new-house [R=301,L]
+  RewriteRule ^portfolio/new-construction-3/?$ /portfolio/new-construction [R=301,L]
+  RewriteRule ^portfolio/bathroom-remodeling-project-completed/?$ /portfolio/complete-bathroom-remodeling-zephyrhills-fl [R=301,L]
 
-  # 0. Canonical host: send the bare domain to https://www so Google only
-  #    indexes one version of every URL (Search Console was counting both).
+  # 0. Canonical URL in one hop: https://www.uniquebuildingcontractors.com/...
+  #    Bare domain (http or https) goes to https://www.
   RewriteCond %{HTTP_HOST} ^uniquebuildingcontractors\.com$ [NC]
   RewriteRule ^(.*)$ https://www.uniquebuildingcontractors.com/$1 [R=301,L]
 
-  # 0b. http -> https. Only fires when the proxy/CDN explicitly reports plain
-  #     http, so it cannot loop behind Hostinger's CDN. Also enable "Force
-  #     HTTPS" in hPanel (http:// currently answers 500 before reaching here).
+  #    www over plain http, only when the proxy/CDN reports http (avoids
+  #    loops). Also enable "Force HTTPS" in hPanel — http can 500 before
+  #    Apache sees these rules.
+  RewriteCond %{HTTP_HOST} ^www\.uniquebuildingcontractors\.com$ [NC]
   RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
   RewriteRule ^(.*)$ https://www.uniquebuildingcontractors.com/$1 [R=301,L]
+
+  # 0c. Strip trailing slashes (except the site root). Skip real files so
+  #     /assets/... and /portfolio-sitemap.php are not redirected.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)/$ https://www.uniquebuildingcontractors.com/$1 [R=301,L]
 
   # The home route is valid even before mod_dir resolves DirectoryIndex.
   RewriteRule ^$ /index.html [L]

@@ -49,8 +49,7 @@ export function serviceHtml(template, service, siteUrl) {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Services' },
-        { '@type': 'ListItem', position: 3, name: service.title, item: canonical },
+        { '@type': 'ListItem', position: 2, name: service.title, item: canonical },
       ],
     },
   ];

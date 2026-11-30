@@ -56,7 +56,7 @@ export default function ServicePage() {
         schema={[
           serviceSchema(service),
           { '@context': 'https://schema.org', '@type': 'WebPage', name: service.h1 || pageTitle, url: `${SITE_URL}/services/${service.id}`, about: { '@id': `${SITE_URL}/#business` } },
-          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services' }, { name: service.title, path: `/services/${service.id}` }]),
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: service.title, path: `/services/${service.id}` }]),
           faqSchema(seo.faqs),
         ]}
       />

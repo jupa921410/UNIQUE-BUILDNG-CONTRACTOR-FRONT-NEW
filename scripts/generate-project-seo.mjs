@@ -1,4 +1,4 @@
-import { normalizeProject, legacyPortfolioRoutes } from '../src/data/portfolioRoutes.js';
+import { normalizeProject, legacyPortfolioRoutes, retiredPortfolioRedirects } from '../src/data/portfolioRoutes.js';
 import { projectArea, projectBlocks, projectCity, projectImageAlt, projectMetaDescription, projectService, projectsForArea, relatedProjects } from '../src/data/projectContent.js';
 import { finalizeSeo } from './finalize-seo.mjs';
 import { writePrerenderedPages } from './prerender-pages.mjs';
@@ -81,7 +81,8 @@ function projectHtml(template, project, projects) {
   const canonical = `${siteUrl}${path}`;
   const description = projectMetaDescription(project);
   const location = plainText(project.location);
-  const title = `${plainText(project.title)}${location ? ` — ${location}` : ''} | Unique Building Contractors`;
+  const titleCity = projectCity(project);
+  const title = `${plainText(project.title)}${titleCity ? ` — ${titleCity}, FL` : ''} | Unique Building Contractors`;
   const images = (project.images || []).filter(item => item.url && ['image', 'image_360'].includes(item.media_type));
   const primaryImage = images.find(item => item.is_primary)?.url || images[0]?.url || `${siteUrl}/meta.jpg`;
   const schemas = [
@@ -291,9 +292,32 @@ console.log(`Generated SEO HTML for ${projects.length} published projects and si
 
 await finalizeSeo(dist);
 
+// Keep <title> (and og/twitter titles) within ~70 chars by dropping the brand
+// suffix when it would make the title too long.
+async function capLongTitles(dir) {
+  const { readdir } = await import('node:fs/promises');
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) { if (!['assets', 'media', '.vite'].includes(entry.name)) await capLongTitles(full); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    const html = await readFile(full, 'utf8');
+    const current = html.match(/<title>([^<]*)<\/title>/)?.[1];
+    if (!current) continue;
+    const decoded = current.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+    const suffix = ' | Unique Building Contractors';
+    if (decoded.length <= 70 || !current.endsWith(suffix)) continue;
+    const short = current.slice(0, -suffix.length);
+    await writeFile(full, html.split(current).join(short), 'utf8');
+  }
+}
+await capLongTitles(dist);
+
 // Redirect old project links before resolving prerendered files or the 404 rule.
 const htaccessPath = join(dist, '.htaccess');
 let htaccess = await readFile(htaccessPath, 'utf8');
-const redirects = Object.entries(legacyPortfolioRoutes).map(([from, to]) => `  RewriteRule ^portfolio/${from}/?$ /portfolio/${to} [R=301,L]`).join('\n');
+const redirects = [
+  ...Object.entries(legacyPortfolioRoutes).map(([from, to]) => `  RewriteRule ^portfolio/${from}/?$ /portfolio/${to} [R=301,L]`),
+  ...Object.entries(retiredPortfolioRedirects).map(([from, to]) => `  RewriteRule ^portfolio/${from}/?$ ${to} [R=301,L]`),
+].join('\n');
 htaccess = htaccess.replace('  RewriteBase /', '  RewriteBase /\n' + redirects);
 await writeFile(htaccessPath, htaccess);

@@ -44,7 +44,8 @@ export default function SEO({
   const description = metaDescription(pageDescriptions[cleanPath] || rawDescription);
   const canonical = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath.replace(/\/$/, '')}`;
   // exactTitle: the page supplies a complete, length-tuned <title> (no brand suffix).
-  const fullTitle = exactTitle || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const branded = `${title} | ${SITE_NAME}`;
+  const fullTitle = exactTitle || title.includes(SITE_NAME) || branded.length > 70 ? title : branded;
   const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
   const previewKey = cleanPath === '/' ? 'home' : cleanPath.replace(/^\/|\/$/g, '').replace(/[^a-z0-9-]/gi, '-');
   const resolvedImage = image || `${SITE_URL}/previews/${previewKey}.jpg`;

@@ -6,6 +6,14 @@ const projectCities = {
 };
 
 export const legacyPortfolioRoutes = Object.fromEntries(Object.entries(projectCities).map(([slug, city]) => [slug, `${slug}-${city}`]));
+
+// Retired portfolio URLs that still 404 in Search Console (destination paths).
+export const retiredPortfolioRedirects = {
+  'new-home': '/portfolio/new-house',
+  '3': '/portfolio',
+  'new-construction-3': '/portfolio/new-construction',
+  'bathroom-remodeling-project-completed': '/portfolio/complete-bathroom-remodeling-zephyrhills-fl',
+};
 export function portfolioSlug(slug) {
   return legacyPortfolioRoutes[slug] || slug;
 }

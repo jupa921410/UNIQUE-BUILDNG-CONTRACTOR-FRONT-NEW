@@ -135,7 +135,7 @@ export default function Contact({ showSmsConsent = false }) {
                 </div>
                 <div className="contact-card-content">
                   <div className="contact-card-label">Office Hours</div>
-                  <div className="contact-card-value">Mon–Fri 8:00 AM–4:00 PM<br />Sat–Sun Closed</div>
+                  <div className="contact-card-value">Mon–Fri 8:00 a.m.–4:00 p.m.<br />Sat–Sun Closed</div>
                 </div>
               </div>
 
