@@ -3,7 +3,21 @@ import { PHASE1_CITIES } from './serviceAreasData.js';
 export const confirmedServiceAreas = PHASE1_CITIES.map(({ city }) => city);
 
 export const serviceSeoData = {
+  'bathroom-remodeling-tampa-bay': {
+    intro: 'Bring photos of the existing bathroom and tell us which fixtures you want to keep. Those details help us plan the scope and prepare an estimate.',
+    projects: [
+      { to: '/portfolio/bathroom-remodel-st-petersburg-fl', label: 'Bathroom remodel in St. Petersburg' },
+      { to: '/portfolio/complete-bathroom-remodeling-zephyrhills-fl', label: 'Complete bathroom renovation in Zephyrhills' },
+    ],
+    faqs: [{ question: 'Can I keep my existing bathroom layout?', answer: 'Yes. Keeping fixture locations can simplify the scope. We review existing conditions and your priorities before preparing an estimate.' }],
+  },
+  'kitchen-remodeling-tampa-bay': {
+    intro: 'Bring your appliance wish list, storage priorities and photos of the existing kitchen so we can review layout options together.',
+    projects: [{ to: '/portfolio/apartment-renovation', label: 'Apartment renovation portfolio' }],
+    faqs: [{ question: 'When should I choose my appliances?', answer: 'Confirm sizes and utility requirements during planning so the cabinetry, counters and trade work can accommodate them.' }],
+  },
   'condo-renovations': {
+    projects: [{ to: '/portfolio/complete-unit-remodel', label: 'Complete unit remodel portfolio' }],
     intro: 'Condo renovations require a clear scope for the unit and coordination with the wider building. We plan finishes, access, protection and trade work together.',
     faqs: [
       { question: 'Do you coordinate condo building requirements?', answer: 'We review association requirements, construction hours, delivery access and shared-space protection during planning.' },

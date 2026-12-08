@@ -16,7 +16,10 @@ export function contactFaqHtml(template, path, siteUrl) {
     html = html.replace(new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`, 'i'), `<meta ${attribute}="${key}" content="${escape(value)}" />`);
   }
   const schema = isFaq
-    ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
+    ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+      { '@type': 'ListItem', position: 2, name: title, item: url },
+    ] }
     : { '@context': 'https://schema.org', '@type': 'ContactPage', name: title, url, about: { '@id': `${siteUrl}/#business` } };
   const content = isFaq
     ? faqs.map(({ question, answer }) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('') + '<a href="/contact">Contact us</a>'

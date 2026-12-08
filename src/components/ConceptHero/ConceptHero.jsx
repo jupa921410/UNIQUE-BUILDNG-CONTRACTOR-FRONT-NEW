@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import defaultImage from '../../assets/redesign/interior.webp';
 import './ConceptHero.css';
 
-export default function ConceptHero({ title, description, label = 'Unique Building Contractors', image = defaultImage, imageAlt = 'Architectural concept of a custom home', cutout = false, cta = 'Discuss your project', to = '/#contact', children }) {
+export default function ConceptHero({ title, description, label = 'Unique Building Contractors', image = defaultImage, imageAlt = 'Architectural concept of a custom home', imageCaption = 'Architectural inspiration', cutout = false, cta = 'Discuss your project', to = '/#contact', children }) {
   return (
     <section className={`concept-hero ${cutout ? 'concept-cutout' : 'concept-interior'}`}>
       <div className="concept-inner">
@@ -19,7 +19,7 @@ export default function ConceptHero({ title, description, label = 'Unique Buildi
         </div>
         <div className="concept-art">
           <ResponsiveImage src={image} alt={imageAlt} fetchPriority="high" />
-          <span className="concept-image-caption">Architectural inspiration</span>
+          <span className="concept-image-caption">{imageCaption}</span>
         </div>
       </div>
     </section>

@@ -142,10 +142,10 @@ export function faqSchema(faqs) {
 
 /**
  * Generates composite JSON-LD array for a city landing page.
- * Includes: WebPage, BreadcrumbList, FAQPage.
+ * Includes WebPage and BreadcrumbList.
  * Does NOT fabricate a physical address per city — uses real areaServed only.
  */
-export function cityPageSchema({ city, state, slug, h1, faqs }) {
+export function cityPageSchema({ city, state, slug, h1 }) {
   const cityUrl = `${SITE_URL}/service-areas/${slug}`;
   return [
     {
@@ -163,6 +163,5 @@ export function cityPageSchema({ city, state, slug, h1, faqs }) {
       { name: 'Service Areas', path: '/service-areas' },
       { name: `${city}, ${state}`, path: `/service-areas/${slug}` },
     ]),
-    ...(faqs && faqs.length ? [faqSchema(faqs)] : []),
   ];
 }

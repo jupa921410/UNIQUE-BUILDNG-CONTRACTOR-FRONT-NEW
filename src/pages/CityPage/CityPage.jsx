@@ -98,7 +98,7 @@ export default function CityPage() {
         title={seoTitle}
         description={metaDescription}
         path={`/service-areas/${slug}`}
-        schema={cityPageSchema({ city, state, slug, h1, faqs })}
+        schema={cityPageSchema({ city, state, slug, h1 })}
       />
 
       {/* ── BREADCRUMB ──────────────────────────────────────────── */}
@@ -176,7 +176,7 @@ export default function CityPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Link to={`/services/${id}`} className="cp-service-card glass-card">
+                <Link to={`/services/${id === 'kitchens-bathrooms' ? (/bathroom/i.test(label) ? 'bathroom-remodeling-tampa-bay' : 'kitchen-remodeling-tampa-bay') : id}`} className="cp-service-card glass-card">
                   <CheckCircle2 size={22} className="text-green" />
                   <div>
                     <div className="cp-service-label">{label}</div>
@@ -244,7 +244,7 @@ export default function CityPage() {
                 </div>
                 {/* Filled at build time by scripts/generate-project-seo.mjs and at runtime from the API. */}
                 <ul className="cp-projects-list" data-city-projects="true">
-                  {projectsForArea(projects, slug).list.map(project => (
+                  {projectsForArea(projects, slug).local.slice(0, 3).map(project => (
                     <li key={project.slug}>
                       <Link to={`/portfolio/${project.slug}`}>
                         {project.title}{projectCity(project) ? ` — ${projectCity(project)}, FL` : ''}

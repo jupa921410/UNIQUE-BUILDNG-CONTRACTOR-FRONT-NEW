@@ -13,7 +13,7 @@ import condo from '../../assets/hero3.png';
 import flooring from '../../assets/flooring.png';
 import management from '../../assets/management.png';
 import './ServicePage.css';
-import SEO, { breadcrumbSchema, faqSchema, serviceSchema, SITE_URL } from '../../components/SEO/SEO';
+import SEO, { breadcrumbSchema, serviceSchema, SITE_URL } from '../../components/SEO/SEO';
 import { confirmedServiceAreas, serviceSeoData } from '../../data/serviceSeoData';
 import { PHASE1_CITIES } from '../../data/serviceAreasData';
 
@@ -57,10 +57,11 @@ export default function ServicePage() {
           serviceSchema(service),
           { '@context': 'https://schema.org', '@type': 'WebPage', name: service.h1 || pageTitle, url: `${SITE_URL}/services/${service.id}`, about: { '@id': `${SITE_URL}/#business` } },
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: service.title, path: `/services/${service.id}` }]),
-          faqSchema(seo.faqs),
         ]}
       />
-      <ConceptHero title={service.h1 || service.title} label={service.subtitle} description={service.desc} {...serviceHeroImages[id]} />
+      <ConceptHero title={service.h1 || service.title} label={service.subtitle} description={service.desc}
+        cta="Request a Remodeling Consultation" to="/contact"
+        {...(serviceHeroImages[id] || { image: service.image, imageAlt: service.title + ' project detail', imageCaption: 'From our project gallery' })} />
 
       <section className="service-details-section section">
         <div className="container">
@@ -80,7 +81,7 @@ export default function ServicePage() {
               </div>
               
               <div className="service-tags-group">
-                {service.tags.map(tag => (
+                {service.tags?.map(tag => (
                   <span key={tag} className="service-tag-large">{tag}</span>
                 ))}
               </div>
@@ -118,6 +119,7 @@ export default function ServicePage() {
             <p>Unique Building Contractors is a Florida Certified Building Contractor (CBC1268844) serving {confirmedServiceAreas.join(', ')} and surrounding Tampa Bay communities.</p>
             <div className="service-related-links" aria-label="Related services">
               {(seo.related || []).map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}
+              {seo.projects?.map(project => <Link key={project.to} to={project.to}>{project.label}</Link>)}
               <Link to="/portfolio">View related projects</Link>
               {servicesData.filter(item => item.id !== id).slice(0, 3).map(item => <Link key={item.id} to={`/services/${item.id}`}>{item.title}</Link>)}
             </div>

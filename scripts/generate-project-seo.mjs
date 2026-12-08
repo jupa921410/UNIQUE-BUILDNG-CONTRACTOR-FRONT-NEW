@@ -280,7 +280,7 @@ for (const area of PHASE1_CITIES) {
   const html = await readFile(file, 'utf8');
   const marker = /<ul([^>]*)data-city-projects="true"([^>]*)><\/ul>/;
   if (!marker.test(html)) throw new Error(`City page ${area.slug} is missing its project list marker`);
-  const items = projectsForArea(projects, area.slug).list.map(project => {
+  const items = projectsForArea(projects, area.slug).local.slice(0, 3).map(project => {
     const city = projectCity(project);
     return `<li><a href="/portfolio/${escapeHtml(project.slug)}">${escapeHtml(project.title + (city ? ` — ${city}, FL` : ''))}</a></li>`;
   }).join('');

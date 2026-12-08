@@ -39,13 +39,6 @@ export function serviceHtml(template, service, siteUrl) {
       serviceType: service.title,
     },
     {
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: seo.faqs.map(({ question, answer }) => ({
-        '@type': 'Question', name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-      })),
-    },
-    {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
@@ -63,11 +56,11 @@ export function serviceHtml(template, service, siteUrl) {
     '<h2>Frequently Asked Questions</h2>' + seo.faqs.map(({ question, answer }) =>
       '<details><summary>' + escapeHtml(question) + '</summary><p>' + escapeHtml(answer) + '</p></details>').join('') +
     '<nav aria-label="Related services">' +
-    (seo.related || []).map(item => '<a href="' + escapeHtml(item.to) + '">' + escapeHtml(item.label) + '</a>').join('') +
+    [...(seo.related || []), ...(seo.projects || [])].map(item => '<a href="' + escapeHtml(item.to) + '">' + escapeHtml(item.label) + '</a>').join('') +
     '<a href="/portfolio">View related projects</a>' +
     serviceContent.filter(item => item.id !== service.id).slice(0, 3).map(item =>
       '<a href="/services/' + escapeHtml(item.id) + '">' + escapeHtml(item.title) + '</a>').join('') + '</nav>' +
-    '<h2>Contact Unique Building Contractors</h2><a href="tel:+18135237828">(813) 523-7828</a> ' +
+    '<h2>Contact Unique Building Contractors</h2><a href="/contact">Request a Remodeling Consultation</a> <a href="tel:+18135237828">(813) 523-7828</a> ' +
     '<a href="mailto:sales@uniquebuildingcontractors.com">sales@uniquebuildingcontractors.com</a></article>';
   return html.replace('</head>', '<script id="ubc-service-schema" type="application/ld+json">' +
     JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>\n</head>')

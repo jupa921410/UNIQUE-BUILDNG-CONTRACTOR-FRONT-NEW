@@ -1,5 +1,5 @@
 export const pageDescriptions = {
-  '/': 'Florida-licensed general contractor (CBC1268844) for remodeling, kitchens, bathrooms, additions and new homes in Clearwater and Tampa Bay. Free estimates.',
+  '/': 'Plan a bathroom, kitchen, condo or whole-home remodel with Unique Building Contractors in Tampa Bay. Florida license CBC1268844.',
   '/aboutus': 'Meet the Unique Building Contractors team serving Tampa Bay, FL. Learn how we coordinate construction, remodeling, permits, finishes and project communication.',
   '/service-areas': 'Explore Tampa Bay communities served by Unique Building Contractors for kitchen, bathroom and home remodeling, condo renovations, flooring and home additions.',
   '/specialized': 'Explore specialized kitchen, bathroom and flooring renovations in Tampa Bay, FL. Plan finishes, layouts and coordinated construction with Unique Building Contractors.',

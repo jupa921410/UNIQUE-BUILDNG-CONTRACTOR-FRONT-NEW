@@ -4,6 +4,8 @@ const hero1 = projectPhotos.home, hero2 = projectPhotos.kitchen, hero3 = project
 import { serviceContent } from './serviceContent';
 
 const visuals = {
+  'bathroom-remodeling-tampa-bay': { icon: <Ruler size={48} />, image: projectPhotos.bathroom },
+  'kitchen-remodeling-tampa-bay': { icon: <Utensils size={48} />, image: projectPhotos.kitchen },
   'condo-renovations': { icon: <Ruler size={48} />, image: projectPhotos.living },
   'new-construction': { icon: <Home size={48} />, image: hero1 },
   remodeling: { icon: <Ruler size={48} />, image: projectPhotos.bathroom },

@@ -53,7 +53,8 @@ export function projectCity(project) {
 }
 
 const SERVICES = [
-  { test: /bath|kitchen|vanity|shower/i, path: '/services/kitchens-bathrooms', name: 'Kitchen & Bathroom Remodeling' },
+  { test: /kitchen/i, path: '/services/kitchen-remodeling-tampa-bay', name: 'Kitchen Remodeling' },
+  { test: /bath|vanity|shower/i, path: '/services/bathroom-remodeling-tampa-bay', name: 'Bathroom Remodeling' },
   { test: /addition/i, path: '/services/additions', name: 'Home Additions' },
   { test: /new construction|new home|ground up/i, path: '/services/new-construction', name: 'New Construction' },
   { test: /floor/i, path: '/services/flooring', name: 'Flooring Installation' },

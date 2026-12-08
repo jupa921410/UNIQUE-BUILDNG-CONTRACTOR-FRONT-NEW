@@ -3,6 +3,8 @@ import { blogPosts } from '../src/data/blogPosts.js';
 
 const CORE_LASTMOD = '2026-11-30';
 export const staticUrls = [
+  { path: '/services/bathroom-remodeling-tampa-bay' },
+  { path: '/services/kitchen-remodeling-tampa-bay' },
   { path: '/financing', lastmod: CORE_LASTMOD, changefreq: 'monthly', priority: '0.7' },
   { path: '/blog', lastmod: CORE_LASTMOD },
   ...blogPosts.map(post => ({ path: `/blog/${post.slug}`, lastmod: post.date })),

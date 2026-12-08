@@ -33,7 +33,7 @@ export default function Hero() {
     <div className="hero-horizon" aria-hidden="true" />
     <div className="architecture-copy">
       <span className="location-label"><MapPin size={14} /> {scene.name} in Tampa Bay</span>
-      <h1 key={`title-${current}`} className="hero-text-enter">{scene.title}</h1>
+      <h1 className="hero-text-enter">Home Remodeling and Construction in Tampa Bay</h1>
       <p key={`copy-${current}`} className="hero-text-enter hero-copy-enter">{scene.detail} A dedicated construction team to bring your ideas to life, down to the last detail.</p>
       <div className="architecture-actions"><Link to="/#contact" className="design-button gold">Start your project <ArrowUpRight size={19}/></Link><Link to="/portfolio" className="hero-work-link">Discover our work <ArrowUpRight size={18}/></Link></div>
     </div>

@@ -13,11 +13,12 @@ const DesignShowcase = lazy(() => import('../../components/DesignShowcase/Design
 const HomeServiceAreas = lazy(() => import('../../components/HomeServiceAreas/HomeServiceAreas'));
 const Contact = lazy(() => import('../../components/Contact/Contact'));
 const serviceGallery = [
-  { id: 'new-construction', size: 'featured', copy: 'A home shaped around your life, from the first plan to the finishing details.' },
-  { id: 'remodeling', size: 'featured', copy: 'A fresh perspective on the home you love, with every space considered.' },
-  { id: 'kitchens-bathrooms', size: 'standard', copy: 'Beautifully practical spaces for your everyday rituals.' },
+  { id: 'bathroom-remodeling-tampa-bay', size: 'featured', copy: 'Complete renovations with considered layouts, tile and fixtures.' },
+  { id: 'kitchen-remodeling-tampa-bay', size: 'featured', copy: 'Cabinetry, lighting and layouts built around how you live.' },
   { id: 'condo-renovations', size: 'standard', copy: 'Thoughtful interiors, with the building details taken care of.' },
+  { id: 'remodeling', size: 'standard', copy: 'Whole-home renovations with every space considered.' },
   { id: 'additions', size: 'standard', copy: 'More room to live, made to feel like it has always belonged.' },
+  { id: 'new-construction', size: 'compact', copy: 'Custom homes from planning through completion.' },
   { id: 'flooring', size: 'compact', copy: 'The foundation of a well-finished room.' },
   { id: 'projectmanagement', size: 'compact', copy: 'One coordinated plan. A team that keeps you connected.' },
 ].map(item => ({ ...servicesData.find(service => service.id === item.id), ...item }));
@@ -55,7 +56,7 @@ export default function Home() {
     return () => { observer.disconnect(); mutations.disconnect(); };
   }, []);
   return <main className="studio-home" ref={pageRef}>
-    <SEO title="Licensed Contractor in Clearwater & Tampa | Free Estimate" exactTitle description="Florida-licensed general contractor (CBC1268844) for remodeling, kitchens, bathrooms, additions and new homes in Clearwater and Tampa Bay. Free estimates." path="/" />
+    <SEO title="Remodeling Contractor Tampa Bay, FL | Unique Building Contractors" exactTitle path="/" />
     <Hero />
     <div className="studio-values container"><span><Ruler size={20} /> Thoughtfully planned</span><span><ShieldCheck size={20} /> Licensed & insured</span><span><MessageSquare size={20} /> Personal communication</span><Link to="/aboutus">Meet Unique <ArrowUpRight size={18} /></Link></div>
     <section className="studio-expertise container" id="services">
