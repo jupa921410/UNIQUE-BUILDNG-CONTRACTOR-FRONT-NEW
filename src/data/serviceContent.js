@@ -77,8 +77,8 @@ From high-end interior finishes and sophisticated lighting designs to complete k
     title: 'Additions',
     subtitle: 'Expand your space',
     seoTitle: 'Home Addition Contractors in Tampa & Clearwater, FL',
-    h1: 'Home Additions in Tampa Bay, FL',
-    metaDesc: 'Licensed home addition contractor in Tampa, Clearwater and Tampa Bay: room and primary-suite additions, in-law suites, garage conversions. Permits handled.',
+    h1: 'Home Addition Contractors in Tampa Bay, FL',
+    metaDesc: 'Licensed home addition contractors serving Tampa, Clearwater and Tampa Bay. Room additions, primary suites, in-law suites and garage conversions.',
     desc: "Add square footage and functionality with expertly crafted home additions. New rooms, expanded living areas, and garage conversions designed to match your home's style.",
     fullDesc: `When your home no longer fits your lifestyle, you don't necessarily need to move. Our home addition services allow you to grow your living area while significantly increasing your property value. We specialize in creating expansions that feel like a natural, intentional extension of your original architecture, rather than an afterthought.
 

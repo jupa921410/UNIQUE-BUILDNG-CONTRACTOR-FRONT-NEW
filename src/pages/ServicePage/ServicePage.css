@@ -1,3 +1,14 @@
+@media (max-width: 640px) {
+  .service-page[data-service="bathroom-remodeling-tampa-bay"] .concept-interior .concept-art img {
+    display: block;
+    width: 100%;
+    height: clamp(150px, 46vw, 220px);
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
 .service-page {
   background: var(--bg-white);
 }

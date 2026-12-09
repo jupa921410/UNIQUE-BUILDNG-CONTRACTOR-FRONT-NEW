@@ -48,7 +48,7 @@ export default function ServicePage() {
   const pageTitle = service.seoTitle || `${service.title} in Tampa Bay, FL`;
 
   return (
-    <div className="service-page">
+    <div className="service-page" data-service={id}>
       <SEO
         title={pageTitle}
         exactTitle={Boolean(service.seoTitle)}
