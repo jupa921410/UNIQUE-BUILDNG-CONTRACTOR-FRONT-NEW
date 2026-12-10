@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { UploadCloud, AlertCircle, CheckCircle2, Trash2 } from 'lucide-react';
 import * as portalApi from '../../../../services/portalApi';
+import { usePortalI18n } from '../../../../i18n/portalI18n';
 
 const fmtSize = (bytes) => {
   if (!bytes) return '0 KB';
@@ -10,6 +11,7 @@ const fmtSize = (bytes) => {
 };
 
 export default function FilesTab({ project, onChanged }) {
+  const { t, date } = usePortalI18n();
   const inputRef = useRef(null);
   const [dragOver, setDragOver] = useState(false);
   const [status, setStatus] = useState(null);
@@ -28,17 +30,17 @@ export default function FilesTab({ project, onChanged }) {
       setTimeout(() => setStatus(null), 2500);
     } catch (err) {
       setStatus('error');
-      setError(err.message || 'Upload failed. Please try again.');
+      setError(err.message || t('files.uploadFailed'));
     }
   };
 
   const remove = async (doc) => {
-    if (!confirm(`Delete "${doc.title || doc.original_name}"? This can't be undone.`)) return;
+    if (!confirm(t('files.confirmDelete', { name: doc.title || doc.original_name }))) return;
     try {
       await portalApi.deleteDocument(doc.id);
       await onChanged();
     } catch (err) {
-      setError(err.message || 'Could not delete this file.');
+      setError(err.message || t('files.deleteFailed'));
     }
   };
 
@@ -48,7 +50,7 @@ export default function FilesTab({ project, onChanged }) {
     try {
       await portalApi.downloadDocument(doc);
     } catch (err) {
-      setError(err.message || 'Could not download this file.');
+      setError(err.message || t('files.downloadFailed'));
     } finally {
       setDownloadingId(null);
     }
@@ -56,9 +58,9 @@ export default function FilesTab({ project, onChanged }) {
 
   return (
     <div>
-      <h3 className="portal-section-title">Files &amp; Photos</h3>
+      <h3 className="portal-section-title">{t('files.title')}</h3>
       <p style={{ color: 'var(--text-light)', fontSize: '0.85rem', marginTop: '-6px', marginBottom: '18px' }}>
-        Share documents or photos with your project team — inspection reports, HOA approvals, reference photos, anything they should see.
+        {t('files.sub')}
       </p>
 
       <div
@@ -69,8 +71,8 @@ export default function FilesTab({ project, onChanged }) {
         onDrop={(e) => { e.preventDefault(); setDragOver(false); upload(e.dataTransfer.files); }}
       >
         <UploadCloud size={26} />
-        <p style={{ margin: '8px 0 0', fontWeight: 700, fontSize: '0.86rem' }}>Click to upload or drag files here</p>
-        <p className="portal-dropzone-files">PDF, JPG, PNG, WEBP, HEIC, DOC — up to 20 MB each, 10 files at a time</p>
+        <p style={{ margin: '8px 0 0', fontWeight: 700, fontSize: '0.86rem' }}>{t('files.drop')}</p>
+        <p className="portal-dropzone-files">{t('files.types')}</p>
         <input
           ref={inputRef}
           type="file"
@@ -80,12 +82,12 @@ export default function FilesTab({ project, onChanged }) {
         />
       </div>
 
-      {status === 'uploading' && <p className="portal-inline-success"><CheckCircle2 size={15} /> Uploading…</p>}
-      {status === 'done' && <p className="portal-inline-success"><CheckCircle2 size={15} /> Uploaded successfully.</p>}
+      {status === 'uploading' && <p className="portal-inline-success"><CheckCircle2 size={15} /> {t('files.uploading')}</p>}
+      {status === 'done' && <p className="portal-inline-success"><CheckCircle2 size={15} /> {t('files.uploaded')}</p>}
       {status === 'error' && <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>}
 
       {!project.documents?.length ? (
-        <p className="portal-empty-hint">No files yet.</p>
+        <p className="portal-empty-hint">{t('files.empty')}</p>
       ) : (
         <ul className="portal-file-list">
           {project.documents.map((doc) => (
@@ -93,11 +95,11 @@ export default function FilesTab({ project, onChanged }) {
               <span className="portal-file-icon">{doc.extension || 'file'}</span>
               <div>
                 <p className="portal-file-name">{doc.title || doc.original_name}</p>
-                <p className="portal-file-meta">{fmtSize(doc.size)} · {new Date(doc.created_at).toLocaleDateString()}</p>
+                <p className="portal-file-meta">{fmtSize(doc.size)} · {date(doc.created_at)}</p>
               </div>
               <div className="portal-file-actions">
                 <button type="button" onClick={() => download(doc)} disabled={downloadingId === doc.id}>
-                  {downloadingId === doc.id ? 'Downloading…' : 'Download'}
+                  {downloadingId === doc.id ? t('files.downloading') : t('files.download')}
                 </button>
                 {doc.uploaded_by_client_id && <button onClick={() => remove(doc)}><Trash2 size={13} /></button>}
               </div>

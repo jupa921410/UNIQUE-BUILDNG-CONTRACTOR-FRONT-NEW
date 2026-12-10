@@ -66,7 +66,7 @@ for (const [key, source] of sources) {
       }
     } catch { /* Encode a new source or width. */ }
     let encoded;
-    for (let quality = 82; quality >= 22; quality -= 10) {
+    for (let quality = 82; quality >= 12; quality -= 10) {
       encoded = await sharp(buffer).rotate().resize({ width, withoutEnlargement: true }).webp({ quality, alphaQuality: 55, effort: 5 }).toBuffer();
       if (encoded.length <= 150000) break;
     }

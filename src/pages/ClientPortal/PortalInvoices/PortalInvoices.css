@@ -14,3 +14,9 @@
 .portal-invoice-open:hover { text-decoration: underline; }
 
 @media (max-width: 600px) { .portal-invoice-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Payments received on an invoice */
+.portal-invoice-payments { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: #f3f8f4; }
+.portal-invoice-payments > p { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #17633a; }
+.portal-invoice-payments ul { list-style: none; margin: 0; padding: 0; }
+.portal-invoice-payments li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 3px 0; }

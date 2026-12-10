@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Send, Paperclip, AlertCircle } from 'lucide-react';
 import * as portalApi from '../../../../services/portalApi';
+import { usePortalI18n } from '../../../../i18n/portalI18n';
 
 const POLL_INTERVAL_MS = 8000;
 
 export default function ChatTab({ project }) {
+  const { t, dateTime } = usePortalI18n();
   const [messages, setMessages] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
@@ -57,7 +59,7 @@ export default function ChatTab({ project }) {
       setAttachment(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
     } catch (err) {
-      setError(err.message || 'Could not send your message.');
+      setError(err.message || t('chat.failed'));
     } finally {
       setSending(false);
     }
@@ -66,11 +68,11 @@ export default function ChatTab({ project }) {
   return (
     <div className="portal-chat">
       <div className="portal-chat-messages" ref={listRef}>
-        {!loaded && !messages.length && <p className="portal-empty-hint">Loading conversation…</p>}
-        {loaded && !messages.length && <p className="portal-empty-hint">No messages yet — say hello to your project team!</p>}
+        {!loaded && !messages.length && <p className="portal-empty-hint">{t('chat.loading')}</p>}
+        {loaded && !messages.length && <p className="portal-empty-hint">{t('chat.empty')}</p>}
         {messages.map((m) => (
           <div key={m.id} className={`portal-chat-bubble from-${m.sender_type}`}>
-            <p className="portal-chat-meta">{m.sender_name} · {new Date(m.created_at).toLocaleString()}</p>
+            <p className="portal-chat-meta">{m.sender_name} · {dateTime(m.created_at)}</p>
             {m.body && <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{m.body}</p>}
             {m.attachment_url && (
               <a href={m.attachment_url} target="_blank" rel="noreferrer" style={{ display: 'block', marginTop: 4, fontSize: '0.78rem', fontWeight: 700 }}>
@@ -84,7 +86,7 @@ export default function ChatTab({ project }) {
       {error && <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>}
 
       <form className="portal-chat-form" onSubmit={submit}>
-        <label className="portal-chat-attach" title="Attach a file">
+        <label className="portal-chat-attach" title={t('chat.attach')}>
           <Paperclip size={17} style={{ cursor: 'pointer', color: 'var(--text-light)' }} />
           <input
             ref={fileInputRef}
@@ -96,7 +98,7 @@ export default function ChatTab({ project }) {
         </label>
         <textarea
           rows={1}
-          placeholder="Message your project team…"
+          placeholder={t('chat.placeholder')}
           value={body}
           onChange={(e) => setBody(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(e); } }}
@@ -105,7 +107,7 @@ export default function ChatTab({ project }) {
           <Send size={15} />
         </button>
       </form>
-      {attachment && <p style={{ fontSize: '0.75rem', color: 'var(--text-light)', marginTop: 6 }}>Attached: {attachment.name}</p>}
+      {attachment && <p style={{ fontSize: '0.75rem', color: 'var(--text-light)', marginTop: 6 }}>{t('chat.attached', { name: attachment.name })}</p>}
     </div>
   );
 }

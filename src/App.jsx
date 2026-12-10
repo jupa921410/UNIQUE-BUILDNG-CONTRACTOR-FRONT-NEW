@@ -7,6 +7,7 @@ import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import { trackContentView } from './config/conversions'
 import { PortalAuthProvider } from './context/PortalAuthContext'
+import { PortalI18nProvider } from './i18n/portalI18n'
 import PortalRoute from './components/PortalLayout/PortalRoute'
 // Note: the LocalBusiness/WebSite JSON-LD (formerly rendered here via
 // <OrganizationSchema/>) now lives as a static <script> in index.html's <head>
@@ -61,6 +62,7 @@ const PortalResetPassword = lazy(() => import('./pages/ClientPortal/PortalResetP
 const PortalDashboard = lazy(() => import('./pages/ClientPortal/PortalDashboard/PortalDashboard'))
 const PortalInvoices = lazy(() => import('./pages/ClientPortal/PortalInvoices/PortalInvoices'))
 const PortalProjectDetail = lazy(() => import('./pages/ClientPortal/PortalProjectDetail/PortalProjectDetail'))
+const PortalProfile = lazy(() => import('./pages/ClientPortal/PortalProfile/PortalProfile'))
 
 function App() {
   const { pathname } = useLocation();
@@ -82,6 +84,7 @@ function App() {
     return (
       <div className="app">
         <PortalAuthProvider>
+          <PortalI18nProvider>
           <Suspense fallback={<div className="page-loader"></div>}>
             <Routes>
               <Route path="/portal/login" element={<PortalLogin />} />
@@ -91,10 +94,12 @@ function App() {
                 <Route path="/portal" element={<PortalDashboard />} />
                 <Route path="/portal/invoices" element={<PortalInvoices />} />
                 <Route path="/portal/projects/:id" element={<PortalProjectDetail />} />
+                <Route path="/portal/profile" element={<PortalProfile />} />
               </Route>
               <Route path="*" element={<Navigate to="/portal" replace />} />
             </Routes>
           </Suspense>
+          </PortalI18nProvider>
         </PortalAuthProvider>
       </div>
     );

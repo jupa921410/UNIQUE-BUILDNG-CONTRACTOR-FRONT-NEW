@@ -4,10 +4,12 @@ import { LogIn, AlertCircle } from 'lucide-react';
 import { usePortalAuth } from '../../../context/PortalAuthContext';
 import SEO from '../../../components/SEO/SEO';
 import BrandLogo from '../../../components/BrandLogo/BrandLogo';
+import { LanguageSwitch, usePortalI18n } from '../../../i18n/portalI18n';
 import './PortalAuth.css';
 
 export default function PortalLogin() {
   const { login } = usePortalAuth();
+  const { t } = usePortalI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -26,25 +28,26 @@ export default function PortalLogin() {
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setStatus('error');
-      setError(err.message || 'Could not log in. Please try again.');
+      setError(err.message || t('login.error'));
     }
   };
 
   return (
     <div className="portal-auth-page">
-      <SEO title="Client Login" description="Log in to your Unique Building Contractors client portal." noindex />
+      <SEO title={t('login.seo')} description="Log in to your Unique Building Contractors client portal." noindex />
       <div className="portal-auth-card">
+        <LanguageSwitch className="portal-auth-lang" />
         <div className="portal-auth-brand"><BrandLogo /></div>
-        <h1>Client Portal</h1>
-        <p className="portal-auth-sub">Log in to track your project, sign documents, choose finishes and chat with your team.</p>
+        <h1>{t('login.title')}</h1>
+        <p className="portal-auth-sub">{t('login.sub')}</p>
 
         <form onSubmit={handleSubmit} className="portal-auth-form">
           <label>
-            Email
+            {t('common.email')}
             <input type="email" name="email" required value={form.email} onChange={handleChange} autoComplete="email" />
           </label>
           <label>
-            Password
+            {t('common.password')}
             <input type="password" name="password" required value={form.password} onChange={handleChange} autoComplete="current-password" />
           </label>
 
@@ -54,12 +57,12 @@ export default function PortalLogin() {
 
           <button type="submit" className="btn btn-primary portal-auth-submit" disabled={status === 'sending'}>
             <LogIn size={16} />
-            {status === 'sending' ? 'Logging in…' : 'Log in'}
+            {status === 'sending' ? t('login.sending') : t('login.submit')}
           </button>
         </form>
 
-        <Link to="/portal/forgot-password" className="portal-auth-link">Forgot your password?</Link>
-        <Link to="/" className="portal-auth-back">← Back to the main site</Link>
+        <Link to="/portal/forgot-password" className="portal-auth-link">{t('login.forgot')}</Link>
+        <Link to="/" className="portal-auth-back">{t('login.backSite')}</Link>
       </div>
     </div>
   );
