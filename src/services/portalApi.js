@@ -260,3 +260,22 @@ export const fetchMaterialSelections = (projectId) => request(`/projects/${proje
 export const fetchMaterialSelection = (projectId, id) => request(`/projects/${projectId}/material-selections/${id}`);
 export const saveMaterialSelection = (projectId, id, payload) => request(`/projects/${projectId}/material-selections/${id}`, { method: 'PUT', body: payload });
 export const signMaterialSelection = (projectId, id, payload) => request(`/projects/${projectId}/material-selections/${id}/sign`, { method: 'POST', body: payload });
+
+// Client Portal — what is waiting on the client, proposals / change orders, warranty
+export const fetchActionItems = () => request('/action-items');
+export const fetchProposals = (projectId) => request(`/projects/${projectId}/proposals`);
+export const fetchProposal = (projectId, quoteId) => request(`/projects/${projectId}/proposals/${quoteId}`);
+export const signProposal = (projectId, quoteId, payload) => request(`/projects/${projectId}/proposals/${quoteId}/sign`, { method: 'POST', body: payload });
+export const sendWarrantyRequest = (projectId, payload) => request(`/projects/${projectId}/warranty-requests`, { method: 'POST', body: payload });
+
+// Private, account-scoped portal assistant.
+export const portalAssistantApi = {
+  state: () => request('/assistant'),
+  send: (body) => request('/assistant/messages', { method: 'POST', body, timeoutMs: 180000 }),
+  resolve: (id, decision) => request('/assistant/actions/' + id, { method: 'POST', body: { decision } }),
+  reset: () => request('/assistant/reset', { method: 'POST', body: {} }),
+  upload: (conversationId, file) => {
+    const body = new FormData(); body.append('conversation_id', conversationId); body.append('file', file);
+    return request('/assistant/uploads', { method: 'POST', body, isForm: true, timeoutMs: 60000 });
+  },
+};

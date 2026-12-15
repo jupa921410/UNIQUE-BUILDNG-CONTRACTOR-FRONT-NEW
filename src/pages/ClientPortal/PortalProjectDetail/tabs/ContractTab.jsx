@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, Download, FileSignature } from 'lucide-react';
 import * as portalApi from '../../../../services/portalApi';
 import SignaturePad from '../../../../components/SignaturePad/SignaturePad';
+import { usePortalI18n } from '../../../../i18n/portalI18n';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',
 }[char]));
 
-const money = (value) => new Intl.NumberFormat('en-US', {
+const usd = (value) => new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD',
 }).format(Number(value || 0));
 
@@ -19,7 +20,7 @@ function openPrintableContract(quote, project) {
     <tr>
       <td>${escapeHtml(item.description)}${item.is_optional ? ' <small>(Optional)</small>' : ''}</td>
       <td class="right">${escapeHtml(item.quantity)}</td>
-      ${quote.show_item_prices ? `<td class="right">${money(item.total)}</td>` : ''}
+      ${quote.show_item_prices ? `<td class="right">${usd(item.total)}</td>` : ''}
     </tr>`).join('');
   const signature = quote.signature_data
     ? `<img class="signature" src="${quote.signature_data}" alt="Client signature">`
@@ -40,7 +41,7 @@ function openPrintableContract(quote, project) {
       <section class="meta"><div class="box"><strong>Project</strong><br>${escapeHtml(project.name)}${project.project_number ? `<br><span class="muted">#${escapeHtml(project.project_number)}</span>` : ''}</div>
       <div class="box"><strong>Status</strong><br>${escapeHtml(quote.status)}${quote.valid_until ? `<br><span class="muted">Valid until ${escapeHtml(quote.valid_until)}</span>` : ''}</div></section>
       <h2>Scope & items</h2><table><thead><tr><th>Description</th><th class="right">Qty</th>${quote.show_item_prices ? '<th class="right">Total</th>' : ''}</tr></thead><tbody>${items}</tbody></table>
-      ${quote.show_item_prices ? `<p class="total">Total: ${money(quote.accepted_total ?? quote.total)}</p>` : ''}
+      ${quote.show_item_prices ? `<p class="total">Total: ${usd(quote.accepted_total ?? quote.total)}</p>` : ''}
       ${quote.rendered_contract ? `<section class="contract">${quote.rendered_contract}</section>` : ''}
       ${quote.terms ? `<section class="contract"><strong>Terms</strong><br>${escapeHtml(quote.terms)}</section>` : ''}
       ${quote.responded_name ? `<section class="contract"><strong>Digital signature</strong><br>Signed by ${escapeHtml(quote.responded_name)}${signedAt ? ` on ${escapeHtml(signedAt)}` : ''}${signature}</section>` : ''}
@@ -51,7 +52,10 @@ function openPrintableContract(quote, project) {
 }
 
 export default function ContractTab({ project }) {
-  const [quote, setQuote] = useState(undefined); // undefined = loading, null = none
+  const { t, money, date, dateTime } = usePortalI18n();
+  const [proposals, setProposals] = useState(undefined); // undefined = loading
+  const [quoteId, setQuoteId] = useState(null);
+  const [quote, setQuote] = useState(null);
   const [error, setError] = useState('');
   const [selected, setSelected] = useState({});
   const [respondedName, setRespondedName] = useState('');
@@ -60,22 +64,60 @@ export default function ContractTab({ project }) {
   const [submitting, setSubmitting] = useState(false);
   const [printError, setPrintError] = useState('');
 
+  // The original contract and every later change order; open the one waiting
+  // for an answer first, otherwise the newest.
   useEffect(() => {
-    portalApi.fetchContract(project.id)
+    portalApi.fetchProposals(project.id)
       .then((data) => {
-        setQuote(data.quote);
-        if (data.quote) {
-          const initial = {};
-          data.quote.items.forEach((i) => { if (i.is_optional) initial[i.id] = Boolean(i.client_selected); });
-          setSelected(initial);
-        }
+        const list = data.data || [];
+        setProposals(list);
+        setQuoteId((list.find((q) => q.status === 'sent') || list[0])?.id ?? null);
       })
       .catch((err) => setError(err.message));
   }, [project.id]);
 
-  if (quote === undefined && !error) return <p className="portal-empty-hint">Loading contract…</p>;
-  if (error) return <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>;
-  if (!quote) return <p className="portal-empty-hint">No contract or proposal is available for signature yet.</p>;
+  const openProposal = (id) => {
+    if (id === quoteId) return;
+    setQuote(null);
+    setError('');
+    setRespondedName('');
+    setAgreement(false);
+    setSignature(null);
+    setQuoteId(id);
+  };
+
+  useEffect(() => {
+    if (!quoteId) return;
+    portalApi.fetchProposal(project.id, quoteId)
+      .then((data) => {
+        setQuote(data.quote);
+        const initial = {};
+        data.quote.items.forEach((i) => { if (i.is_optional) initial[i.id] = Boolean(i.client_selected); });
+        setSelected(initial);
+      })
+      .catch((err) => setError(err.message));
+  }, [project.id, quoteId]);
+
+  if (proposals === undefined && !error) return <p className="portal-empty-hint">{t('contract.loading')}</p>;
+  if (error && !quote) return <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>;
+  if (!proposals?.length) return <p className="portal-empty-hint">{t('contract.none')}</p>;
+
+  const picker = proposals.length > 1 && (
+    <div className="portal-proposal-picker">
+      <p className="portal-subheading">{t('contract.list')}</p>
+      <div>
+        {proposals.map((p) => (
+          <button key={p.id} type="button" className={`portal-proposal-chip ${p.id === quoteId ? 'is-active' : ''}`} onClick={() => openProposal(p.id)}>
+            <strong>{p.quote_number}</strong>
+            <span className={`status-${p.status}`}>{t(`contract.status.${p.status}`)}</span>
+            <span>{money(p.total)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (!quote) return <div>{picker}<p className="portal-empty-hint">{t('contract.loading')}</p></div>;
 
   const optionalItems = quote.items.filter((i) => i.is_optional);
   const requiredItems = quote.items.filter((i) => !i.is_optional);
@@ -83,14 +125,14 @@ export default function ContractTab({ project }) {
 
   const submit = async (action) => {
     if (action === 'accept' && (!respondedName.trim() || !agreement || !signature)) {
-      setError('Please type your full name, sign, and confirm the agreement checkbox.');
+      setError(t('contract.missing'));
       return;
     }
     setSubmitting(true);
     setError('');
     try {
       const selectedIds = Object.entries(selected).filter(([, v]) => v).map(([id]) => Number(id));
-      const data = await portalApi.signContract(project.id, {
+      const data = await portalApi.signProposal(project.id, quote.id, {
         action,
         responded_name: respondedName,
         selected_items: selectedIds,
@@ -98,8 +140,9 @@ export default function ContractTab({ project }) {
         agreement: action === 'accept' ? 1 : undefined,
       });
       setQuote(data.quote);
+      setProposals((list) => list.map((p) => (p.id === data.quote.id ? { ...p, status: data.quote.status } : p)));
     } catch (err) {
-      setError(err.message || 'Could not submit your response.');
+      setError(err.message || t('contract.submitFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -108,28 +151,30 @@ export default function ContractTab({ project }) {
   const downloadPdf = () => {
     setPrintError('');
     if (!openPrintableContract(quote, project)) {
-      setPrintError('Your browser blocked the print window. Please allow pop-ups for this site and try again.');
+      setPrintError(t('contract.printBlocked'));
     }
   };
 
   return (
     <div>
-      <span className={`portal-contract-status status-${quote.status}`}>{quote.status}</span>
+      {picker}
+      <span className={`portal-contract-status status-${quote.status}`}>{t(`contract.status.${quote.status}`)}</span>
       <h3 className="portal-section-title">{quote.quote_number}</h3>
+      {quote.valid_until && !isSigned && <p className="portal-tab-sub">{t('contract.validUntil', { date: date(quote.valid_until) })}</p>}
       <div className="portal-contract-actions">
         <button type="button" className="btn btn-secondary" onClick={downloadPdf}>
-          <Download size={15} /> Save / Print PDF
+          <Download size={15} /> {t('contract.print')}
         </button>
-        <span>Select “Save as PDF” in the print window.</span>
+        <span>{t('contract.printHint')}</span>
       </div>
       {printError && <p className="portal-inline-error"><AlertCircle size={15} /> {printError}</p>}
 
       {!!requiredItems.length && (
         <table className="portal-contract-items">
-          <thead><tr><th>Description</th><th>Qty</th>{quote.show_item_prices && <th>Total</th>}</tr></thead>
+          <thead><tr><th>{t('contract.description')}</th><th>{t('contract.qty')}</th>{quote.show_item_prices && <th>{t('contract.total')}</th>}</tr></thead>
           <tbody>
             {requiredItems.map((i) => (
-              <tr key={i.id}><td>{i.description}</td><td>{i.quantity}</td>{quote.show_item_prices && <td>${Number(i.total).toFixed(2)}</td>}</tr>
+              <tr key={i.id}><td>{i.description}</td><td>{i.quantity}</td>{quote.show_item_prices && <td>{money(i.total)}</td>}</tr>
             ))}
           </tbody>
         </table>
@@ -137,7 +182,7 @@ export default function ContractTab({ project }) {
 
       {!!optionalItems.length && (
         <>
-          <p style={{ fontWeight: 700, fontSize: '0.82rem', marginBottom: '8px' }}>Optional items — select what you&apos;d like to include:</p>
+          <p style={{ fontWeight: 700, fontSize: '0.82rem', marginBottom: '8px' }}>{t('contract.optional')}</p>
           <table className="portal-contract-items">
             <tbody>
               {optionalItems.map((i) => (
@@ -151,7 +196,7 @@ export default function ContractTab({ project }) {
                     />
                   </td>
                   <td>{i.description}</td>
-                  {quote.show_item_prices && <td>${Number(i.total).toFixed(2)}</td>}
+                  {quote.show_item_prices && <td>{money(i.total)}</td>}
                 </tr>
               ))}
             </tbody>
@@ -161,7 +206,7 @@ export default function ContractTab({ project }) {
 
       {quote.show_item_prices && (
         <p style={{ textAlign: 'right', fontWeight: 800, marginBottom: 20 }}>
-          Total: ${Number(quote.accepted_total ?? quote.total).toFixed(2)}
+          {t('contract.totalLine', { amount: money(quote.accepted_total ?? quote.total) })}
         </p>
       )}
 
@@ -172,28 +217,28 @@ export default function ContractTab({ project }) {
       {isSigned ? (
         <p className="portal-inline-success">
           <CheckCircle2 size={15} />
-          {quote.status === 'accepted' ? 'Accepted' : 'Declined'} by {quote.responded_name} on {new Date(quote.responded_at).toLocaleString()}
+          {t('contract.signedBy', { status: t(`contract.status.${quote.status}`), name: quote.responded_name, date: dateTime(quote.responded_at) })}
         </p>
       ) : (
         <div className="portal-sign-block">
-          <label>Type your full legal name</label>
-          <input type="text" value={respondedName} onChange={(e) => setRespondedName(e.target.value)} placeholder="Full name" />
+          <label>{t('common.typeLegalName')}</label>
+          <input type="text" value={respondedName} onChange={(e) => setRespondedName(e.target.value)} placeholder={t('common.fullName')} />
 
-          <label>Signature</label>
-          <SignaturePad onChange={setSignature} />
+          <label>{t('common.signature')}</label>
+          <SignaturePad key={quote.id} onChange={setSignature} />
 
           <label className="portal-agreement-check">
             <input type="checkbox" checked={agreement} onChange={(e) => setAgreement(e.target.checked)} />
-            I have reviewed this contract/proposal and agree to its terms.
+            {t('contract.agree')}
           </label>
 
           {error && <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>}
 
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button className="btn btn-primary" disabled={submitting} onClick={() => submit('accept')}>
-              <FileSignature size={15} /> {submitting ? 'Submitting…' : 'Sign & Accept'}
+              <FileSignature size={15} /> {submitting ? t('common.submitting') : t('contract.accept')}
             </button>
-            <button className="btn btn-secondary" disabled={submitting} onClick={() => submit('reject')}>Decline</button>
+            <button className="btn btn-secondary" disabled={submitting} onClick={() => submit('reject')}>{t('common.decline')}</button>
           </div>
         </div>
       )}

@@ -250,3 +250,128 @@
 .portal-chat-form { display: flex; gap: 8px; border-top: 1px solid rgba(13,13,13,0.08); padding-top: 14px; }
 .portal-chat-form textarea { flex: 1; resize: none; border: 1.5px solid rgba(13,13,13,0.12); border-radius: var(--radius-md); padding: 9px 12px; font-size: 0.87rem; font-family: var(--font-body); }
 .portal-chat-attach { display: flex; align-items: center; gap: 6px; }
+
+/* Progress reports & task photos shared by the office */
+.portal-task-body { flex: 1; min-width: 0; }
+.portal-photo-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.portal-photo-thumb { width: 72px; height: 72px; padding: 0; border: 0; border-radius: var(--radius-md, 8px); overflow: hidden; cursor: zoom-in; background: var(--bg-offwhite); }
+.portal-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.portal-photo-thumb:hover img { transform: scale(1.06); }
+.portal-progress-list { display: flex; flex-direction: column; gap: 12px; }
+.portal-progress-entry { border-radius: var(--radius-md, 8px); background: var(--bg-offwhite); padding: 10px 12px; }
+.portal-progress-entry .portal-progress-feed-title, .portal-progress-entry .portal-progress-feed-date { margin-left: 0; margin-right: 0; }
+.portal-progress-entry-text { font-size: 0.8rem; color: var(--text-muted, #555); margin: 6px 0 0; white-space: pre-line; }
+.portal-lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 10, 10, .85); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.portal-lightbox figure { margin: 0; max-width: min(1100px, 100%); text-align: center; }
+.portal-lightbox img { max-width: 100%; max-height: 80vh; border-radius: 8px; display: block; margin: 0 auto; }
+.portal-lightbox figcaption { color: #fff; font-size: .85rem; margin-top: 10px; }
+.portal-lightbox-close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,.15); border: 0; color: #fff; border-radius: 999px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* Shared bits for the newer tabs */
+.portal-tab-sub { color: var(--text-muted); font-size: 0.85rem; margin: -6px 0 16px; }
+.portal-subheading {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 20px 0 10px;
+}
+.portal-tabs { overflow-x: auto; scrollbar-width: thin; }
+
+/* Payments */
+.portal-pay-summary { margin-bottom: 26px; }
+.portal-pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.portal-pay-grid > div { background: var(--bg-offwhite); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.portal-pay-grid span { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+.portal-pay-grid strong { font-size: 1.08rem; color: var(--green-primary); }
+.portal-pay-grid .is-due { background: #fff6e6; }
+.portal-pay-next {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-md);
+  background: #f3f7ee; font-size: 0.88rem; font-weight: 600; color: var(--text-dark);
+}
+.portal-pay-next.is-overdue { background: #fdecec; color: #8f1d12; }
+.portal-pay-next .btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+
+/* Contract / change orders */
+.portal-proposal-picker { margin-bottom: 18px; }
+.portal-proposal-picker > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.portal-proposal-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  border: 1px solid rgba(17, 32, 51, 0.15); background: #fff; border-radius: var(--radius-md);
+  padding: 8px 12px; cursor: pointer; font: inherit; font-size: 0.8rem; color: var(--text-dark);
+}
+.portal-proposal-chip.is-active { border-color: var(--green-primary); box-shadow: 0 0 0 2px rgba(17, 32, 51, 0.12); }
+.portal-proposal-chip .status-sent { color: #a15c00; font-weight: 700; }
+.portal-proposal-chip .status-accepted { color: #1f7a4d; font-weight: 700; }
+.portal-proposal-chip .status-rejected { color: #8f1d12; font-weight: 700; }
+
+/* Schedule */
+.portal-schedule-list, .portal-schedule-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.portal-schedule-item { display: flex; gap: 14px; align-items: center; padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-offwhite); }
+.portal-schedule-item.is-past { opacity: 0.6; }
+.portal-schedule-date { display: grid; place-items: center; width: 52px; min-width: 52px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--green-primary); color: #fff; line-height: 1.1; }
+.portal-schedule-date strong { font-size: 1.15rem; }
+.portal-schedule-date span { font-size: 0.68rem; text-transform: uppercase; color: var(--green-light); }
+.portal-schedule-title { margin: 0 0 4px; font-weight: 700; font-size: 0.9rem; color: var(--text-dark); }
+.portal-schedule-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.76rem; color: var(--text-muted); }
+.portal-schedule-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.portal-schedule-type { font-weight: 700; color: var(--text-light); }
+.portal-schedule-tasks li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; border: 1px solid rgba(17, 32, 51, 0.08); border-radius: var(--radius-md); font-size: 0.85rem; }
+.portal-schedule-task-name { font-weight: 700; color: var(--text-dark); }
+.portal-schedule-task-dates { color: var(--text-muted); }
+.portal-schedule-task-status { margin-left: auto; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+.portal-schedule-task-status.status-completed { color: #1f7a4d; }
+.portal-schedule-task-status.status-in_progress { color: #a15c00; }
+
+/* Gallery */
+.portal-gallery-month h4 { font-size: 0.85rem; font-weight: 700; color: var(--green-primary); margin: 18px 0 10px; }
+.portal-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.portal-gallery-item { position: relative; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 3; background: var(--bg-offwhite); }
+.portal-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.portal-gallery-item:hover img { transform: scale(1.04); }
+.portal-gallery-item span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; text-align: left;
+  font-size: 0.72rem; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Warranty */
+.portal-warranty-status { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--radius-md); background: #f3f7ee; color: #1f5132; font-weight: 600; font-size: 0.9rem; margin: 0; }
+.portal-warranty-status.is-expired { background: var(--bg-offwhite); color: var(--text-muted); }
+.portal-warranty-form { display: grid; gap: 12px; max-width: 620px; }
+.portal-warranty-form label { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+.portal-warranty-form input, .portal-warranty-form textarea {
+  border: 1px solid rgba(17, 32, 51, 0.15); border-radius: var(--radius-sm); padding: 9px 11px;
+  font: inherit; font-size: 0.9rem; font-weight: 400; color: var(--text-dark); resize: vertical;
+}
+.portal-warranty-form .btn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Payment schedule (deposit / stages / final) */
+.portal-pay-schedule { margin-top: 20px; }
+.portal-pay-schedule ol { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid rgba(13,13,13,0.08); }
+.portal-pay-schedule li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(13,13,13,0.06); font-size: 14px; }
+.portal-pay-schedule-name { display: flex; flex-direction: column; }
+.portal-pay-schedule-name small { color: #6b6b6b; font-size: 12px; }
+.portal-pay-schedule-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; background: #eef0f2; color: #4a4f55; }
+.portal-pay-schedule-status.status-invoiced { background: #fff4e0; color: #8a5a00; }
+.portal-pay-schedule-status.status-paid { background: #e5f6ec; color: #17633a; }
+.portal-pay-schedule li.is-paid strong { color: #17633a; }
+
+/* Warranty requests and their status */
+.portal-warranty-claims { list-style: none; padding: 0; margin: 10px 0 24px; display: grid; gap: 10px; }
+.portal-warranty-claims li { border: 1px solid rgba(13,13,13,0.08); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.portal-warranty-claims p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+.portal-warranty-claim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.portal-warranty-claim-head small { color: #6b6b6b; margin-left: auto; }
+.portal-warranty-claim-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; background: #fdecec; color: #8f1d12; }
+.portal-warranty-claim-status.status-scheduled, .portal-warranty-claim-status.status-in_progress { background: #fff4e0; color: #8a5a00; }
+.portal-warranty-claim-status.status-resolved { background: #e5f6ec; color: #17633a; }
+.portal-warranty-claim-status.status-rejected { background: #eef0f2; color: #4a4f55; }
+.portal-warranty-claim-visit { color: #8a5a00; font-weight: 600; }
+.portal-warranty-claim-resolution { color: #17633a; }
+@media (max-width: 520px) {
+  .portal-pay-schedule li { grid-template-columns: 1fr auto; }
+  .portal-pay-schedule-status { grid-column: 1 / -1; justify-self: start; }
+}

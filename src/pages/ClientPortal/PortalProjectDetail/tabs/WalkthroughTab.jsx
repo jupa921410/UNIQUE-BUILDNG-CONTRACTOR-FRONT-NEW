@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import * as portalApi from '../../../../services/portalApi';
+import { usePortalI18n } from '../../../../i18n/portalI18n';
 import SignaturePad from '../../../../components/SignaturePad/SignaturePad';
 
 export default function WalkthroughTab({ project }) {
+  const { t, dateTime } = usePortalI18n();
   const [checklist, setChecklist] = useState(undefined);
   const [error, setError] = useState('');
   const [respondedName, setRespondedName] = useState('');
@@ -20,16 +22,16 @@ export default function WalkthroughTab({ project }) {
     if (!checklist) return [];
     const byArea = {};
     checklist.items.forEach((item) => {
-      const key = item.area || 'General';
+      const key = item.area || t('walk.general');
       if (!byArea[key]) byArea[key] = [];
       byArea[key].push(item);
     });
     return Object.entries(byArea);
-  }, [checklist]);
+  }, [checklist, t]);
 
-  if (checklist === undefined && !error) return <p className="portal-empty-hint">Loading walkthrough checklist…</p>;
+  if (checklist === undefined && !error) return <p className="portal-empty-hint">{t('walk.loading')}</p>;
   if (error && !checklist) return <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>;
-  if (!checklist) return <p className="portal-empty-hint">No walkthrough checklist has been created for this project yet.</p>;
+  if (!checklist) return <p className="portal-empty-hint">{t('walk.none')}</p>;
 
   const isSigned = checklist.status === 'completed';
   const allChecked = checklist.items.every((i) => i.is_checked);
@@ -58,7 +60,7 @@ export default function WalkthroughTab({ project }) {
 
   const submit = async () => {
     if (!respondedName.trim() || !signature) {
-      setError('Please type your full name and sign before completing the walkthrough.');
+      setError(t('walk.missing'));
       return;
     }
     setSubmitting(true);
@@ -67,7 +69,7 @@ export default function WalkthroughTab({ project }) {
       const data = await portalApi.signWalkthrough(project.id, { responded_name: respondedName, signature_data: signature });
       setChecklist(data.checklist);
     } catch (err) {
-      setError(err.message || 'Could not submit sign-off.');
+      setError(err.message || t('walk.submitFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -94,13 +96,13 @@ export default function WalkthroughTab({ project }) {
                 {!isSigned && (
                   <input
                     className="portal-checklist-item-note"
-                    placeholder="Add a note (optional)"
+                    placeholder={t('walk.note')}
                     value={item.client_notes || ''}
                     onChange={(e) => updateNote(item, e.target.value)}
                     onBlur={() => saveNote(item)}
                   />
                 )}
-                {isSigned && item.client_notes && <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>Note: {item.client_notes}</p>}
+                {isSigned && item.client_notes && <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('walk.noteLabel', { note: item.client_notes })}</p>}
               </div>
             </div>
           ))}
@@ -109,18 +111,18 @@ export default function WalkthroughTab({ project }) {
 
       {isSigned ? (
         <p className="portal-inline-success">
-          <CheckCircle2 size={15} /> Signed off by {checklist.client_responded_name} on {new Date(checklist.completed_at).toLocaleString()}
+          <CheckCircle2 size={15} /> {t('walk.signedBy', { name: checklist.client_responded_name, date: dateTime(checklist.completed_at) })}
         </p>
       ) : (
         <div className="portal-sign-block">
-          {!allChecked && <p style={{ fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: 12 }}>Check off every item before signing.</p>}
-          <label>Type your full legal name</label>
-          <input type="text" value={respondedName} onChange={(e) => setRespondedName(e.target.value)} placeholder="Full name" />
-          <label>Signature</label>
+          {!allChecked && <p style={{ fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: 12 }}>{t('walk.checkAll')}</p>}
+          <label>{t('common.typeLegalName')}</label>
+          <input type="text" value={respondedName} onChange={(e) => setRespondedName(e.target.value)} placeholder={t('common.fullName')} />
+          <label>{t('common.signature')}</label>
           <SignaturePad onChange={setSignature} />
           {error && <p className="portal-inline-error"><AlertCircle size={15} /> {error}</p>}
           <button className="btn btn-primary" disabled={submitting || !allChecked} onClick={submit}>
-            <ClipboardCheck size={15} /> {submitting ? 'Submitting…' : 'Sign Off Walkthrough'}
+            <ClipboardCheck size={15} /> {submitting ? t('common.submitting') : t('walk.submit')}
           </button>
         </div>
       )}

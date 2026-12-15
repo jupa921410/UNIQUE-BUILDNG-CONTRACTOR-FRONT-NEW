@@ -1,21 +1,11 @@
 import { useEffect, useState } from 'react';
 import * as portalApi from '../../../../services/portalApi';
+import { usePortalI18n } from '../../../../i18n/portalI18n';
 import MaterialSelectionForm, { MaterialSignatures } from '../../../../components/MaterialSelection/MaterialSelectionForm';
 import SignaturePad from '../../../../components/SignaturePad/SignaturePad';
 
-const CATEGORY_LABELS = {
-    finishes: 'Interior Finishes',
-    flooring: 'Flooring & Tile',
-    windows_doors: 'Windows & Exterior Doors',
-    plumbing: 'Plumbing',
-    kitchen: 'Kitchen',
-    bathroom: 'Bathroom',
-    countertops: 'Countertops',
-    lighting: 'Lighting & Electrical',
-    systems: 'Systems & Safety',
-};
-
 export default function MaterialSelectionsTab({ project }) {
+    const { t } = usePortalI18n();
     const [records,setRecords] = useState(null);
     const [selected,setSelected] = useState(null);
     const [error,setError] = useState('');
@@ -27,19 +17,20 @@ export default function MaterialSelectionsTab({ project }) {
     },[project.id,revision]);
     if(selected) return <SelectionEditor key={selected} project={project} id={selected} onBack={()=>{setSelected(null);setRevision(v=>v+1);}} />;
     return <div className="material-page">
-        <h2>Material Selection</h2>
-        <p>Choose the finishes and materials for your project, one category at a time. Save your progress and return any time before signing.</p>
+        <h2>{t('mat.title')}</h2>
+        <p>{t('mat.sub')}</p>
         {error && <p role="alert" className="material-error">{error}</p>}
-        {!records && !error && <p role="status">Loading material selections…</p>}
-        {records?.length===0 && <p>No material selection forms have been prepared yet. Contact your Project Manager.</p>}
+        {!records && !error && <p role="status">{t('mat.loading')}</p>}
+        {records?.length===0 && <p>{t('mat.none')}</p>}
         {records?.map(s=><section key={s.id} className="material-group">
-            <h3>{s.title}</h3><p>{s.kind==='selection' && s.category && CATEGORY_LABELS[s.category] ? CATEGORY_LABELS[s.category]+' · ' : ''}{s.status==='submitted'?'Signed — awaiting UBC':s.status==='confirmed'?'Confirmed by both parties':'Draft — ready to complete'}{s.parent_id ? ' · Change order for #'+s.parent_id : ''}</p>
-            <button type="button" className="material-button" onClick={()=>setSelected(s.id)}>{s.status==='draft'?'Complete form':'View selections'}</button>
+            <h3>{s.title}</h3><p>{s.kind==='selection' && s.category ? t(`mat.cat.${s.category}`)+' · ' : ''}{s.status==='submitted'?t('mat.submitted'):s.status==='confirmed'?t('mat.confirmed'):t('mat.draft')}{s.parent_id ? t('mat.changeOrderFor', { id: s.parent_id }) : ''}</p>
+            <button type="button" className="material-button" onClick={()=>setSelected(s.id)}>{s.status==='draft'?t('mat.complete'):t('mat.view')}</button>
         </section>)}
     </div>;
 }
 
 function SelectionEditor({ project,id,onBack }) {
+    const { t } = usePortalI18n();
     const [record,setRecord]=useState(null);
     const [references,setReferences]=useState({});
     const [answers,setAnswers]=useState({});
@@ -63,10 +54,10 @@ function SelectionEditor({ project,id,onBack }) {
         window.addEventListener('beforeunload',warn);
         return ()=>window.removeEventListener('beforeunload',warn);
     },[dirty]);
-    const back=()=>{if(!dirty||confirm('Leave without saving your changes?'))onBack();};
+    const back=()=>{if(!dirty||confirm(t('mat.leave')))onBack();};
     const save=async(sign=false)=>{
-        if(sign && (!name.trim()||!signature||!agreement)){setError('Enter your full name, draw your signature and confirm the acknowledgment.');return;}
-        if(sign && !confirm('Sign and send these selections to UBC? The signed form will be locked.'))return;
+        if(sign && (!name.trim()||!signature||!agreement)){setError(t('mat.missing'));return;}
+        if(sign && !confirm(t('mat.confirmSign')))return;
         setBusy(true);setError('');setMessage('');
         try{
             const payload={answers,version:record.version};
@@ -77,27 +68,27 @@ function SelectionEditor({ project,id,onBack }) {
         }catch(e){setError(e.message);if(e.status===409)setConflict(true);}
         finally{setBusy(false);}
     };
-    if(!record)return <div><button className="material-button" onClick={back}>← All forms</button><p role={error?'alert':'status'}>{error||'Loading form…'}</p></div>;
+    if(!record)return <div><button className="material-button" onClick={back}>{t('mat.back')}</button><p role={error?'alert':'status'}>{error||t('mat.loadingForm')}</p></div>;
     return <div className="material-page">
-        <button type="button" className="material-button" disabled={busy} onClick={back}>← All forms</button>
+        <button type="button" className="material-button" disabled={busy} onClick={back}>{t('mat.back')}</button>
         <h1>{record.title}</h1>
-        <p>{project.name} · Form #{record.id} · {record.status}</p>
+        <p>{project.name} · {t('mat.form', { id: record.id })} · {record.status==='submitted'?t('mat.submitted'):record.status==='confirmed'?t('mat.confirmed'):t('mat.draft')}</p>
         {error&&<p role="alert" className="material-error">{error}</p>}
-        {conflict&&<p>Please copy any unsaved entries you need, then return to the form list and reopen this form to load the latest version.</p>}
+        {conflict&&<p>{t('mat.conflict')}</p>}
         {message&&<p role="status" className="material-success">{message}</p>}
         <MaterialSelectionForm selection={record} answers={answers} references={references} disabled={busy||record.status!=='draft'||conflict}
             onChange={(key,value)=>{setAnswers(v=>({...v,[key]:value}));setDirty(true);setMessage('');}} />
         {record.status==='draft'&&<div className="material-actions">
-            <button type="button" className="material-primary" disabled={busy||conflict} onClick={()=>save()}>{busy?'Saving…':'Save draft'}</button><span>{dirty?'Unsaved changes':'Saved'}</span>
+            <button type="button" className="material-primary" disabled={busy||conflict} onClick={()=>save()}>{busy?t('common.saving'):t('mat.saveDraft')}</button><span>{dirty?t('mat.unsaved'):t('mat.saved')}</span>
         </div>}
         <section className="material-acknowledgment">
-            <h3>{record.kind==='change_order'?'Change order approval':'Client acknowledgment of selections'}</h3>
+            <h3>{record.kind==='change_order'?t('mat.coApproval'):t('mat.ack')}</h3>
             <ol>{record.acknowledgment.map((text,i)=><li key={i}>{text}</li>)}</ol>
             {record.status==='draft'&&<fieldset disabled={busy||conflict}>
-                <label>Full name<input className="material-input" maxLength={255} value={name} onChange={e=>setName(e.target.value)} autoComplete="name" /></label>
-                <p>Draw your signature</p><SignaturePad onChange={setSignature} />
-                <label><input type="checkbox" checked={agreement} onChange={e=>setAgreement(e.target.checked)} /> I have reviewed all sections and agree to the acknowledgment above.</label>
-                <div className="material-actions"><button type="button" className="material-primary" disabled={busy||conflict} onClick={()=>save(true)}>Sign & send to UBC</button></div>
+                <label>{t('common.fullName')}<input className="material-input" maxLength={255} value={name} onChange={e=>setName(e.target.value)} autoComplete="name" /></label>
+                <p>{t('mat.draw')}</p><SignaturePad onChange={setSignature} />
+                <label><input type="checkbox" checked={agreement} onChange={e=>setAgreement(e.target.checked)} /> {t('mat.agree')}</label>
+                <div className="material-actions"><button type="button" className="material-primary" disabled={busy||conflict} onClick={()=>save(true)}>{t('mat.sign')}</button></div>
             </fieldset>}
         </section>
         <MaterialSignatures selection={record} />
