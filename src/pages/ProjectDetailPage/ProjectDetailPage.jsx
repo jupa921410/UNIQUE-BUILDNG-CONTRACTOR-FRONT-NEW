@@ -1,7 +1,7 @@
 import ResponsiveImage from '../../components/ResponsiveImage';
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -182,7 +182,10 @@ function Gallery({ images, location, projectTitle, project }) {
               onClick={() => setCurrent(i)}
               aria-label={`Go to media ${i + 1}`}
             >
-              {item.url ? (
+              {item.url && item.media_type === 'video' ? (
+                // A video URL is not an image: show its first frame instead of a broken <img>.
+                <video src={`${item.url}#t=0.1`} muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+              ) : item.url ? (
                 <ResponsiveImage src={item.url} alt={project ? projectImageAlt(project, i, item) : `Project photo ${i + 1}, ${location || 'Tampa Bay FL'}`} />
               ) : (
                 <div className="pdp-thumb-placeholder">
@@ -194,6 +197,9 @@ function Gallery({ images, location, projectTitle, project }) {
                     ? '360°'
                     : 'Media'}
                 </div>
+              )}
+              {item.url && (item.media_type === 'image_360' || item.media_type === 'video') && (
+                <span className="pdp-thumb-badge">{item.media_type === 'video' ? '▶' : '360°'}</span>
               )}
             </button>
           ))}
@@ -220,6 +226,7 @@ function MetaItem({ icon, label, value }) {
 // ── Main page ──────────────────────────────────────────────────────────────
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const initialProject = getInitialProject(slug);
   const [project, setProject] = useState(initialProject);
   const [loading, setLoading] = useState(!initialProject);
@@ -247,7 +254,14 @@ export default function ProjectDetailPage() {
 
     fetchShowcaseProject(slug)
       .then((data) => {
-        if (!cancelled) setProject(data);
+        if (cancelled) return;
+        // An old address (e.g. /portfolio/complete-bathroom-remodeling) loads the
+        // project under its current slug. Move to that URL instead of fetching
+        // again forever because the slugs never match.
+        if (data?.slug && data.slug !== slug) {
+          navigate(`/portfolio/${data.slug}`, { replace: true });
+        }
+        setProject(data);
       })
       .catch((err) => {
         if (!cancelled) setError(err.message);
@@ -257,7 +271,7 @@ export default function ProjectDetailPage() {
       });
 
     return () => { cancelled = true; };
-  }, [slug, project?.slug]);
+  }, [slug, project?.slug, navigate]);
 
   // ── Loading skeleton ──
   if (loading) {

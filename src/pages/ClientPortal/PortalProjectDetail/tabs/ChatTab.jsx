@@ -75,9 +75,14 @@ export default function ChatTab({ project }) {
             <p className="portal-chat-meta">{m.sender_name} · {dateTime(m.created_at)}</p>
             {m.body && <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{m.body}</p>}
             {m.attachment_url && (
-              <a href={m.attachment_url} target="_blank" rel="noreferrer" style={{ display: 'block', marginTop: 4, fontSize: '0.78rem', fontWeight: 700 }}>
+              <button
+                type="button"
+                onClick={() => portalApi.downloadDocument({ download_url: m.attachment_url, original_name: m.attachment_name })
+                  .catch((err) => setError(err.message))}
+                style={{ display: 'block', marginTop: 4, padding: 0, border: 0, background: 'none', color: 'inherit', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, textAlign: 'left' }}
+              >
                 📎 {m.attachment_name}
-              </a>
+              </button>
             )}
           </div>
         ))}

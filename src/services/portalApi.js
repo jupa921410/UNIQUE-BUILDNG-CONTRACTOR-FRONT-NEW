@@ -267,3 +267,15 @@ export const fetchProposals = (projectId) => request(`/projects/${projectId}/pro
 export const fetchProposal = (projectId, quoteId) => request(`/projects/${projectId}/proposals/${quoteId}`);
 export const signProposal = (projectId, quoteId, payload) => request(`/projects/${projectId}/proposals/${quoteId}/sign`, { method: 'POST', body: payload });
 export const sendWarrantyRequest = (projectId, payload) => request(`/projects/${projectId}/warranty-requests`, { method: 'POST', body: payload });
+
+// Private, account-scoped portal assistant.
+export const portalAssistantApi = {
+  state: () => request('/assistant'),
+  send: (body) => request('/assistant/messages', { method: 'POST', body, timeoutMs: 180000 }),
+  resolve: (id, decision) => request('/assistant/actions/' + id, { method: 'POST', body: { decision } }),
+  reset: () => request('/assistant/reset', { method: 'POST', body: {} }),
+  upload: (conversationId, file) => {
+    const body = new FormData(); body.append('conversation_id', conversationId); body.append('file', file);
+    return request('/assistant/uploads', { method: 'POST', body, isForm: true, timeoutMs: 60000 });
+  },
+};

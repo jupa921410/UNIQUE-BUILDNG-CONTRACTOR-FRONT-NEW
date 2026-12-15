@@ -654,6 +654,14 @@ export function PortalI18nProvider({ children }) {
     if ((pref === 'es' || pref === 'en') && pref !== lang) setLangState(pref);
   }
 
+  // A client who never picked a language keeps the one they signed in with,
+  // and it is saved so portal e-mails use it too.
+  const clientId = client?.id;
+  const needsSave = Boolean(clientId) && pref !== 'es' && pref !== 'en';
+  useEffect(() => {
+    if (needsSave) portalApi.updateProfile({ preferred_locale: lang }).catch(() => {});
+  }, [needsSave, clientId, lang]);
+
   useEffect(() => {
     document.documentElement.lang = lang;
     try { window.localStorage.setItem(STORAGE_KEY, lang); } catch { /* storage blocked */ }

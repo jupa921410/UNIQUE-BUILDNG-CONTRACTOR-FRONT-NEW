@@ -1,3 +1,5 @@
+import PortalAssistant from '../PortalAssistant';
+import { portalAssistantApi } from '../../services/portalApi';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogOut, LayoutDashboard, Menu, X, UserRound, Receipt, Download } from 'lucide-react';
 import { useState } from 'react';
@@ -9,7 +11,7 @@ import './PortalLayout.css';
 
 export default function PortalLayout({ children }) {
   const { client, logout } = usePortalAuth();
-  const { t } = usePortalI18n();
+  const { t, lang } = usePortalI18n();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const { canInstall, showIosHint, installed } = useInstallPrompt();
@@ -82,6 +84,7 @@ export default function PortalLayout({ children }) {
       )}
 
       <main className="portal-main">{children}</main>
+      {client && <PortalAssistant key={'client:' + client.id} api={portalAssistantApi} accountId={client.id} portal="client" lang={lang} />}
 
       <footer className="portal-footer">
         <p>&copy; {new Date().getFullYear()} {t('layout.footer')}</p>
