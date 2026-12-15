@@ -1,5 +1,6 @@
 import { floridaConstructionPosts } from './floridaConstructionPosts.js';
 import { tampaConstructionPosts } from './tampaConstructionPosts.js';
+import { floodRecoveryPosts } from './floodRecoveryPosts.js';
 
 const county = { title: 'Hillsborough County: residential alterations', url: 'https://hcfl.gov/businesses/hillsgovhub/residential-and-mobile-home-checklists/residential-alterations-renovations' };
 const city = { title: 'City of Tampa: residential permits', url: 'https://www.tampa.gov/construction-services/residential-permits' };
@@ -8,6 +9,7 @@ const ventilation = { title: 'ENERGY STAR: indoor air quality features', url: 'h
 const storm = { title: 'Florida Division of Emergency Management: planning for your home', url: 'https://www.floridadisaster.org/planprepare/home' };
 
 export const blogPosts = [
+  ...floodRecoveryPosts,
   ...tampaConstructionPosts,
   ...floridaConstructionPosts,
   {
@@ -167,7 +169,7 @@ export const blogPosts = [
     faqs: [{ question: 'Can a small finish change affect the schedule?', answer: 'Yes. A different size, installation method, measurement, or delivery date can affect other work even when the finish looks similar.' }], sources: [],
   },
   {
-    slug: 'florida-home-renovation-storm-planning', category: 'Florida homes', service: 'remodeling', city: 'sarasota-fl', image: 'exterior',
+    slug: 'florida-home-renovation-storm-planning', related: ['flood-damage-repair-tampa-why-act-fast', 'flooded-house-options-repair-elevate-rebuild-florida'], category: 'Florida homes', service: 'remodeling', city: 'sarasota-fl', image: 'exterior',
     title: 'Storm-Aware Renovation Planning for Florida Homes',
     description: 'Include the roof, openings, drainage and temporary weather protection in a Florida renovation discussion without relying on unsupported storm claims.',
     answer: 'Include storm readiness in a Florida renovation by reviewing the condition of the home’s exterior systems and how proposed work affects them. Discuss the roof, openings, water management, and temporary weather protection with the appropriate project professionals.',
@@ -195,6 +197,19 @@ export const blogPosts = [
 }));
 
 export function getBlogPost(slug) { return blogPosts.find(post => post.slug === slug); }
+
+// Related articles: explicit `related` slugs first, then the same category, then the rest.
+export function getRelatedPosts(post, count = 3) {
+  const others = blogPosts.filter(item => item.slug !== post.slug);
+  const picked = (post.related || []).map(getBlogPost).filter(Boolean);
+  const rest = [...others.filter(item => item.category === post.category), ...others.filter(item => item.category !== post.category)];
+  return [...new Map([...picked, ...rest].map(item => [item.slug, item])).values()].slice(0, count);
+}
+
+export function faqSchema(post) {
+  if (!post.faqs?.length) return null;
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
+}
 
 export function formatBlogDate(date) {
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));

@@ -2,7 +2,7 @@ import ResponsiveImage from '../../components/ResponsiveImage';
 import { Link, useParams } from 'react-router-dom';
 import SEO, { breadcrumbSchema, SITE_URL } from '../../components/SEO/SEO';
 import NotFoundPage from '../NotFoundPage/NotFoundPage';
-import { blogPosts, getBlogPost, formatBlogDate } from '../../data/blogPosts';
+import { getBlogPost, getRelatedPosts, faqSchema, formatBlogDate } from '../../data/blogPosts';
 import { getCityData } from '../../data/serviceAreasData';
 import './BlogPage.css';
 
@@ -12,12 +12,13 @@ export default function BlogPostPage() {
   if (!post) return <NotFoundPage />;
   const url = `${SITE_URL}/blog/${post.slug}`;
   const nearby = getCityData(post.city);
-  const related = [...blogPosts.filter(item => item.slug !== slug && item.category === post.category), ...blogPosts.filter(item => item.slug !== slug && item.category !== post.category)].slice(0, 3);
+  const related = getRelatedPosts(post);
   return <main className="blog-page">
     <SEO title={post.title} description={post.description} path={`/blog/${post.slug}`} type="article" schema={[
       { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url, headline: post.title, description: post.description, image: `${SITE_URL}/blog/images/${post.image}.webp`, datePublished: post.date, dateModified: post.date, author: { '@type': 'Organization', name: post.author, url: `${SITE_URL}/aboutus` }, publisher: { '@id': `${SITE_URL}/#business` }, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'en-US', articleSection: post.category },
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),
-    ]} />
+      faqSchema(post),
+    ].filter(Boolean)} />
     <article>
       <header className="blog-heading blog-post-heading container"><nav aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><Link to="/blog">Journal</Link></nav><p className="blog-eyebrow">{post.category}</p><h1>{post.title}</h1><p className="blog-byline">By <Link to="/aboutus">{post.author}</Link> · <time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {post.readingMinutes} min read</p></header>
       <figure className="container blog-cover"><ResponsiveImage src={`/blog/images/${post.image}.webp`} alt={`Architectural concept for ${post.title.toLowerCase()}`} width="960" height="640" fetchPriority="high" /><figcaption>Architectural inspiration. This image is a concept, not a documented project.</figcaption></figure>

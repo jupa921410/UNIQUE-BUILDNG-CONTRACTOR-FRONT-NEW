@@ -40,7 +40,7 @@ export const floridaConstructionPosts = [
     sources: [sources.code],
   },
   {
-    slug: 'pinellas-flood-zone-remodeling-substantial-improvement', category: 'Coastal & local planning', service: 'remodeling', city: 'st-pete-beach-fl', image: 'exterior',
+    slug: 'pinellas-flood-zone-remodeling-substantial-improvement', related: ['flooded-house-options-repair-elevate-rebuild-florida', 'flooded-house-restoration-process-tampa-bay'], category: 'Coastal & local planning', service: 'remodeling', city: 'st-pete-beach-fl', image: 'exterior',
     title: 'Pinellas Flood-Zone Remodels and the 50% Rule',
     description: 'Plan a Pinellas flood-zone remodel with early checks for substantial improvement, building valuation, prior work and floodplain documentation.',
     answer: 'Before pricing a flood-zone renovation, ask the local floodplain administrator how substantial improvement and substantial damage rules apply to the property. The calculation concerns the structure and eligible project costs, with local requirements that must be confirmed.',
