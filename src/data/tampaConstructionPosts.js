@@ -6,7 +6,7 @@ const inspections = { title: 'City of Tampa: construction services questions and
 // Local planning examples describe questions to investigate, not parcel-specific findings.
 export const tampaConstructionPosts = [
   {
-    slug: 'new-home-construction-tampa-planning', category: 'New construction', service: 'new-construction', city: 'tampa-fl', image: 'exterior',
+    slug: 'new-home-construction-tampa-planning', category: 'New construction', service: 'new-construction', city: 'tampa-fl', image: 'new-home-construction-tampa-planning',
     title: 'New Home Construction in Tampa: Where to Start',
     description: 'Plan new home construction in Tampa with a practical guide to lot feasibility, design coordination, site costs, inspections and builder proposals.',
     answer: 'Start new home construction in Tampa by confirming the permitting jurisdiction and investigating the lot before finalizing the floor plan. Coordinate the survey, utility information, site constraints, design documents and construction budget so the proposed home fits both the property and your priorities.',
@@ -23,7 +23,7 @@ export const tampaConstructionPosts = [
     ], sources: [tampa, inspections],
   },
   {
-    slug: 'south-tampa-home-addition-design-checklist', category: 'Additions', service: 'additions', city: 'south-tampa-fl', image: 'exterior',
+    slug: 'south-tampa-home-addition-design-checklist', category: 'Additions', service: 'additions', city: 'south-tampa-fl', image: 'south-tampa-home-addition-design-checklist',
     title: 'South Tampa Home Additions: A Design Checklist',
     description: 'Plan a South Tampa home addition around existing structure, room connections, roof design, site access and a clearly defined construction scope.',
     answer: 'A successful South Tampa home addition starts with two checks: whether the site can accommodate the proposed work and how the new rooms will connect to the existing house. Evaluate structure, roof transitions, drainage, utilities and daily circulation before choosing finishes or committing to a footprint.',
@@ -39,7 +39,7 @@ export const tampaConstructionPosts = [
     ], sources: [tampa, additions],
   },
   {
-    slug: 'carrollwood-lutz-whole-home-renovation-planning', category: 'Remodeling', service: 'remodeling', city: 'carrollwood-fl', image: 'interior',
+    slug: 'carrollwood-lutz-whole-home-renovation-planning', category: 'Remodeling', service: 'remodeling', city: 'carrollwood-fl', image: 'carrollwood-lutz-whole-home-renovation-planning',
     title: 'Carrollwood and Lutz Home Renovation Planning',
     description: 'Plan a home renovation in Carrollwood or Lutz with clear priorities for existing conditions, layout changes, systems, selections and occupied-home logistics.',
     answer: 'Plan a Carrollwood or Lutz home renovation by documenting existing conditions and separating layout needs from finish upgrades. Coordinate structural questions, electrical and plumbing work, heating and cooling, and material selections before setting a demolition date. Verify the permitting authority for the exact address.',
@@ -55,7 +55,7 @@ export const tampaConstructionPosts = [
     ], sources: [county, { title: 'Hillsborough County: residential renovation submissions', url: 'https://hcfl.gov/businesses/hillsgovhub/residential-and-mobile-home-checklists/residential-alterations-renovations' }],
   },
   {
-    slug: 'brandon-riverview-building-lot-feasibility', category: 'New construction', service: 'new-construction', city: 'riverview-fl', image: 'materials',
+    slug: 'brandon-riverview-building-lot-feasibility', category: 'New construction', service: 'new-construction', city: 'riverview-fl', image: 'brandon-riverview-building-lot-feasibility',
     title: 'Building in Brandon or Riverview: Check the Lot First',
     description: 'Evaluate a building lot in Brandon or Riverview before design: review surveys, access, utilities, drainage, site-work allowances and construction logistics.',
     answer: 'Before building in Brandon or Riverview, investigate the parcel rather than relying on lot size or a listing description. Confirm legal and physical access, survey information, utilities, drainage questions and the permitting authority. Use the findings to define a buildable concept and a transparent site-work budget.',

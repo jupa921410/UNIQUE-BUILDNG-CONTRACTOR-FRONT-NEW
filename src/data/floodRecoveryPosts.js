@@ -25,7 +25,7 @@ const cluster = {
 
 export const floodRecoveryPosts = [
   {
-    slug: cluster.fast, category: 'Flood recovery', service: 'remodeling', city: 'tampa-fl', image: 'interior', related: [cluster.process, cluster.options, cluster.insurance],
+    slug: cluster.fast, category: 'Flood recovery', service: 'remodeling', city: 'tampa-fl', image: cluster.fast, related: [cluster.process, cluster.options, cluster.insurance],
     title: 'Flood Damage Repair in Tampa: Why Acting Fast Matters',
     description: 'Why flood damage repair should start fast in Tampa homes: mold within 24–48 hours, hidden moisture, insurance proof and the first steps to take after a flood.',
     answer: 'Flood damage repair should start as soon as the home is safe, because floodwater keeps causing damage after it drains. Materials left wet usually grow mold within 24 to 48 hours, moisture spreads into framing and subfloors, and delays make the loss harder to document for insurance. Fast drying and a planned repair limit how far the damage spreads.',
@@ -44,7 +44,7 @@ export const floodRecoveryPosts = [
     sources: [sources.epaFlood, sources.cdcMold, sources.floodDocument, sources.license],
   },
   {
-    slug: cluster.process, category: 'Flood recovery', service: 'remodeling', city: 'st-petersburg-fl', image: 'materials', related: [cluster.fast, cluster.floors, cluster.options],
+    slug: cluster.process, category: 'Flood recovery', service: 'remodeling', city: 'st-petersburg-fl', image: cluster.process, related: [cluster.fast, cluster.floors, cluster.options],
     title: 'Flooded House Restoration: The Step-by-Step Process in Tampa Bay',
     description: 'The flooded house restoration process step by step for Tampa Bay homes: safety, documentation, tear-out, drying, moisture testing, permits and rebuild.',
     answer: 'Flooded house restoration usually follows five steps: make the property safe, document the damage, remove water and wet materials, dry the structure and verify moisture levels, then rebuild with permits where required. Closing walls before the framing and slab are verified dry is one of the most common reasons problems return.',
@@ -63,7 +63,7 @@ export const floodRecoveryPosts = [
     sources: [sources.epaFlood, sources.cdcMold, sources.femaClaim, sources.hillsboroughAlterations],
   },
   {
-    slug: cluster.options, category: 'Flood recovery', service: 'new-construction', city: 'clearwater-fl', image: 'exterior', related: [cluster.floodZone, cluster.process, cluster.insurance],
+    slug: cluster.options, category: 'Flood recovery', service: 'new-construction', city: 'clearwater-fl', image: cluster.options, related: [cluster.floodZone, cluster.process, cluster.insurance],
     title: 'Flooded House Options in Florida: Repair, Elevate, Rebuild or Sell',
     description: 'What to do with a flooded house in Florida: compare repair, elevation, rebuild or sale, and how the FEMA 50% rule and flood insurance shape your options.',
     answer: 'After a flood, Florida homeowners usually choose among repairing in place, repairing and elevating, demolishing and rebuilding, or selling. In a Special Flood Hazard Area, the local substantial damage determination often narrows the choice, because a home whose repair cost reaches 50 percent of its pre-flood market value must meet current floodplain rules.',
@@ -82,7 +82,7 @@ export const floodRecoveryPosts = [
     sources: [sources.substantialDamage, sources.icc, sources.hillsborough50, sources.pinellasFlood],
   },
   {
-    slug: cluster.insurance, category: 'Flood recovery', service: 'projectmanagement', city: 'riverview-fl', image: 'materials', related: [cluster.fast, cluster.process, cluster.options],
+    slug: cluster.insurance, category: 'Flood recovery', service: 'projectmanagement', city: 'riverview-fl', image: cluster.insurance, related: [cluster.fast, cluster.process, cluster.options],
     title: 'How to Document Flood Damage for Insurance in Florida',
     description: 'How to document flood damage for an insurance claim in Florida so the adjuster report and the contractor repair estimate describe the same scope.',
     answer: 'To document flood damage for insurance, photograph and video every room before cleanup, measure the waterline, and keep a room-by-room list of damaged materials and contents with receipts. Share the same documentation with your adjuster and your contractor so the claim and the repair estimate describe the same scope.',
@@ -101,7 +101,7 @@ export const floodRecoveryPosts = [
     sources: [sources.floodDocument, sources.floodClaim, sources.femaClaim, sources.hillsborough50],
   },
   {
-    slug: cluster.floors, category: 'Flood recovery', service: 'flooring', city: 'brandon-fl', image: 'flooring', related: [cluster.process, cluster.fast, cluster.storm],
+    slug: cluster.floors, category: 'Flood recovery', service: 'flooring', city: 'brandon-fl', image: cluster.floors, related: [cluster.process, cluster.fast, cluster.storm],
     title: 'Replacing Flooring and Drywall After a Flood in Tampa Bay',
     description: 'Which flooring and drywall must be replaced after a flood, how to confirm the slab is dry, and the best flood-resistant floors for Tampa Bay homes.',
     answer: 'After a flood, carpet, pad, laminate, wet insulation and drywall are usually replaced, while well-bonded tile and concrete can often be cleaned and kept. Install new flooring and drywall only after moisture readings confirm the slab and framing are dry, and choose water-tolerant materials below the likely flood level.',
