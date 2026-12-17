@@ -13,6 +13,14 @@ DirectorySlash Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteRule ^portfolio/dental-clinic-addition/?$ /portfolio/dental-clinic-addition-dunedin-fl [R=301,L]
+  RewriteRule ^portfolio/bathroom-remodel/?$ /portfolio/bathroom-remodel-st-petersburg-fl [R=301,L]
+  RewriteRule ^portfolio/remodeling-project/?$ /portfolio/remodeling-project-clearwater-beach-fl [R=301,L]
+  RewriteRule ^portfolio/complete-bathroom-remodeling/?$ /portfolio/complete-bathroom-remodeling-zephyrhills-fl [R=301,L]
+  RewriteRule ^portfolio/3/?$ /portfolio [R=301,L]
+  RewriteRule ^portfolio/new-home/?$ /portfolio/new-house [R=301,L]
+  RewriteRule ^portfolio/new-construction-3/?$ /portfolio/new-construction [R=301,L]
+  RewriteRule ^portfolio/bathroom-remodeling-project-completed/?$ /portfolio/complete-bathroom-remodeling-zephyrhills-fl [R=301,L]
 
   # 0. Canonical URL in one hop: https://www.uniquebuildingcontractors.com/...
   #    Bare domain (http or https) goes to https://www.
