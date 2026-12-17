@@ -52,6 +52,7 @@ const ServiceAreasPage = lazy(() => import('./pages/ServiceAreasPage/ServiceArea
 const CityPage = lazy(() => import('./pages/CityPage/CityPage'))
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage/ThankYouPage'))
 const QualifyPage = lazy(() => import('./pages/QualifyPage/QualifyPage'))
+const SubcontractorRegisterPage = lazy(() => import('./pages/SubcontractorRegisterPage/SubcontractorRegisterPage'))
 
 const FinancingPage = lazy(() => import('./pages/FinancingPage/FinancingPage'))
 
@@ -129,6 +130,7 @@ function App() {
           <Route path="/service-areas/:citySlug" element={<CityPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/get-started" element={<QualifyPage />} />
+          <Route path="/subcontractors" element={<SubcontractorRegisterPage />} />
           <Route path="/service/:id" element={<LegacyServiceRedirect />} />
           <Route path="/services/kitchensabdathrooms" element={<Navigate to="/services/kitchens-bathrooms" replace />} />
           <Route path="*" element={<NotFoundPage />} />

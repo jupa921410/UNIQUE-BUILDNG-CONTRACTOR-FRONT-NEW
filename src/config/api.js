@@ -21,6 +21,12 @@ export const API_ENDPOINTS = {
    * GET  /api/qualify/prefill/{token} → datos de contacto para links personalizados (?ref=TOKEN)
    */
   QUALIFY_FORM: `${API_BASE_URL}/api/qualify`,
+  /**
+   * Registro de subcontractors (página /subcontractors).
+   * POST /api/subcontractors/register → crea el subcontractor en el CRM como inactivo, origen "website".
+   */
+  SUBCONTRACTOR_REGISTER: `${API_BASE_URL}/api/subcontractors/register`,
+
   QUALIFY_PREFILL: (token) => `${API_BASE_URL}/api/qualify/prefill/${encodeURIComponent(token)}`,
 
   /**
