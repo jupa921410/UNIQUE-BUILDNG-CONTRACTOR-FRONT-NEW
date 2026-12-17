@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { businessSchema, SITE_URL } from '../src/data/businessSchema.js';
 import { PHASE1_CITIES } from '../src/data/serviceAreasData.js';
 import { serviceContent } from '../src/data/serviceContent.js';
+import { blogPosts } from '../src/data/blogPosts.js';
 
 const dist = 'dist';
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
@@ -54,6 +55,10 @@ for (const service of serviceContent) {
 for (const city of PHASE1_CITIES) {
   const path = `/service-areas/${city.slug}`;
   if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing public service-area route ${path}`);
+}
+for (const post of blogPosts) {
+  const path = `/blog/${post.slug}`;
+  if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing blog article ${path}`);
 }
 if (JSON.stringify(businessSchema.areaServed.map(item => item.url).sort()) !== JSON.stringify(PHASE1_CITIES.map(item => `${SITE_URL}/service-areas/${item.slug}`).sort())) errors.push('Business service areas do not match landing pages');
 const notFound = await readFile(join(dist, '404.html'), 'utf8');

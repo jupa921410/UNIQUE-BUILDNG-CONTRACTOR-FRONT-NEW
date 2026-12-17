@@ -1,5 +1,6 @@
 import { floridaConstructionPosts } from './floridaConstructionPosts.js';
 import { tampaConstructionPosts } from './tampaConstructionPosts.js';
+import { floodRecoveryPosts } from './floodRecoveryPosts.js';
 
 const county = { title: 'Hillsborough County: residential alterations', url: 'https://hcfl.gov/businesses/hillsgovhub/residential-and-mobile-home-checklists/residential-alterations-renovations' };
 const city = { title: 'City of Tampa: residential permits', url: 'https://www.tampa.gov/construction-services/residential-permits' };
@@ -8,10 +9,11 @@ const ventilation = { title: 'ENERGY STAR: indoor air quality features', url: 'h
 const storm = { title: 'Florida Division of Emergency Management: planning for your home', url: 'https://www.floridadisaster.org/planprepare/home' };
 
 export const blogPosts = [
+  ...floodRecoveryPosts,
   ...tampaConstructionPosts,
   ...floridaConstructionPosts,
   {
-    slug: 'kitchen-remodel-planning-tampa', category: 'Kitchens', service: 'kitchens-bathrooms', city: 'tampa-fl', image: 'interior',
+    slug: 'kitchen-remodel-planning-tampa', category: 'Kitchens', service: 'kitchens-bathrooms', city: 'tampa-fl', image: 'kitchen-remodel-planning-tampa',
     title: 'How to Plan a Kitchen Remodel in Tampa',
     description: 'Plan a Tampa kitchen remodel around layout, cabinetry, appliances and a clear scope. Learn which decisions to make before construction starts.',
     answer: 'Start a Tampa kitchen remodel by identifying what does not work in the room, deciding whether the layout will change, and documenting appliances and cabinetry before requesting a detailed proposal.',
@@ -23,7 +25,7 @@ export const blogPosts = [
     faqs: [{ question: 'Should I keep my current kitchen layout?', answer: 'Keep it if it supports the way you cook and move through the room. Compare the functional benefit of a new layout with the additional work it creates before deciding.' }], sources: [],
   },
   {
-    slug: 'kitchen-remodel-budget-tampa-bay', category: 'Budget & planning', service: 'kitchens-bathrooms', city: 'riverview-fl', image: 'materials',
+    slug: 'kitchen-remodel-budget-tampa-bay', category: 'Budget & planning', service: 'kitchens-bathrooms', city: 'riverview-fl', image: 'kitchen-remodel-budget-tampa-bay',
     title: 'What Affects a Kitchen Remodel Budget in Tampa Bay?',
     description: 'Understand the choices that shape a Tampa Bay kitchen remodeling budget, from layout changes and cabinetry to allowances and existing conditions.',
     answer: 'A kitchen remodeling budget depends on the scope of work, existing conditions, cabinetry, appliance choices, surfaces, and changes to plumbing or electrical systems. A room size alone is not enough to price the work.',
@@ -35,7 +37,7 @@ export const blogPosts = [
     faqs: [{ question: 'Can I get an accurate kitchen quote from square footage?', answer: 'Square footage is a starting point, but it does not describe cabinetry, utility changes, product choices, or existing conditions. A project-specific scope is needed.' }], sources: [],
   },
   {
-    slug: 'bathroom-remodel-planning-clearwater', category: 'Bathrooms', service: 'kitchens-bathrooms', city: 'clearwater-fl', image: 'bathroom',
+    slug: 'bathroom-remodel-planning-clearwater', category: 'Bathrooms', service: 'kitchens-bathrooms', city: 'clearwater-fl', image: 'bathroom-remodel-planning-clearwater',
     title: 'Bathroom Remodel Planning in Clearwater',
     description: 'A practical Clearwater bathroom remodeling guide covering layout, storage, shower details, ventilation and the decisions to resolve before work.',
     answer: 'Plan a Clearwater bathroom remodel around safe movement, shower and vanity dimensions, storage, water management, and ventilation. Resolve these functional details before choosing decorative finishes.',
@@ -47,7 +49,7 @@ export const blogPosts = [
     faqs: [{ question: 'Should I buy bathroom tile before planning the shower?', answer: 'Confirm the shower layout, drain, installation system, and tile suitability first. Tile size and thickness can affect layout and transitions.' }], sources: [ventilation],
   },
   {
-    slug: 'walk-in-shower-remodel-planning', category: 'Bathrooms', service: 'kitchens-bathrooms', city: 'st-petersburg-fl', image: 'bathroom',
+    slug: 'walk-in-shower-remodel-planning', category: 'Bathrooms', service: 'kitchens-bathrooms', city: 'st-petersburg-fl', image: 'walk-in-shower-remodel-planning',
     title: 'Planning a Walk-In Shower Remodel in Tampa Bay',
     description: 'Explore the practical decisions behind a walk-in shower: entry height, drainage, glass, storage, cleaning and coordination with the existing floor.',
     answer: 'A walk-in shower should be planned as a coordinated floor, drain, waterproofing, and enclosure system. An open appearance does not by itself make a shower easy to enter, comfortable to use, or able to contain water.',
@@ -59,7 +61,7 @@ export const blogPosts = [
     faqs: [{ question: 'Can every bathroom have a curbless shower?', answer: 'That cannot be determined from appearance alone. Floor structure, drainage, available space, and the complete installation details need an individual review.' }], sources: [],
   },
   {
-    slug: 'flooring-options-florida-homes', category: 'Flooring', service: 'flooring', city: 'brandon-fl', image: 'flooring',
+    slug: 'flooring-options-florida-homes', category: 'Flooring', service: 'flooring', city: 'brandon-fl', image: 'flooring-options-florida-homes',
     title: 'How to Compare Flooring for Florida Homes',
     description: 'Compare tile, luxury vinyl and engineered wood for a Florida home by room use, moisture exposure, subfloor preparation and maintenance needs.',
     answer: 'Choose flooring for a Florida home by matching the product to room use, moisture exposure, subfloor conditions, maintenance, and installation requirements. No single material is the best choice for every room.',
@@ -71,7 +73,7 @@ export const blogPosts = [
     faqs: [{ question: 'Is a waterproof floor enough to solve moisture problems?', answer: 'No. The condition causing moisture and the installation requirements still need evaluation. A product claim does not replace a review of the subfloor or surrounding assembly.' }], sources: [],
   },
   {
-    slug: 'remodeling-permits-tampa-hillsborough', category: 'Local planning', service: 'remodeling', city: 'tampa-fl', image: 'exterior',
+    slug: 'remodeling-permits-tampa-hillsborough', category: 'Local planning', service: 'remodeling', city: 'tampa-fl', image: 'remodeling-permits-tampa-hillsborough',
     title: 'Where to Start With Tampa Remodeling Permits',
     description: 'Find the right starting point for a Tampa or Hillsborough County remodeling permit and learn what to ask before preparing plans or starting work.',
     answer: 'Start a Tampa-area permit inquiry by confirming which authority serves the property address and describing the complete proposed scope. A Tampa mailing address alone does not tell you which office reviews the work.',
@@ -83,7 +85,7 @@ export const blogPosts = [
     faqs: [{ question: 'Does a Tampa mailing address mean I use City of Tampa permits?', answer: 'Do not assume so. Confirm the permitting authority for the specific property address before following an application route.' }], sources: [city, county],
   },
   {
-    slug: 'choose-remodeling-contractor-tampa-bay', category: 'Hiring a contractor', service: 'projectmanagement', city: 'tampa-fl', image: 'materials',
+    slug: 'choose-remodeling-contractor-tampa-bay', category: 'Hiring a contractor', service: 'projectmanagement', city: 'tampa-fl', image: 'choose-remodeling-contractor-tampa-bay',
     title: 'How to Compare Remodeling Contractors in Tampa Bay',
     description: 'Compare Tampa Bay remodeling contractors using license verification, relevant project experience, clear scopes and a documented communication plan.',
     answer: 'Compare remodeling contractors by verifying credentials, reviewing relevant work, aligning the proposed scope, and asking how communication and changes are handled. The lowest total alone does not establish the best fit.',
@@ -95,7 +97,7 @@ export const blogPosts = [
     faqs: [{ question: 'Where can I check a Florida contractor license?', answer: 'Use Florida DBPR’s official license verification resources and check the identity associated with the proposal and agreement.' }], sources: [license],
   },
   {
-    slug: 'home-addition-planning-riverview', category: 'Additions', service: 'additions', city: 'riverview-fl', image: 'exterior',
+    slug: 'home-addition-planning-riverview', category: 'Additions', service: 'additions', city: 'riverview-fl', image: 'home-addition-planning-riverview',
     title: 'Planning a Home Addition in Riverview',
     description: 'Plan a Riverview home addition around the property, existing home, room connections, utility needs and a defined design and construction scope.',
     answer: 'Start a Riverview home addition by defining the space you need and checking how the proposed room connects to the existing home and property. Floor area is only one part of the feasibility discussion.',
@@ -107,7 +109,7 @@ export const blogPosts = [
     faqs: [{ question: 'Can I plan an addition from a room size alone?', answer: 'No. The site, existing structure, circulation, utilities, and local review process need to be considered with the desired room dimensions.' }], sources: [{ title: 'Hillsborough County: residential checklists', url: 'https://hcfl.gov/businesses/hillsgovhub/residential-and-mobile-home-checklists' }],
   },
   {
-    slug: 'remodel-or-build-new-tampa-bay', category: 'New construction', service: 'new-construction', city: 'wesley-chapel-fl', image: 'villa',
+    slug: 'remodel-or-build-new-tampa-bay', category: 'New construction', service: 'new-construction', city: 'wesley-chapel-fl', image: 'remodel-or-build-new-tampa-bay',
     title: 'Remodel or Build New in Tampa Bay?',
     description: 'Compare remodeling and new construction in Tampa Bay using the property, existing conditions, design goals, disruption and complete project scope.',
     answer: 'Choose between remodeling and new construction by comparing how each option meets your goals on the actual property. Review existing conditions, design flexibility, disruption, and the complete scope before comparing costs.',
@@ -119,7 +121,7 @@ export const blogPosts = [
     faqs: [{ question: 'Is remodeling always cheaper than building new?', answer: 'No universal answer applies. The extent of changes, existing conditions, site work, and what each proposal includes determine the comparison.' }], sources: [],
   },
   {
-    slug: 'condo-remodel-planning-clearwater-st-petersburg', category: 'Local planning', service: 'remodeling', city: 'clearwater-fl', image: 'interior',
+    slug: 'condo-remodel-planning-clearwater-st-petersburg', category: 'Local planning', service: 'remodeling', city: 'clearwater-fl', image: 'condo-remodel-planning-clearwater-st-petersburg',
     title: 'Planning a Condo Remodel in Clearwater or St. Petersburg',
     description: 'Prepare for a Clearwater or St. Petersburg condo remodel by coordinating building rules, deliveries, access, shared systems and local permit questions.',
     answer: 'A condo remodel needs coordination with both the project team and building management. Obtain the building’s renovation instructions, confirm the permitting authority, and resolve access and shared-system questions before scheduling work.',
@@ -131,7 +133,7 @@ export const blogPosts = [
     faqs: [{ question: 'Does condo association approval replace a permit?', answer: 'Treat them as separate questions. Confirm building requirements with management and permit requirements with the authority serving the address.' }], sources: [{ title: 'Pinellas County: permitting guide', url: 'https://pinellas.gov/permitting-guide/' }],
   },
   {
-    slug: 'whole-home-remodel-sequence-tampa', category: 'Budget & planning', service: 'remodeling', city: 'tampa-fl', image: 'interior',
+    slug: 'whole-home-remodel-sequence-tampa', category: 'Budget & planning', service: 'remodeling', city: 'tampa-fl', image: 'whole-home-remodel-sequence-tampa',
     title: 'How to Sequence a Whole-Home Remodel in Tampa',
     description: 'Organize a Tampa whole-home remodel around design decisions, trade coordination, material availability and a practical plan for living through work.',
     answer: 'Sequence a whole-home remodel by resolving the design and major selections, coordinating work that will be concealed, and protecting finished areas as installation progresses. The exact order depends on the scope and whether the home remains occupied.',
@@ -143,7 +145,7 @@ export const blogPosts = [
     faqs: [{ question: 'Should I remodel one room at a time?', answer: 'That can help maintain some usable space, but it can also repeat protection and coordination work. Compare phased and combined approaches against the household’s needs and project dependencies.' }], sources: [],
   },
   {
-    slug: 'prepare-home-remodeling-consultation', category: 'Hiring a contractor', service: 'projectmanagement', city: 'brandon-fl', image: 'materials',
+    slug: 'prepare-home-remodeling-consultation', category: 'Hiring a contractor', service: 'projectmanagement', city: 'brandon-fl', image: 'prepare-home-remodeling-consultation',
     title: 'What to Prepare for a Remodeling Consultation',
     description: 'Make a remodeling consultation more useful with photos, goals, budget priorities, property details and questions about the next planning steps.',
     answer: 'Prepare a remodeling consultation by gathering a short project description, the property address, useful photos, a budget range, and your preferred timing. You do not need a finished design to begin the conversation.',
@@ -155,7 +157,7 @@ export const blogPosts = [
     faqs: [{ question: 'Do I need completed plans before calling a contractor?', answer: 'Not for an initial conversation. Explain your goals and ask what design or documentation is needed for the next stage of your particular project.' }], sources: [],
   },
   {
-    slug: 'remodeling-change-orders-explained', category: 'Budget & planning', service: 'projectmanagement', city: 'lutz-fl', image: 'materials',
+    slug: 'remodeling-change-orders-explained', category: 'Budget & planning', service: 'projectmanagement', city: 'lutz-fl', image: 'remodeling-change-orders-explained',
     title: 'Remodeling Change Orders: What to Document',
     description: 'Learn how to document remodeling changes clearly, including the reason, revised scope, price, schedule effect and the decision needed to proceed.',
     answer: 'A remodeling change order records an agreed change to the original scope. It should explain the work, its price or pricing basis, the effect on timing, and the required approval before the changed work proceeds.',
@@ -167,7 +169,7 @@ export const blogPosts = [
     faqs: [{ question: 'Can a small finish change affect the schedule?', answer: 'Yes. A different size, installation method, measurement, or delivery date can affect other work even when the finish looks similar.' }], sources: [],
   },
   {
-    slug: 'florida-home-renovation-storm-planning', category: 'Florida homes', service: 'remodeling', city: 'sarasota-fl', image: 'exterior',
+    slug: 'florida-home-renovation-storm-planning', related: ['flood-damage-repair-tampa-why-act-fast', 'flooded-house-options-repair-elevate-rebuild-florida'], category: 'Florida homes', service: 'remodeling', city: 'sarasota-fl', image: 'florida-home-renovation-storm-planning',
     title: 'Storm-Aware Renovation Planning for Florida Homes',
     description: 'Include the roof, openings, drainage and temporary weather protection in a Florida renovation discussion without relying on unsupported storm claims.',
     answer: 'Include storm readiness in a Florida renovation by reviewing the condition of the home’s exterior systems and how proposed work affects them. Discuss the roof, openings, water management, and temporary weather protection with the appropriate project professionals.',
@@ -179,7 +181,7 @@ export const blogPosts = [
     faqs: [{ question: 'Does a remodel make my home hurricane proof?', answer: 'No such blanket promise should be made. The condition, design, products, installation, and exposure of the particular home need evaluation.' }], sources: [storm],
   },
   {
-    slug: 'remodeling-final-walkthrough-checklist', category: 'Budget & planning', service: 'remodeling', city: 'palm-harbor-fl', image: 'interior',
+    slug: 'remodeling-final-walkthrough-checklist', category: 'Budget & planning', service: 'remodeling', city: 'palm-harbor-fl', image: 'remodeling-final-walkthrough-checklist',
     title: 'A Home Remodeling Final Walkthrough Checklist',
     description: 'Prepare for a remodeling final walkthrough with a room-by-room review, a clear punch list, product care information and project closeout questions.',
     answer: 'Use a remodeling final walkthrough to compare the completed work with the agreed scope, record any remaining items, and collect care and closeout information. Keep the review specific and assign a next step to each open item.',
@@ -195,6 +197,19 @@ export const blogPosts = [
 }));
 
 export function getBlogPost(slug) { return blogPosts.find(post => post.slug === slug); }
+
+// Related articles: explicit `related` slugs first, then the same category, then the rest.
+export function getRelatedPosts(post, count = 3) {
+  const others = blogPosts.filter(item => item.slug !== post.slug);
+  const picked = (post.related || []).map(getBlogPost).filter(Boolean);
+  const rest = [...others.filter(item => item.category === post.category), ...others.filter(item => item.category !== post.category)];
+  return [...new Map([...picked, ...rest].map(item => [item.slug, item])).values()].slice(0, count);
+}
+
+export function faqSchema(post) {
+  if (!post.faqs?.length) return null;
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
+}
 
 export function formatBlogDate(date) {
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));

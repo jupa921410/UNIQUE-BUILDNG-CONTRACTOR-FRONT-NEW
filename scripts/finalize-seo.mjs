@@ -1,4 +1,4 @@
-import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import sharp from 'sharp';
 import { businessSchema, SITE_URL } from '../src/data/businessSchema.js';
@@ -71,7 +71,10 @@ export async function finalizeSeo(dist) {
         lines[lines.length - 1] += word + ' ';
       }
       const text = `<svg width="1200" height="630"><rect width="590" height="630" fill="#112033"/><text x="55" y="85" font-size="20" font-family="sans-serif" fill="#c19d63">UNIQUE BUILDING CONTRACTORS</text><text x="55" y="190" font-family="sans-serif" font-size="38" font-weight="600" fill="white">${lines.slice(0, 7).map((line, index) => `<tspan x="55" dy="${index ? 50 : 0}">${escape(line.trim())}</tspan>`).join('')}</text><text x="55" y="570" font-family="sans-serif" font-size="21" fill="#c19d63">TAMPA BAY, FL · (813) 523-7828</text></svg>`;
-      const image = await sharp(join(dist, 'blog/images/interior.webp')).resize(610, 630, { fit: 'cover' }).toBuffer();
+      // Blog articles use their own cover image; every other page keeps the default photo.
+      const articleImage = route.startsWith('blog/') ? join(dist, 'blog/images', `${route.slice(5)}.webp`) : null;
+      const previewSource = articleImage && await stat(articleImage).then(() => true, () => false) ? articleImage : join(dist, 'blog/images/interior.webp');
+      const image = await sharp(previewSource).resize(610, 630, { fit: 'cover' }).toBuffer();
       await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#112033' } }).composite([{ input: image, left: 590, top: 0 }, { input: Buffer.from(text) }]).jpeg({ quality: 76 }).toFile(join(dist, 'previews', previewName));
       const previewUrl = `${SITE_URL}/previews/${previewName}`;
       html = html.replace(/(<meta\s+(?:name|property)="(?:og:image|twitter:image)"\s+content=")[^"]*("[^>]*>)/g, (_, before, after) => before + previewUrl + after);

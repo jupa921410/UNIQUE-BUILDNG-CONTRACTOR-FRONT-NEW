@@ -12,7 +12,7 @@ const sources = {
 
 export const floridaConstructionPosts = [
   {
-    slug: 'florida-building-permit-process-homeowners', category: 'Permits & codes', service: 'projectmanagement', city: 'riverview-fl', image: 'materials',
+    slug: 'florida-building-permit-process-homeowners', category: 'Permits & codes', service: 'projectmanagement', city: 'riverview-fl', image: 'florida-building-permit-process-homeowners',
     title: 'Florida Building Permits: A Homeowner Process Guide',
     description: 'Follow the Florida building permit process from jurisdiction checks and plan review to inspections, revisions and project closeout.',
     answer: 'Begin with the property address and a written scope. Confirm the permitting authority, identify the required plans and trade permits, submit a coordinated application, resolve review comments, and complete the required inspections and closeout.',
@@ -26,7 +26,7 @@ export const floridaConstructionPosts = [
     sources: [sources.hillsborough, sources.pinellas],
   },
   {
-    slug: 'florida-building-code-remodeling-existing-homes', category: 'Permits & codes', service: 'remodeling', city: 'tampa-fl', image: 'interior',
+    slug: 'florida-building-code-remodeling-existing-homes', category: 'Permits & codes', service: 'remodeling', city: 'tampa-fl', image: 'florida-building-code-remodeling-existing-homes',
     title: 'Florida Building Code: Planning an Existing-Home Remodel',
     description: 'Understand how Florida building codes affect remodeling plans, existing conditions, trade coordination and inspections before selecting finishes.',
     answer: 'A remodel needs a scope-specific code review. Ask the design and construction team to confirm the applicable code edition and requirements for the existing building, proposed alterations and affected systems with the local building department.',
@@ -40,7 +40,7 @@ export const floridaConstructionPosts = [
     sources: [sources.code],
   },
   {
-    slug: 'pinellas-flood-zone-remodeling-substantial-improvement', category: 'Coastal & local planning', service: 'remodeling', city: 'st-pete-beach-fl', image: 'exterior',
+    slug: 'pinellas-flood-zone-remodeling-substantial-improvement', related: ['flooded-house-options-repair-elevate-rebuild-florida', 'flooded-house-restoration-process-tampa-bay'], category: 'Coastal & local planning', service: 'remodeling', city: 'st-pete-beach-fl', image: 'pinellas-flood-zone-remodeling-substantial-improvement',
     title: 'Pinellas Flood-Zone Remodels and the 50% Rule',
     description: 'Plan a Pinellas flood-zone remodel with early checks for substantial improvement, building valuation, prior work and floodplain documentation.',
     answer: 'Before pricing a flood-zone renovation, ask the local floodplain administrator how substantial improvement and substantial damage rules apply to the property. The calculation concerns the structure and eligible project costs, with local requirements that must be confirmed.',
@@ -54,7 +54,7 @@ export const floridaConstructionPosts = [
     sources: [sources.flood, sources.pinellas],
   },
   {
-    slug: 'clearwater-beach-coastal-construction-planning', category: 'Coastal & local planning', service: 'new-construction', city: 'clearwater-beach-fl', image: 'exterior',
+    slug: 'clearwater-beach-coastal-construction-planning', category: 'Coastal & local planning', service: 'new-construction', city: 'clearwater-beach-fl', image: 'clearwater-beach-coastal-construction-planning',
     title: 'Building Near Clearwater Beach: Coastal Site Planning',
     description: 'Review coastal construction questions near Clearwater Beach, including CCCL jurisdiction, flood elevations, access and material exposure.',
     answer: 'Coastal construction starts with the parcel, survey and proposed work. Check local zoning and floodplain requirements, and determine whether Florida DEP Coastal Construction Control Line review applies before finalizing a beachfront design.',
@@ -68,7 +68,7 @@ export const floridaConstructionPosts = [
     sources: [sources.coastal, sources.flood],
   },
   {
-    slug: 'tampa-historic-home-additions-renovation-approvals', category: 'Coastal & local planning', service: 'additions', city: 'south-tampa-fl', image: 'exterior',
+    slug: 'tampa-historic-home-additions-renovation-approvals', category: 'Coastal & local planning', service: 'additions', city: 'south-tampa-fl', image: 'tampa-historic-home-additions-renovation-approvals',
     title: 'Tampa Historic Homes: Renovation and Addition Approvals',
     description: 'Plan a Tampa historic-home renovation by checking designation, exterior design review, permit coordination and documentation before ordering.',
     answer: 'Confirm whether a Tampa property is a designated landmark or within a local historic district before planning exterior alterations. Ask the preservation office whether a Certificate of Appropriateness is needed and how its review coordinates with the building permit.',
@@ -82,7 +82,7 @@ export const floridaConstructionPosts = [
     sources: [sources.historic],
   },
   {
-    slug: 'florida-condo-renovation-association-approval-process', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'clearwater-fl', image: 'interior',
+    slug: 'florida-condo-renovation-association-approval-process', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'clearwater-fl', image: 'florida-condo-renovation-association-approval-process',
     title: 'Florida Condo Renovations: The Association Approval Process',
     description: 'Prepare a Florida condo renovation application with scope drawings, association requirements, contractor documents and a clear approval sequence.',
     answer: 'Request the condominium alteration rules before finalizing a remodel. Submit the scope, plans and contractor documents required by your association, resolve questions about shared property, and obtain the relevant written approvals and permits before work starts.',
@@ -96,7 +96,7 @@ export const floridaConstructionPosts = [
     sources: [sources.condo, sources.pinellas],
   },
   {
-    slug: 'condo-flooring-bathroom-shared-systems-florida', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'st-petersburg-fl', image: 'bathroom',
+    slug: 'condo-flooring-bathroom-shared-systems-florida', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'st-petersburg-fl', image: 'condo-flooring-bathroom-shared-systems-florida',
     title: 'Condo Floors and Bathrooms: Shared-System Planning',
     description: 'Plan condo flooring and bathroom work around acoustic assemblies, waterproofing, shared plumbing, slab restrictions and association review.',
     answer: 'A condo floor or bathroom remodel should be planned around the complete assembly and the building rules. Confirm acoustic documentation, waterproofing details, shared plumbing coordination and restrictions on slab work before purchasing materials.',
@@ -110,7 +110,7 @@ export const floridaConstructionPosts = [
     sources: [sources.code, sources.condo],
   },
   {
-    slug: 'florida-hoa-architectural-review-home-improvements', category: 'Condominiums & HOAs', service: 'additions', city: 'wesley-chapel-fl', image: 'exterior',
+    slug: 'florida-hoa-architectural-review-home-improvements', category: 'Condominiums & HOAs', service: 'additions', city: 'wesley-chapel-fl', image: 'florida-hoa-architectural-review-home-improvements',
     title: 'Florida HOA Architectural Review: From Plans to Approval',
     description: 'Prepare an HOA architectural review application for a Florida addition or exterior improvement, with drawings, selections and written decisions.',
     answer: 'Obtain the HOA declaration and authorized architectural standards, identify the application requirements, and submit a complete improvement package. Track the written decision and conditions separately from building permits and zoning review.',
@@ -124,7 +124,7 @@ export const floridaConstructionPosts = [
     sources: [sources.hoa],
   },
   {
-    slug: 'condo-renovation-logistics-elevators-neighbors-florida', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'clearwater-beach-fl', image: 'materials',
+    slug: 'condo-renovation-logistics-elevators-neighbors-florida', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'clearwater-beach-fl', image: 'condo-renovation-logistics-elevators-neighbors-florida',
     title: 'Condo Renovation Logistics: Elevators, Access and Neighbors',
     description: 'Organize a Florida condo renovation with a building-specific plan for elevators, deliveries, work hours, water shutdowns and common-area protection.',
     answer: 'Build the condo construction schedule around the actual building rules. Confirm elevator reservations, delivery dimensions, work hours, common-area protection, debris routes and shared-service shutdowns before setting the start date.',
@@ -138,7 +138,7 @@ export const floridaConstructionPosts = [
     sources: [sources.condo],
   },
   {
-    slug: 'condo-milestone-inspections-sirs-remodel-planning', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'st-pete-beach-fl', image: 'exterior',
+    slug: 'condo-milestone-inspections-sirs-remodel-planning', category: 'Condominiums & HOAs', service: 'condo-renovations', city: 'st-pete-beach-fl', image: 'condo-milestone-inspections-sirs-remodel-planning',
     title: 'Condo Milestone Inspections, SIRS and Your Remodel',
     description: 'Understand how Florida condo milestone inspections, reserve studies and association repairs can influence the timing and scope of a unit remodel.',
     answer: 'Before a major unit renovation, ask management about building inspections, planned repairs and access needs. A milestone inspection evaluates structural condition; a structural integrity reserve study supports repair and replacement funding. Neither replaces your renovation approvals.',
