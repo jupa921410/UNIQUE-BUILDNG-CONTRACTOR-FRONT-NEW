@@ -8,9 +8,12 @@ export default function ThankYouPage() {
   return (
     <div className="thank-you-page">
       <SEO
-        title="Thank You — We'll Be in Touch Soon"
+        title="Thank You | UBC"
+        exactTitle
         description="Thank you for contacting Unique Building Contractors. We received your request and will follow up within 24 hours to discuss your remodeling project."
         path="/thank-you"
+        noindex
+        robots="noindex, follow"
       />
 
       <section className="thank-you-section section">

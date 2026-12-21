@@ -212,9 +212,12 @@ export default function QualifyPage() {
   return (
     <main className="qualify-page">
       <SEO
-        title="Get Started — Tell Us About Your Project"
+        title="Get Started | UBC"
+        exactTitle
         description="Answer a few quick questions about your construction or remodeling project so the Unique Building Contractors team can prepare for your consultation."
         path="/get-started"
+        noindex
+        robots="noindex, follow"
       />
 
       <section className="qf-section">
@@ -222,7 +225,7 @@ export default function QualifyPage() {
           <aside className="qf-intro">
             <div className="section-badge">Project questionnaire</div>
             <h1 className="qf-title">
-              {greeting ? <>Hi {greeting}, let’s plan <span>your project</span>.</> : <>Let’s plan <span>your project</span>.</>}
+              {greeting ? <>Hi {greeting}, let’s plan <span>your project</span>.</> : <>Let’s plan your project.</>}
             </h1>
             <p className="qf-lead">
               Four short steps, about two minutes. Your answers help us come prepared, so your first call is about

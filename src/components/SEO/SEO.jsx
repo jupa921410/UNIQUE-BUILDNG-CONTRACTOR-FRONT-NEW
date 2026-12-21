@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect } from 'react';
 import { businessSchema } from '../../data/businessSchema.js';
-import { metaDescription, pageDescriptions } from '../../data/seoMetadata.js';
+import { brandedTitle, metaDescription, pageDescriptions } from '../../data/seoMetadata.js';
 
 export const SeoRenderContext = createContext(null);
 import { useLocation } from 'react-router-dom';
@@ -35,6 +35,7 @@ export default function SEO({
   image,
   type = 'website',
   noindex = false,
+  robots: robotsProp,
   schema,
   exactTitle = false,
 }) {
@@ -43,14 +44,13 @@ export default function SEO({
   const cleanPath = path ?? location.pathname;
   const description = metaDescription(pageDescriptions[cleanPath] || rawDescription);
   const canonical = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath.replace(/\/$/, '')}`;
-  // exactTitle: the page supplies a complete, length-tuned <title> (no brand suffix).
-  const branded = `${title} | ${SITE_NAME}`;
-  const fullTitle = exactTitle || title.includes(SITE_NAME) || branded.length > 70 ? title : branded;
-  const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+  // exactTitle: the page supplies a complete, length-tuned <title>.
+  const fullTitle = exactTitle ? title : brandedTitle(title);
+  const robots = robotsProp || (noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
   const previewKey = cleanPath === '/' ? 'home' : cleanPath.replace(/^\/|\/$/g, '').replace(/[^a-z0-9-]/gi, '-');
   const resolvedImage = image || `${SITE_URL}/previews/${previewKey}.jpg`;
 
-  if (collect) collect({ title: fullTitle, description, canonical, image: resolvedImage, type, noindex });
+  if (collect) collect({ title: fullTitle, description, canonical, image: resolvedImage, type, noindex: Boolean(noindex || /noindex/i.test(robots)), robots });
 
   // index.html ships static <title>/<meta name="description">/<meta name="robots">
   // and a base <link rel="canonical"> for the first crawl. React 19 hoists tags

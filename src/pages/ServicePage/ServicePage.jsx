@@ -25,6 +25,7 @@ const serviceHeroImages = {
   'adu-in-law-suites': { image: addition, imageAlt: 'Home concept with added private living space for extended family' },
   remodeling: { image: remodeling, imageAlt: 'Remodeled kitchen with white cabinetry and a bright dining area' },
   'kitchens-bathrooms': { image: kitchen, imageAlt: 'Kitchen design with a stone island and pendant lighting' },
+  'cabinet-installation': { image: kitchen, imageAlt: 'Kitchen with installed cabinetry, a stone island and pendant lighting' },
   'condo-renovations': { image: condo, imageAlt: 'Bathroom design with a glass shower and double vanity' },
   flooring: { image: flooring, imageAlt: 'Flooring installation in a bright open-plan living space' },
   projectmanagement: { image: management, imageAlt: 'Construction professionals coordinating work with architectural plans' },

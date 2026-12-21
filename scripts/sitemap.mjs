@@ -16,9 +16,7 @@ export const staticUrls = [
   { path: '/terms', lastmod: CORE_LASTMOD, changefreq: 'yearly', priority: '0.2' },
   { path: '/resources', lastmod: CORE_LASTMOD,                           changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', lastmod: CORE_LASTMOD,                             changefreq: 'monthly', priority: '0.8' },
-  { path: '/get-started' },
   { path: '/subcontractors' },
-  { path: '/thank-you' },
   { path: '/faq', lastmod: CORE_LASTMOD,                                 changefreq: 'monthly', priority: '0.7' },
   { path: '/service-areas', lastmod: CORE_LASTMOD,                       changefreq: 'monthly', priority: '0.8' },
   ...PHASE1_CITIES.map(({ slug }) => ({ path: `/service-areas/${slug}`, lastmod: CORE_LASTMOD, changefreq: 'monthly', priority: '0.7' })),
@@ -28,6 +26,7 @@ export const staticUrls = [
   { path: '/services/additions', lastmod: CORE_LASTMOD,                  changefreq: 'monthly', priority: '0.8' },
   { path: '/services/adu-in-law-suites', lastmod: CORE_LASTMOD,          changefreq: 'monthly', priority: '0.8' },
   { path: '/services/kitchens-bathrooms', lastmod: CORE_LASTMOD,         changefreq: 'monthly', priority: '0.9' },
+  { path: '/services/cabinet-installation', lastmod: CORE_LASTMOD,       changefreq: 'monthly', priority: '0.8' },
   { path: '/services/flooring', lastmod: CORE_LASTMOD,                   changefreq: 'monthly', priority: '0.8' },
   { path: '/services/projectmanagement', lastmod: CORE_LASTMOD,          changefreq: 'monthly', priority: '0.7' },
 ];

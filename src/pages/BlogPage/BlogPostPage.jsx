@@ -14,7 +14,7 @@ export default function BlogPostPage() {
   const nearby = getCityData(post.city);
   const related = getRelatedPosts(post);
   return <main className="blog-page">
-    <SEO title={post.title} description={post.description} path={`/blog/${post.slug}`} type="article" schema={[
+    <SEO title={post.seoTitle || post.title} exactTitle={Boolean(post.seoTitle)} description={post.description} path={`/blog/${post.slug}`} type="article" schema={[
       { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url, headline: post.title, description: post.description, image: `${SITE_URL}/blog/images/${post.image}.webp`, datePublished: post.date, dateModified: post.date, author: { '@type': 'Organization', name: post.author, url: `${SITE_URL}/aboutus` }, publisher: { '@id': `${SITE_URL}/#business` }, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'en-US', articleSection: post.category },
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),
       faqSchema(post),

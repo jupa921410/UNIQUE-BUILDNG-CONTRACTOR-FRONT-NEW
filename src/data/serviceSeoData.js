@@ -5,6 +5,11 @@ export const confirmedServiceAreas = PHASE1_CITIES.map(({ city }) => city);
 export const serviceSeoData = {
   'bathroom-remodeling-tampa-bay': {
     intro: 'Bring photos of the existing bathroom and tell us which fixtures you want to keep. Those details help us plan the scope and prepare an estimate.',
+    related: [
+      { to: '/services/kitchens-bathrooms', label: 'Kitchen and bathroom remodeling in Clearwater and Tampa Bay' },
+      { to: '/services/kitchen-remodeling-tampa-bay', label: 'Kitchen remodeling in Tampa Bay' },
+      { to: '/services/cabinet-installation', label: 'Cabinet and vanity installation' },
+    ],
     projects: [
       { to: '/portfolio/bathroom-remodel-st-petersburg-fl', label: 'Bathroom remodel in St. Petersburg' },
       { to: '/portfolio/complete-bathroom-remodeling-zephyrhills-fl', label: 'Complete bathroom renovation in Zephyrhills' },
@@ -13,6 +18,11 @@ export const serviceSeoData = {
   },
   'kitchen-remodeling-tampa-bay': {
     intro: 'Bring your appliance wish list, storage priorities and photos of the existing kitchen so we can review layout options together.',
+    related: [
+      { to: '/services/kitchens-bathrooms', label: 'Kitchen and bathroom remodeling in Clearwater and Tampa Bay' },
+      { to: '/services/bathroom-remodeling-tampa-bay', label: 'Bathroom remodeling in Tampa Bay' },
+      { to: '/services/cabinet-installation', label: 'Cabinet installation in Clearwater and Tampa Bay' },
+    ],
     projects: [{ to: '/portfolio/apartment-renovation', label: 'Apartment renovation portfolio' }],
     faqs: [{ question: 'When should I choose my appliances?', answer: 'Confirm sizes and utility requirements during planning so the cabinetry, counters and trade work can accommodate them.' }],
   },
@@ -76,6 +86,11 @@ export const serviceSeoData = {
   },
   'kitchens-bathrooms': {
     intro: 'Kitchen and bathroom remodeling can combine layout improvements, durable finishes, cabinetry, countertops, tile, fixtures, and coordinated building systems.',
+    related: [
+      { to: '/services/kitchen-remodeling-tampa-bay', label: 'Dedicated kitchen remodeling in Tampa Bay' },
+      { to: '/services/bathroom-remodeling-tampa-bay', label: 'Dedicated bathroom remodeling in Tampa Bay' },
+      { to: '/services/cabinet-installation', label: 'Cabinet installation for kitchens and baths' },
+    ],
     faqs: [
       { question: 'How much does kitchen or bathroom remodeling cost?', answer: 'Cost depends on room size, layout changes, material selections, building-system work, and existing conditions. An accurate estimate requires a defined scope and site evaluation.' },
       { question: 'How long does a kitchen or bathroom remodel take?', answer: 'The schedule depends on scope, permits, material lead times, inspections, and unforeseen existing conditions. A project-specific timeline is established during planning.' },
@@ -83,6 +98,19 @@ export const serviceSeoData = {
       { question: 'Do you install cabinets and countertops?', answer: 'Yes. The listed kitchen services include custom cabinetry design and installation, and granite, quartz, and dolomite countertop installation coordinated with backsplash and fixture selections.' },
       { question: 'Do you install walk-in or glass showers?', answer: 'Yes. The bathroom remodeling scope can include frameless glass-enclosed showers, custom tile work, curbless entry designs, vanities, and fixtures based on the approved design.' },
       { question: 'Can you change the kitchen or bathroom layout?', answer: 'Yes, when site conditions and the approved structural, plumbing, and electrical scope support the change. Layout modifications are evaluated during the planning phase before construction begins.' },
+    ],
+  },
+  'cabinet-installation': {
+    intro: 'Cabinet installation in Clearwater and Tampa Bay is planned around the room, the appliances and the finishes that follow. We confirm measurements, wall conditions and hardware before cabinets are set.',
+    related: [
+      { to: '/services/kitchen-remodeling-tampa-bay', label: 'Kitchen remodeling in Tampa Bay' },
+      { to: '/services/kitchens-bathrooms', label: 'Kitchen and bathroom remodeling' },
+      { to: '/services/bathroom-remodeling-tampa-bay', label: 'Bathroom remodeling and vanities' },
+    ],
+    faqs: [
+      { question: 'Do you install kitchen and bathroom cabinets?', answer: 'Yes. Cabinet installation can cover kitchen cabinets, islands, bathroom vanities, linen storage and built-ins, coordinated with counters, plumbing and appliances.' },
+      { question: 'Should cabinets be installed before countertops?', answer: 'Yes. Cabinets are leveled and secured first so the countertop can be templated to the finished cabinet layout.' },
+      { question: 'Can cabinet installation be part of a larger remodel?', answer: 'Yes. Many Clearwater and Tampa Bay projects combine cabinet installation with layout changes, flooring, lighting or a full kitchen or bathroom renovation.' },
     ],
   },
   flooring: {

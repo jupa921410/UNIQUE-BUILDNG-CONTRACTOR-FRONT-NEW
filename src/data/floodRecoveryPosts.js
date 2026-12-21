@@ -46,6 +46,7 @@ export const floodRecoveryPosts = [
   {
     slug: cluster.process, category: 'Flood recovery', service: 'remodeling', city: 'st-petersburg-fl', image: cluster.process, related: [cluster.fast, cluster.floors, cluster.options],
     title: 'Flooded House Restoration: The Step-by-Step Process in Tampa Bay',
+    seoTitle: 'Flooded House Restoration Steps in Tampa Bay | UBC',
     description: 'The flooded house restoration process step by step for Tampa Bay homes: safety, documentation, tear-out, drying, moisture testing, permits and rebuild.',
     answer: 'Flooded house restoration usually follows five steps: make the property safe, document the damage, remove water and wet materials, dry the structure and verify moisture levels, then rebuild with permits where required. Closing walls before the framing and slab are verified dry is one of the most common reasons problems return.',
     sections: [
@@ -65,6 +66,7 @@ export const floodRecoveryPosts = [
   {
     slug: cluster.options, category: 'Flood recovery', service: 'new-construction', city: 'clearwater-fl', image: cluster.options, related: [cluster.floodZone, cluster.process, cluster.insurance],
     title: 'Flooded House Options in Florida: Repair, Elevate, Rebuild or Sell',
+    seoTitle: 'Flooded House Options in Florida | UBC',
     description: 'What to do with a flooded house in Florida: compare repair, elevation, rebuild or sale, and how the FEMA 50% rule and flood insurance shape your options.',
     answer: 'After a flood, Florida homeowners usually choose among repairing in place, repairing and elevating, demolishing and rebuilding, or selling. In a Special Flood Hazard Area, the local substantial damage determination often narrows the choice, because a home whose repair cost reaches 50 percent of its pre-flood market value must meet current floodplain rules.',
     sections: [

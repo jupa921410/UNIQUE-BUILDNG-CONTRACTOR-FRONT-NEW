@@ -12,6 +12,7 @@ const visuals = {
   additions: { icon: <Plus size={48} />, image: hero3 },
   'adu-in-law-suites': { icon: <Home size={48} />, image: projectPhotos.home },
   'kitchens-bathrooms': { icon: <Utensils size={48} />, image: hero2 },
+  'cabinet-installation': { icon: <Utensils size={48} />, image: projectPhotos.kitchen },
   flooring: { icon: <LayoutGrid size={48} />, image: flooringImg },
   projectmanagement: { icon: <LayoutGrid size={48} />, image: projectmanagementImg },
 };
