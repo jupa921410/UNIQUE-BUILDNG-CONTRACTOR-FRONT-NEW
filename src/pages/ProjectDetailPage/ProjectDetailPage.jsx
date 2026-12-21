@@ -274,10 +274,10 @@ export default function ProjectDetailPage() {
   }, [slug, project?.slug, navigate]);
 
   // ── Loading skeleton ──
+  // Keep the prerendered project metadata while its API request is pending.
   if (loading) {
     return (
       <main className="pdp-page">
-        <SEO title="Loading Project" description="Loading construction project details." noindex />
         <div className="container pdp-skeleton-wrap">
           <div className="pdp-skeleton-hero" />
           <div className="pdp-skeleton-body">

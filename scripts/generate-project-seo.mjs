@@ -228,30 +228,6 @@ for (const path of ['/contact', '/faq']) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, contactFaqHtml(template, path, siteUrl), 'utf8');
 }
-// /get-started (QualifyPage) — lead form linked from ads and Messenger/SMS.
-// Without its own HTML file Apache answers 404, so link previews (Facebook,
-// Messenger, iMessage) showed the "Page Not Found" title and image.
-{
-  const path = '/get-started';
-  const canonical = `${siteUrl}${path}`;
-  const title = 'Get Started — Tell Us About Your Project | Unique Building Contractors';
-  const description = 'Answer a few quick questions about your construction or remodeling project so the Unique Building Contractors team can prepare for your consultation.';
-  let html = template.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
-  html = replaceMeta(html, 'name', 'description', description);
-  html = replaceMeta(html, 'name', 'robots', 'noindex, nofollow');
-  html = replaceMeta(html, 'property', 'og:type', 'website');
-  html = replaceMeta(html, 'property', 'og:url', canonical);
-  html = replaceMeta(html, 'property', 'og:title', title);
-  html = replaceMeta(html, 'property', 'og:description', description);
-  html = replaceMeta(html, 'name', 'twitter:url', canonical);
-  html = replaceMeta(html, 'name', 'twitter:title', title);
-  html = replaceMeta(html, 'name', 'twitter:description', description);
-  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonical)}" />`)
-    .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><article><h1>Get Started — Tell Us About Your Project</h1><p>${escapeHtml(description)}</p><a href="tel:+18135237828">(813) 523-7828</a></article></div>`);
-  const output = join(dist, 'get-started', 'index.html');
-  await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, html, 'utf8');
-}
 for (const service of serviceContent) {
   const output = join(dist, 'services', service.id, 'index.html');
   await mkdir(dirname(output), { recursive: true });

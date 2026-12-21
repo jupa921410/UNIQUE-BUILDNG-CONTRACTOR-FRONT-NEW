@@ -10,7 +10,7 @@ export default function ThankYouPage() {
       <SEO
         title="Thank You — We'll Be in Touch Soon"
         description="Thank you for contacting Unique Building Contractors. We received your request and will follow up within 24 hours to discuss your remodeling project."
-        noindex
+        path="/thank-you"
       />
 
       <section className="thank-you-section section">

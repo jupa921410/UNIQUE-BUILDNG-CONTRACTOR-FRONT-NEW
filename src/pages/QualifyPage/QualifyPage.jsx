@@ -215,7 +215,6 @@ export default function QualifyPage() {
         title="Get Started — Tell Us About Your Project"
         description="Answer a few quick questions about your construction or remodeling project so the Unique Building Contractors team can prepare for your consultation."
         path="/get-started"
-        noindex
       />
 
       <section className="qf-section">

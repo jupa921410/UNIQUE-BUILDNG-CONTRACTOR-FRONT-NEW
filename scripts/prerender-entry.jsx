@@ -11,10 +11,14 @@ import Specialized from '../src/pages/SpecializedPage/SpecializedPage.jsx';
 import Resources from '../src/pages/ResourcesPage/ResourcesPage.jsx';
 import Legal from '../src/pages/LegalPage/LegalPage.jsx';
 import NotFound from '../src/pages/NotFoundPage/NotFoundPage.jsx';
+import Qualify from '../src/pages/QualifyPage/QualifyPage.jsx';
+import Subcontractors from '../src/pages/SubcontractorRegisterPage/SubcontractorRegisterPage.jsx';
+import ThankYou from '../src/pages/ThankYouPage/ThankYouPage.jsx';
 
 export function renderPages() {
   const pages = [
     ['/financing', Financing],
+    ['/get-started', Qualify], ['/subcontractors', Subcontractors], ['/thank-you', ThankYou],
     ['/aboutus', About], ['/service-areas', Areas], ['/specialized', Specialized],
     ['/resources', Resources], ['/privacy', Legal, { type: 'privacy' }],
     ['/terms', Legal, { type: 'terms' }], ['/404', NotFound],

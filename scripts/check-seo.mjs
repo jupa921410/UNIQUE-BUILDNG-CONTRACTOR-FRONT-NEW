@@ -14,6 +14,7 @@ const exists = async path => { try { await access(path); return true; } catch { 
 const fail = (url, message) => errors.push(`${url}: ${message}`);
 for (const url of urls) {
   const { pathname } = new URL(url);
+  if (pathname === '/portal' || pathname.startsWith('/portal/')) fail(url, 'private portal route in sitemap');
   const file = join(dist, decodeURIComponent(pathname), 'index.html');
   if (!await exists(file)) { fail(url, 'missing prerendered page'); continue; }
   const html = await readFile(file, 'utf8');
@@ -48,6 +49,13 @@ for (const url of urls) {
 }
 if (new Set(urls).size !== urls.length) errors.push('Duplicate sitemap URLs');
 const sitemapPaths = new Set(urls.map(url => new URL(url).pathname));
+// Check actual public routes so a new page cannot silently miss the sitemap
+// and prerendering (which would make Apache return 404 on a direct visit).
+const appSource = await readFile('src/App.jsx', 'utf8');
+for (const [, path, component] of appSource.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<(\w+)\b/g)) {
+  if (path.includes(':') || path === '*' || path === '/portal' || path.startsWith('/portal/') || component === 'Navigate') continue;
+  if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing public route ${path}`);
+}
 for (const service of serviceContent) {
   const path = `/services/${service.id}`;
   if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing public service route ${path}`);

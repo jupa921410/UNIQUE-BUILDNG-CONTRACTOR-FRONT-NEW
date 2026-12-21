@@ -29,10 +29,10 @@ export async function finalizeSeo(dist) {
       const path = join(folder, entry.name);
       if (entry.isDirectory()) { await walk(path); continue; }
       if (!entry.name.endsWith('.html')) continue;
-      let html = await readFile(path, 'utf8');
+      let html = (await readFile(path, 'utf8')).replace(/\r+\n/g, '\n');
       const relativePath = relative(dist, path).replaceAll('\\', '/');
       const canonicalPath = '/' + relativePath.replace(/(?:^|\/)index\.html$/, '');
-      const component = canonicalPath.startsWith('/service-areas/') ? 'CityPage' : ({ '/aboutus': 'AboutUsPage', '/service-areas': 'ServiceAreasPage', '/resources': 'ResourcesPage', '/specialized': 'SpecializedPage', '/privacy': 'LegalPage', '/terms': 'LegalPage' })[canonicalPath];
+      const component = canonicalPath.startsWith('/service-areas/') ? 'CityPage' : ({ '/aboutus': 'AboutUsPage', '/service-areas': 'ServiceAreasPage', '/resources': 'ResourcesPage', '/specialized': 'SpecializedPage', '/privacy': 'LegalPage', '/terms': 'LegalPage', '/get-started': 'QualifyPage', '/subcontractors': 'SubcontractorRegisterPage', '/thank-you': 'ThankYouPage' })[canonicalPath];
       const entryKey = Object.keys(manifest).find(key => key.endsWith(`/${component}.jsx`));
       const styles = new Set(), visited = new Set();
       const collectStyles = key => {

@@ -14,6 +14,9 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # Preserve portal privacy across the internal rewrite to /index.html.
+  RewriteRule ^portal(?:/|$) - [E=UBC_PORTAL:1]
+
   # 0. Canonical URL in one hop: https://www.uniquebuildingcontractors.com/...
   #    Bare domain (http or https) goes to https://www.
   RewriteCond %{HTTP_HOST} ^uniquebuildingcontractors\.com$ [NC]
@@ -49,8 +52,8 @@ DirectorySlash Off
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-  # Only these private/transactional SPA routes may use the shell.
-  RewriteRule ^(?:portal(?:/(?:login|forgot-password|invoices|reset-password/[^/]+|projects/[^/]+))?|thank-you|get-started)/?$ /index.html [L]
+  # Client portal routes use the shell; public pages have prerendered HTML.
+  RewriteRule ^portal(?:/.*)?$ /index.html [L]
 
   # Preserve the legacy service URL as a permanent redirect.
   RewriteRule ^service/([a-z0-9-]+)/?$ /services/$1 [R=301,L]
@@ -59,8 +62,6 @@ DirectorySlash Off
   # Unknown URLs and missing assets return a real HTTP 404.
   RewriteRule ^ - [R=404,L]
 
-  # 3. Everything else is a client-side route → hand over the SPA shell.
-
 </IfModule>
 
 # Serve the custom error document while preserving the HTTP 404 status.
@@ -68,7 +69,7 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   # Apply before JavaScript runs, including SPA shell responses.
-  Header always set X-Robots-Tag "noindex, nofollow" "expr=%{REQUEST_URI} =~ m#^/(?:portal(?:/|$)|thank-you(?:/|$))#"
+  Header always set X-Robots-Tag "noindex, nofollow" "expr=reqenv('UBC_PORTAL') == '1' || reqenv('REDIRECT_UBC_PORTAL') == '1'"
   # Host-scoped: this rule cannot add noindex on www at production launch.
   Header always set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} =~ m#(?i)^test\.[^:]+(?::[0-9]+)?$#"
   <FilesMatch "\.(js|css|woff2?|ttf|otf|eot|png|jpe?g|gif|svg|webp|avif|ico|mp4|webm)$">

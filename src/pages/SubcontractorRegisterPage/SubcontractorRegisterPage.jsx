@@ -105,7 +105,6 @@ export default function SubcontractorRegisterPage() {
         title="Subcontractor Registration — Work With Us"
         description="Register your company as a subcontractor with Unique Building Contractors. Our team reviews every application and contacts approved trade partners."
         path="/subcontractors"
-        noindex
       />
 
       <section className="qf-section">
