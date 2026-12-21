@@ -11,7 +11,7 @@ export function serviceHtml(template, service, siteUrl) {
   const seo = serviceSeoData[service.id];
   if (!seo) throw new Error('Missing SEO content for service: ' + service.id);
   const canonical = siteUrl + '/services/' + service.id;
-  const title = service.seoTitle || (service.title + ' in Tampa Bay, FL | Unique Building Contractors');
+  const title = service.seoTitle || (service.title + ' in Tampa Bay, FL | UBC');
   const description = service.metaDesc || service.desc;
   let html = template.replace(/<title>[^<]*<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
   for (const [attribute, name, value] of [

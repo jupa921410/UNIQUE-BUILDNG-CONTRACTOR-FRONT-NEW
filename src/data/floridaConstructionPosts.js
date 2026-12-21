@@ -5,7 +5,7 @@ const sources = {
   flood: { title: 'Pinellas County: flood information and substantial improvement rules', url: 'https://pinellas.gov/your-guide-to-flood-information-in-pinellas-county' },
   coastal: { title: 'Florida DEP: Coastal Construction Control Line permitting', url: 'https://floridadep.gov/rcp/coastal-construction-control-line/content/apply-coastal-construction-control-line-cccl' },
   condo: { title: 'Florida Statutes 718.113: condominium maintenance and common-element alterations', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.113.html' },
-  hoa: { title: 'Florida Statutes 720.3035: architectural control and parcel improvements', url: 'https://wwwo.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.3035.html' },
+  hoa: { title: 'Florida Statutes 720.3035: architectural control and parcel improvements', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.3035.html' },
   inspections: { title: 'Florida DBPR: milestone inspections and structural integrity reserve studies', url: 'https://condos.myfloridalicense.com/inspections/' },
   historic: { title: 'City of Tampa: architectural review and historic preservation', url: 'https://www.tampa.gov/historic-preservation' },
 };

@@ -2,6 +2,7 @@
 // Used by the React project/city pages and by scripts/generate-project-seo.mjs,
 // so the prerendered HTML and the hydrated page say exactly the same thing.
 import { PHASE1_CITIES } from './serviceAreasData.js';
+import { brandedTitle } from './seoMetadata.js';
 
 // Emoji, pictographs, variation selectors and zero-width joiners.
 const EMOJI = /\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|\u{FE0F}|\u{200D}|\u{20E3}/gu;
@@ -48,8 +49,63 @@ export function projectPlainText(description = '') {
     .join(' ');
 }
 
+const CITY_ALIASES = [
+  ['clearwater beach', 'Clearwater Beach'],
+  ['clewater beach', 'Clearwater Beach'],
+  ['st pete beach', 'St. Pete Beach'],
+  ['st. pete beach', 'St. Pete Beach'],
+  ['st petersburg', 'St. Petersburg'],
+  ['st. petersburg', 'St. Petersburg'],
+  ['land o lakes', "Land O' Lakes"],
+  ['land o\' lakes', "Land O' Lakes"],
+  ['new port richey', 'New Port Richey'],
+  ['wesley chapel', 'Wesley Chapel'],
+  ['palm harbor', 'Palm Harbor'],
+  ['davis islands', 'Davis Islands'],
+  ['south tampa', 'South Tampa'],
+  ['ybor city', 'Tampa'],
+  ['brooksville', 'Brooksville'],
+  ['bookville', 'Brooksville'],
+  ['zephyrhills', 'Zephyrhills'],
+  ['tampa', 'Tampa'],
+  ['clearwater', 'Clearwater'],
+  ['dunedin', 'Dunedin'],
+  ['brandon', 'Brandon'],
+  ['riverview', 'Riverview'],
+  ['carrollwood', 'Carrollwood'],
+  ['lutz', 'Lutz'],
+  ['sarasota', 'Sarasota'],
+  ['belleair beach', 'Belleair Beach'],
+  ['belleair', 'Belleair'],
+];
+
 export function projectCity(project) {
-  return String(project?.location || '').split(',')[0].trim();
+  const location = String(project?.location || '').replace(/\s+/g, ' ').trim();
+  if (!location) return '';
+  const normalized = location.toLowerCase().replace(/\bst\.?\s+/g, 'st ');
+  const alias = CITY_ALIASES.find(([needle]) => normalized.includes(needle.replace(/\bst\.?\s+/g, 'st ')));
+  if (alias) return alias[1];
+  const first = location.split(',')[0].trim();
+  if (/\d/.test(first) || /(?:st|street|ave|avenue|rd|road|way|blvd|unit)\b/i.test(first)) return '';
+  return first.replace(/\s+FL(?:\s+\d{5})?$/i, '').trim();
+}
+
+const DISPLAY_NAMES = {
+  'apartment-renovation': 'Apartment Renovation',
+  'commercial-project': 'Commercial Remodeling',
+  'complete-remodel': 'Complete Remodel',
+  'complete-unit-remodel': 'Complete Unit Remodel',
+  'new-house': 'New Home Construction',
+};
+
+export function projectDisplayName(project) {
+  const label = DISPLAY_NAMES[project?.slug] || String(project?.title || 'Project').trim();
+  const city = projectCity(project);
+  return city ? `${label} in ${city}, FL` : label;
+}
+
+export function projectPageTitle(project) {
+  return brandedTitle(projectDisplayName(project));
 }
 
 const SERVICES = [
@@ -98,14 +154,20 @@ export function relatedProjects(project, projects = [], limit = 3) {
 export function projectMetaDescription(project) {
   const city = projectCity(project);
   const service = projectService(project).name.toLowerCase();
-  const lead = `${project.title}${city ? ` in ${city}, FL` : ''} by Unique Building Contractors`;
+  const name = projectDisplayName(project);
   const sentences = projectBlocks(project.description)
     .filter(block => block.type === 'p')
     .flatMap(block => block.text.split(/(?<=[.!?])\s+/));
-  const sentence = sentences.find(text => text.length > 60 && !/unique building contractors/i.test(text)) || `A ${service} project in Tampa Bay.`;
-  const text = `${lead}. ${sentence}`.replace(/\s+/g, ' ').trim();
-  if (text.length <= 160) return text;
-  return text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
+  const sentence = sentences.find(text => text.length > 40 && !/unique building contractors/i.test(text)) || `A ${service} project completed by our Tampa Bay team.`;
+  let text = `${name} by Unique Building Contractors. ${sentence}`.replace(/\s+/g, ' ').trim();
+  if (text.length < 140) {
+    text = `${text} See photos, scope notes and related ${city ? `${city} ` : ''}remodeling work from Unique Building Contractors.`.replace(/\s+/g, ' ').trim();
+  }
+  if (text.length <= 155) return text;
+  const clipped = text.slice(0, 155);
+  const lastStop = Math.max(clipped.lastIndexOf('. '), clipped.lastIndexOf('! '), clipped.lastIndexOf('? '));
+  if (lastStop >= 139) return clipped.slice(0, lastStop + 1);
+  return `${clipped.replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}.`;
 }
 
 export function projectImageAlt(project, index, item) {

@@ -22,6 +22,15 @@ const CITY_DESCRIPTIONS = {
   'land-o-lakes-fl':    'Master suite additions, lakefront renovations & custom upgrades',
   'new-port-richey-fl': 'Kitchen, bath & renovation for New Port Richey homeowners',
   'sarasota-fl':        'Premium remodeling for Sarasota\'s discerning homeowners',
+  'st-pete-beach-fl':   'Coastal condo and home remodeling on St. Pete Beach',
+  'clearwater-beach-fl':'Clearwater Beach condo renovations and coastal interiors',
+  'belleair-fl':        'Established Belleair home renovations near Clearwater Harbor',
+  'belleair-beach-fl':  'Custom homes and coastal renovations in Belleair Beach',
+  'south-tampa-fl':     'South Tampa bungalow, Bayshore and condo remodeling',
+  'davis-islands-fl':   'Davis Islands waterfront and island home renovations',
+  'safety-harbor-fl':   'Safety Harbor cottage, bayfront and HOA home remodeling',
+  'oldsmar-fl':         'Oldsmar kitchen, bath and whole-home renovations',
+  'tarpon-springs-fl':  'Tarpon Springs historic, coastal and inland remodeling',
 };
 
 const TRUST_ITEMS = [
@@ -59,8 +68,9 @@ export default function ServiceAreasPage() {
   return (
     <div className="service-areas-page">
       <SEO
-        title="Service Areas — Tampa Bay Remodeling Contractor | Unique Building Contractors"
-        description="Unique Building Contractors serves Tampa Bay: Tampa, Riverview, Brandon, Clearwater, St. Petersburg, Wesley Chapel, Lutz, Palm Harbor, New Port Richey, and Sarasota. Florida Certified Building Contractor CBC1268844."
+        title="Tampa Bay Remodeling Service Areas | UBC"
+        exactTitle
+        description="Unique Building Contractors serves Tampa Bay cities including Clearwater, Tampa, St. Petersburg, Safety Harbor, Oldsmar and Tarpon Springs. License CBC1268844."
         path="/service-areas"
         schema={[
           hubSchema,
@@ -72,7 +82,7 @@ export default function ServiceAreasPage() {
       />
 
       {/* ── HERO ────────────────────────────────────────────────────── */}
-      <ConceptHero title="Local knowledge. Lasting homes." label="Serving Tampa Bay, Florida" description="Construction and remodeling for the places we call home. Explore our Tampa Bay service areas and find the right approach for your neighborhood." image={waterfrontHome} imageAlt="Waterfront home concept surrounded by tropical landscaping" cutout={false} cta="Find your neighborhood" to="/service-areas#sa-cities-heading" />
+      <ConceptHero title="Tampa Bay Remodeling Service Areas" label="Serving Tampa Bay, Florida" description="Construction and remodeling for the places we call home. Explore our Tampa Bay service areas and find the right approach for your neighborhood." image={waterfrontHome} imageAlt="Waterfront home concept surrounded by tropical landscaping" cutout={false} cta="Find your neighborhood" to="/service-areas#sa-cities-heading" />
 
       {/* ── TRUST BAR ───────────────────────────────────────────────── */}
       <section className="sa-trust-section" aria-label="Trust indicators">

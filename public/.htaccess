@@ -18,7 +18,11 @@ DirectorySlash Off
   RewriteRule ^portal(?:/|$) - [E=UBC_PORTAL:1]
 
   # 0. Canonical URL in one hop: https://www.uniquebuildingcontractors.com/...
-  #    Bare domain (http or https) goes to https://www.
+  #    HTTP on either host, and HTTPS on the bare domain, go straight to https://www.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://www.uniquebuildingcontractors.com/$1 [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^uniquebuildingcontractors\.com$ [NC]
   RewriteRule ^(.*)$ https://www.uniquebuildingcontractors.com/$1 [R=301,L]
 
@@ -40,8 +44,11 @@ DirectorySlash Off
   # Never touch the shell itself (prevents a rewrite loop).
   RewriteRule ^index\.html$ - [L]
 
+  # Serve llms.txt as a static file. Do not rewrite it to the SPA shell.
+  RewriteRule ^llms\.txt$ - [L]
+
   # 1. Real files are served untouched — hashed JS/CSS/images, robots.txt,
-  #    sitemap.xml, the IndexNow key, portfolio-sitemap.php, and every
+  #    llms.txt, sitemap.xml, the IndexNow key, portfolio-sitemap.php, and every
   #    generated /portfolio/**/index.html page.
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
@@ -58,6 +65,7 @@ DirectorySlash Off
   # Preserve the legacy service URL as a permanent redirect.
   RewriteRule ^service/([a-z0-9-]+)/?$ /services/$1 [R=301,L]
   RewriteRule ^services/kitchensabdathrooms/?$ /services/kitchens-bathrooms [R=301,L]
+  RewriteRule ^(?:services/)?cabinets/?$ /services/cabinet-installation [R=301,L]
 
   # Unknown URLs and missing assets return a real HTTP 404.
   RewriteRule ^ - [R=404,L]
@@ -68,6 +76,7 @@ DirectorySlash Off
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   # Apply before JavaScript runs, including SPA shell responses.
   Header always set X-Robots-Tag "noindex, nofollow" "expr=reqenv('UBC_PORTAL') == '1' || reqenv('REDIRECT_UBC_PORTAL') == '1'"
   # Host-scoped: this rule cannot add noindex on www at production launch.

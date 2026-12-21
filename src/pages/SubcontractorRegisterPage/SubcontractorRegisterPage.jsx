@@ -111,7 +111,7 @@ export default function SubcontractorRegisterPage() {
         <div className="container qf-layout">
           <aside className="qf-intro">
             <div className="section-badge">Trade partners</div>
-            <h1 className="qf-title">Build <span>with us</span>.</h1>
+            <h1 className="qf-title">Build with us.</h1>
             <p className="qf-lead">
               We are always looking for reliable, licensed and insured trade professionals across Tampa Bay.
               Register your company and our team will review your information and get in touch.

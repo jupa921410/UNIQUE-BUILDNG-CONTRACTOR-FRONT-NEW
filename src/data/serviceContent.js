@@ -2,7 +2,7 @@ export const serviceContent = [
   {
     id: 'bathroom-remodeling-tampa-bay',
     title: 'Bathroom Remodeling',
-    seoTitle: 'Bathroom Remodeling Tampa Bay, FL | Unique Building Contractors',
+    seoTitle: 'Bathroom Remodeling Tampa Bay, FL | UBC',
     h1: 'Bathroom Remodeling Contractors in Tampa Bay, Florida',
     subtitle: 'Complete bathroom renovations',
     desc: 'Full bathroom renovations in Tampa Bay, from layout and finish selections to coordinated construction and final walkthrough.',
@@ -13,17 +13,18 @@ export const serviceContent = [
   {
     id: 'kitchen-remodeling-tampa-bay',
     title: 'Kitchen Remodeling',
-    seoTitle: 'Kitchen Remodeling Tampa Bay, FL | Unique Building Contractors',
+    seoTitle: 'Kitchen Remodeling Tampa Bay, FL | UBC',
     h1: 'Kitchen Remodeling Contractors in Tampa Bay, Florida',
     subtitle: 'Complete kitchen renovations',
     desc: 'Full kitchen renovations in Clearwater and Tampa Bay, planned around how you cook, gather and use your home.',
-    metaDesc: 'Plan a full Tampa Bay kitchen remodel with UBC. Explore cabinetry, countertops, flooring, lighting, layout changes and trade coordination.',
+    metaDesc: 'Plan a full Tampa Bay kitchen remodel with UBC. Explore cabinetry, countertops, flooring, lighting, layout changes and trade coordination for your home.',
     fullDesc: 'We start by reviewing how the existing kitchen works for your household. Cabinet storage, appliance clearances, counter space and lighting are planned together so decisions about one feature support the rest of the room.\n\nA full renovation can include cabinetry and installation, countertops, flooring, backsplash, lighting and plumbing coordination. If the layout changes, we review the structure and utility locations before work begins. We coordinate trades, material deliveries, applicable permits and inspections through closeout.',
     highlights: ['Cabinetry and storage planning', 'Countertops, backsplash and flooring', 'Appliance and fixture coordination', 'Lighting and electrical planning', 'Layout changes where feasible', 'Applicable permits and project management'],
   },
   {
     id: 'condo-renovations', title: 'Condo Renovations', h1: 'Condo Remodeling Contractors in Tampa Bay, Florida', subtitle: 'Thoughtful updates for condo living',
-    seoTitle: 'Condo Remodeling Tampa Bay, FL | Unique Building Contractors',
+    seoTitle: 'Condo Remodeling Tampa Bay, FL | UBC',
+    metaDesc: 'Condo renovations in Tampa Bay for kitchens, bathrooms and flooring, with building access, association rules and finishes coordinated by our licensed team.',
     desc: 'Condo renovations in Tampa Bay, FL, including kitchens, bathrooms and flooring. Coordinate building access, association requirements and finishes with our team.',
     fullDesc: 'A condo renovation begins with the unit and the building around it. We review your goals, existing layout and association requirements before defining a scope, whether you are updating a kitchen and bath or planning a full-unit renovation.\n\nDuring planning we review association approval steps and coordinate with building management on working hours, delivery access, elevator reservations and protection of common areas. We identify which parts of the proposed work depend on building systems or require additional review before scheduling trades.\n\nDepending on scope, we coordinate kitchens, bathrooms, flooring, finishes, plumbing and electrical work, along with applicable permits and inspections. We sequence deliveries and trade visits around building access so owners know what to expect during construction.',
     tags: ['Condo Kitchens', 'Bathrooms', 'Flooring', 'Building Coordination'],
@@ -33,6 +34,8 @@ export const serviceContent = [
     id: 'new-construction',
     title: 'New Construction', h1: 'New Home Construction in Tampa Bay, FL',
     subtitle: 'Built from the ground up',
+    seoTitle: 'New Home Construction in Tampa Bay, FL | UBC',
+    metaDesc: 'New home construction in Tampa Bay with coordinated permits, inspections, structural work and finishes by Florida Certified Building Contractor CBC1268844.',
     desc: 'Complete project management from foundation to finish. We coordinate permits, inspections, and all aspects of building your dream home in compliance with Florida regulations.',
     fullDesc: `Building a new home is one of life's most significant milestones, a journey of turning a vision into a tangible reality. At Unique Building Contractors, we ensure this journey is as seamless as the final result. From the initial groundbreaking to the final architectural details, we manage every phase with meticulous attention to detail and unwavering commitment to quality.
 
@@ -53,7 +56,7 @@ We believe that a custom home should reflect the personality of its owner. That'
     id: 'remodeling',
     title: 'Whole-Home Remodeling',
     subtitle: 'Renovate & renew',
-    seoTitle: 'Licensed Remodeling Contractor in Clearwater & Tampa Bay',
+    seoTitle: 'Whole-Home Remodeling in Tampa Bay, FL | UBC',
     h1: 'Whole-Home Remodeling in Tampa Bay, FL',
     metaDesc: 'Whole-home and interior remodeling by a Florida-licensed contractor (CBC1268844). Permits, trades and inspections handled in Clearwater and Tampa Bay.',
     desc: 'Transform your existing space with full-scale renovations. From storm damage repairs to complete interior overhauls, we bring fresh life to every room.',
@@ -76,7 +79,7 @@ From high-end interior finishes and sophisticated lighting designs to complete k
     id: 'additions',
     title: 'Additions',
     subtitle: 'Expand your space',
-    seoTitle: 'Home Addition Contractors in Tampa & Clearwater, FL',
+    seoTitle: 'Home Additions in Tampa & Clearwater, FL | UBC',
     h1: 'Home Addition Contractors in Tampa Bay, FL',
     metaDesc: 'Licensed home addition contractors serving Tampa, Clearwater and Tampa Bay. Room additions, primary suites, in-law suites and garage conversions.',
     desc: "Add square footage and functionality with expertly crafted home additions. New rooms, expanded living areas, and garage conversions designed to match your home's style.",
@@ -102,7 +105,7 @@ For homeowners in Tampa, Clearwater and the surrounding Tampa Bay communities, a
     id: 'kitchens-bathrooms',
     title: 'Kitchens & Bathrooms',
     subtitle: 'Heart of the home',
-    seoTitle: 'Kitchen & Bathroom Remodeler | Clearwater & Tampa Bay',
+    seoTitle: 'Kitchen & Bath Remodeler | Clearwater & Tampa Bay',
     h1: 'Kitchen & Bathroom Remodeling in Clearwater & Tampa Bay',
     metaDesc: 'Licensed kitchen and bathroom remodeler in Clearwater and Tampa Bay: cabinets, countertops, tile, glass showers and vanities. Call (813) 523-7828.',
     desc: 'Premium kitchen and bathroom transformations featuring granite and dolomite countertops, custom cabinetry, spa-style bathrooms, and full layout reconfigurations. Where comfort, style, and functionality come together.',
@@ -126,10 +129,34 @@ For bathrooms, we create spa-like retreats that offer a sanctuary from the outsi
   },
 
   {
+    id: 'cabinet-installation',
+    title: 'Cabinet Installation',
+    subtitle: 'Kitchens, baths and built-ins',
+    seoTitle: 'Cabinet Installation in Clearwater & Tampa Bay, FL | UBC',
+    h1: 'Cabinet Installation in Clearwater & Tampa Bay, FL',
+    metaDesc: 'Cabinet installation for kitchens, bathrooms and built-ins in Clearwater & Tampa Bay by licensed contractor CBC1268844. Free consultation: (813) 523-7828.',
+    desc: 'Cabinet installation for kitchens, bathrooms, laundry rooms and built-in storage across Clearwater and Tampa Bay, coordinated with counters, appliances and finishes.',
+    fullDesc: `Cabinet installation is more than setting boxes on a wall. We start with the room as it will be used: door swings, appliance clearances, plumbing locations and the height of counters or vanities. Those measurements decide whether stock, semi-custom or custom cabinets will fit, and whether walls, floors or soffits need correction before the first cabinet is hung.
+
+For kitchens, we coordinate base and wall cabinets with islands, fillers, panels, hardware and the countertop template. Appliance openings, sink bases and lighting locations are confirmed before installation so later trades are not cutting into finished work. Bathroom vanities, linen cabinets and built-ins follow the same sequence, with moisture-resistant materials specified where Florida humidity and splash exposure require them.
+
+Unique Building Contractors manages cabinet installation as the licensed contractor of record (CBC1268844). We protect adjacent finishes, check level and plumb conditions, scribe to uneven walls, and coordinate countertops, backsplash, plumbing and electrical trim-out. If a kitchen or bathroom remodel also needs layout changes, those decisions stay on the same plan as the cabinetry rather than being handled as a separate afterthought.`,
+    tags: ['Kitchen cabinets', 'Bathroom vanities', 'Built-ins', 'Islands', 'Hardware', 'Countertop coordination'],
+    highlights: [
+      'Kitchen cabinet layout, leveling and installation',
+      'Bathroom vanities, linen storage and built-ins',
+      'Island, filler and panel coordination',
+      'Appliance, sink and plumbing clearances',
+      'Countertop templating after cabinets are set',
+      'Hardware, adjustments and final walkthrough',
+    ],
+  },
+
+  {
     id: 'adu-in-law-suites',
     title: 'ADUs & In-Law Suites',
     subtitle: 'Room for multigenerational living',
-    seoTitle: 'ADU & In-Law Suite Contractors in Tampa Bay, FL',
+    seoTitle: 'ADU & In-Law Suites in Tampa Bay, FL | UBC',
     h1: 'ADU, In-Law Suite & Extended Family Residence Contractors in Tampa Bay',
     metaDesc: 'Licensed contractor for ADUs, in-law suites and extended family residences in Tampa, Clearwater and Tampa Bay. Zoning review, permits and construction.',
     desc: 'Accessory dwelling units (ADUs), attached in-law suites and extended family residences for Tampa, Clearwater and Tampa Bay homeowners — planned around your lot, local zoning rules and your family\'s needs.',
@@ -153,6 +180,8 @@ From there, Unique Building Contractors manages the project as the Florida Certi
     id: 'flooring',
     title: 'Flooring', h1: 'Flooring Installation in Tampa Bay, FL',
     subtitle: 'Premium surfaces',
+    seoTitle: 'Flooring Installation in Tampa Bay, FL | UBC',
+    metaDesc: 'Hardwood, tile, luxury vinyl and stone flooring installation in Tampa Bay, with subfloor preparation and clean transitions. License CBC1268844.',
     desc: 'Expert installation of hardwood, tile, luxury vinyl, and stone flooring. Precision cuts and flawless finishes that define every room\'s character.',
     fullDesc: `The right flooring is the foundation of your home's aesthetic, setting the tone for every room and providing the tactile surface you interact with most. We provide expert installation of high-durability, premium materials that provide both comfort and lasting beauty, from the timeless warmth of hardwood to the sleek sophistication of large-format tile.
 
@@ -174,6 +203,8 @@ Whether you choose solid or engineered hardwood, luxury vinyl plank (LVP), or na
     id: 'projectmanagement',
     title: 'Construction Management Services', h1: 'Construction Management in Tampa Bay, FL',
     subtitle: 'Professional Oversight',
+    seoTitle: 'Construction Management in Tampa Bay, FL | UBC',
+    metaDesc: 'Construction management in Tampa Bay covering scheduling, trade coordination, inspections and owner communication from planning through project closeout.',
     desc: 'Streamlined planning, coordination, and execution for seamless project delivery from concept to completion.',
     fullDesc: `Effective project management is the backbone of any successful construction endeavor. Our management services provide professional oversight that ensures your project stays on schedule, within budget, and adheres to the highest quality standards. We act as your advocate, coordinating every moving part of the construction process so you don't have to.
 

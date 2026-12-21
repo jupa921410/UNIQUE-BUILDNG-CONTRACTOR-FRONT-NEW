@@ -29,8 +29,10 @@ import {
   projectArea,
   projectBlocks,
   projectCity,
+  projectDisplayName,
   projectImageAlt,
   projectMetaDescription,
+  projectPageTitle,
   projectService,
   relatedProjects,
 } from '../../data/projectContent';
@@ -312,8 +314,7 @@ export default function ProjectDetailPage() {
   const featured = project.featured;
   const completionDate = formatCompletionDate(project.completion_date);
   const projectImage = project.images?.find((image) => image.is_primary)?.url || project.images?.[0]?.url;
-  const city = projectCity(project);
-  const heading = `${project.title}${city ? ` in ${city}, FL` : ''}`;
+  const heading = projectDisplayName(project);
   const overview = projectBlocks(project.description);
   const projectDescription = projectMetaDescription(project);
   const service = projectService(project);
@@ -326,7 +327,7 @@ export default function ProjectDetailPage() {
   const projectSchema = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: project.title,
+    name: heading,
     description: projectDescription,
     url: `${SITE_URL}/portfolio/${slug}`,
     image: imageSchemas.map(image => image.contentUrl),
@@ -338,13 +339,14 @@ export default function ProjectDetailPage() {
   return (
     <main className="pdp-page">
       <SEO
-        title={`${project.title}${project.location ? ` — ${project.location}` : ''}`}
+        title={projectPageTitle(project)}
+        exactTitle
         description={projectDescription}
         image={projectImage}
         type="article"
         schema={[
           projectSchema,
-          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }, { name: project.title, path: `/portfolio/${slug}` }]),
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }, { name: heading, path: `/portfolio/${slug}` }]),
           ...imageSchemas,
         ]}
       />

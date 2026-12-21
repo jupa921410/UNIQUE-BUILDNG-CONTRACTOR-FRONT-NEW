@@ -11,6 +11,9 @@ User-agent: GPTBot
 Allow: /
 Disallow: /portal
 
+# LLM / AI assistant index
+# https://www.uniquebuildingcontractors.com/llms.txt
+
 Sitemap: https://www.uniquebuildingcontractors.com/sitemap.xml
 # Always-fresh portfolio sitemap — proxied from the CMS so newly published
 # projects are discoverable without a front-end rebuild (see portfolio-sitemap.php).

@@ -1,7 +1,7 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, Mail, Clock, ArrowRight, Lock, CheckCircle2, AlertCircle, MapPin } from 'lucide-react';
-const ServiceMap = lazy(() => import('./ServiceMap'));
+import LazyServiceMap from './LazyServiceMap';
 import { API_ENDPOINTS } from '../../config/api';
 import { getConversionContext, readFormConversion, trackFormConversion } from '../../config/conversions';
 import ConversionConsent from '../ConversionConsent/ConversionConsent';
@@ -150,7 +150,7 @@ export default function Contact({ showSmsConsent = false }) {
               </div>
             </div>
 
-            {typeof window !== 'undefined' ? <Suspense fallback={<p>Tampa Bay service area</p>}><ServiceMap /></Suspense> : <p>Serving Tampa Bay, Florida.</p>}
+            {typeof window !== 'undefined' ? <LazyServiceMap /> : <p>Serving Tampa Bay, Florida.</p>}
 
             {/* Free consult guarantee */}
             <div className="consult-guarantee glass-card">

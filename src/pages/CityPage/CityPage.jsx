@@ -96,6 +96,7 @@ export default function CityPage() {
     <div className="city-page">
       <SEO
         title={seoTitle}
+        exactTitle
         description={metaDescription}
         path={`/service-areas/${slug}`}
         schema={cityPageSchema({ city, state, slug, h1 })}

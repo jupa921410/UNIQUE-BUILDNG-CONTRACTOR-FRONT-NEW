@@ -1,5 +1,5 @@
 import { normalizeProject, legacyPortfolioRoutes, retiredPortfolioRedirects } from '../src/data/portfolioRoutes.js';
-import { projectArea, projectBlocks, projectCity, projectImageAlt, projectMetaDescription, projectService, projectsForArea, relatedProjects } from '../src/data/projectContent.js';
+import { projectArea, projectBlocks, projectCity, projectDisplayName, projectImageAlt, projectMetaDescription, projectPageTitle, projectService, projectsForArea, relatedProjects } from '../src/data/projectContent.js';
 import { finalizeSeo } from './finalize-seo.mjs';
 import { writePrerenderedPages } from './prerender-pages.mjs';
 import { serviceContent, serviceHtml } from './service-seo.mjs';
@@ -58,12 +58,12 @@ function projectSnapshot(project, projects, images) {
   const gallery = images.map((item, index) => `<li><img src="${escapeHtml(item.url)}" alt="${escapeHtml(projectImageAlt(project, index, item))}" /></li>`).join('');
   const related = relatedProjects(project, projects).map(item => {
     const itemCity = projectCity(item);
-    return `<li><a href="/portfolio/${escapeHtml(item.slug)}">${escapeHtml(item.title + (itemCity ? ` — ${itemCity}, FL` : ''))}</a></li>`;
+    return `<li><a href="/portfolio/${escapeHtml(item.slug)}">${escapeHtml(projectDisplayName(item))}</a></li>`;
   }).join('');
-  const heading = `${project.title}${city ? ` in ${city}, FL` : ''}`;
+  const heading = projectDisplayName(project);
 
   return `<article data-project-seo-snapshot>`
-    + `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/portfolio">Portfolio</a> / <span>${escapeHtml(project.title)}</span></nav>`
+    + `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/portfolio">Portfolio</a> / <span>${escapeHtml(heading)}</span></nav>`
     + `<h1>${escapeHtml(heading)}</h1>`
     + (facts.length ? `<dl>${facts.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>` : '')
     + (overview ? `<h2>Project Overview</h2>${overview}` : '')
@@ -81,18 +81,18 @@ function projectHtml(template, project, projects) {
   const canonical = `${siteUrl}${path}`;
   const description = projectMetaDescription(project);
   const location = plainText(project.location);
-  const titleCity = projectCity(project);
-  const title = `${plainText(project.title)}${titleCity ? ` — ${titleCity}, FL` : ''} | Unique Building Contractors`;
+  const title = projectPageTitle(project);
+  const displayName = projectDisplayName(project);
   const images = (project.images || []).filter(item => item.url && ['image', 'image_360'].includes(item.media_type));
   const primaryImage = images.find(item => item.is_primary)?.url || images[0]?.url || `${siteUrl}/meta.jpg`;
   const schemas = [
     {
-      '@context': 'https://schema.org', '@type': 'WebPage', name: project.title,
+      '@context': 'https://schema.org', '@type': 'WebPage', name: displayName,
       description, url: canonical, primaryImageOfPage: primaryImage,
       about: { '@id': `${siteUrl}/#business` },
     },
     {
-      '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title,
+      '@context': 'https://schema.org', '@type': 'CreativeWork', name: displayName,
       description, url: canonical, image: images.map(item => item.url),
       locationCreated: project.location ? {
         '@type': 'Place', name: project.location,
@@ -106,12 +106,12 @@ function projectHtml(template, project, projects) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${siteUrl}/portfolio` },
-        { '@type': 'ListItem', position: 3, name: project.title, item: canonical },
+        { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
       ],
     },
     ...images.map(item => ({
       '@context': 'https://schema.org', '@type': 'ImageObject', contentUrl: item.url,
-      caption: item.caption || project.title, representativeOfPage: Boolean(item.is_primary),
+      caption: item.caption || displayName, representativeOfPage: Boolean(item.is_primary),
     })),
   ];
 
@@ -156,7 +156,7 @@ function projectHtml(template, project, projects) {
 
 function portfolioIndexHtml(template, projects) {
   const canonical = `${siteUrl}/portfolio`;
-  const title = 'Tampa Bay Construction & Remodeling Portfolio | Unique Building Contractors';
+  const title = 'Tampa Bay Remodeling Portfolio | UBC';
   const description = 'Explore completed home construction, remodeling, kitchen, bathroom and flooring projects by Unique Building Contractors across Tampa Bay.';
   const primaryImage = `${siteUrl}/meta.jpg`;
 
@@ -168,7 +168,7 @@ function portfolioIndexHtml(template, projects) {
       itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem', position: index + 1,
         url: `${siteUrl}/portfolio/${project.slug}`,
-        name: plainText(project.title),
+        name: projectDisplayName(project),
       })),
     },
   };
@@ -200,8 +200,7 @@ function portfolioIndexHtml(template, projects) {
   const seo = `    <script type="application/ld+json">${JSON.stringify([itemList, breadcrumb]).replaceAll('<', '\\u003c')}</script>\n`;
   const listItems = projects.map(project => {
     const href = `/portfolio/${project.slug}`;
-    const location = plainText(project.location);
-    const label = escapeHtml(`${plainText(project.title)}${location ? ` — ${location}` : ''}`);
+    const label = escapeHtml(projectDisplayName(project));
     return `<li><a href="${escapeHtml(href)}">${label}</a></li>`;
   }).join('');
   const crawlableContent = `<article data-portfolio-seo-snapshot><h1>Tampa Bay Construction &amp; Remodeling Portfolio</h1><p>${escapeHtml(description)}</p><nav aria-label="Projects"><ul>${listItems}</ul></nav></article>`;
@@ -258,12 +257,14 @@ for (const area of PHASE1_CITIES) {
   if (!marker.test(html)) throw new Error(`City page ${area.slug} is missing its project list marker`);
   const items = projectsForArea(projects, area.slug).local.slice(0, 3).map(project => {
     const city = projectCity(project);
-    return `<li><a href="/portfolio/${escapeHtml(project.slug)}">${escapeHtml(project.title + (city ? ` — ${city}, FL` : ''))}</a></li>`;
+    return `<li><a href="/portfolio/${escapeHtml(project.slug)}">${escapeHtml(projectDisplayName(project))}</a></li>`;
   }).join('');
   await writeFile(file, html.replace(marker, (_, before, after) => `<ul${before}data-city-projects="true"${after}>${items}</ul>`), 'utf8');
 }
 
-await writeFile(join(dist, 'sitemap.xml'), renderSitemap(projects, siteUrl), 'utf8');
+const sitemapXml = renderSitemap(projects, siteUrl);
+await writeFile(join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
+await writeFile(join(root, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
 console.log(`Generated SEO HTML for ${projects.length} published projects and sitemap.xml with ${staticUrls.length + projects.length} URLs.`);
 
 await finalizeSeo(dist);
@@ -280,8 +281,8 @@ async function capLongTitles(dir) {
     const current = html.match(/<title>([^<]*)<\/title>/)?.[1];
     if (!current) continue;
     const decoded = current.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
-    const suffix = ' | Unique Building Contractors';
-    if (decoded.length <= 70 || !current.endsWith(suffix)) continue;
+    const suffix = decoded.endsWith(' | Unique Building Contractors') ? ' | Unique Building Contractors' : decoded.endsWith(' | UBC') ? ' | UBC' : '';
+    if (!suffix || decoded.length <= 60) continue;
     const short = current.slice(0, -suffix.length);
     await writeFile(full, html.split(current).join(short), 'utf8');
   }

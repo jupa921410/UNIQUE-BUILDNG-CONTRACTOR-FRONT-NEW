@@ -8,6 +8,7 @@ export default function NotFoundPage() {
         title="Page Not Found"
         description="The requested page could not be found. Explore Unique Building Contractors services in Tampa Bay."
         noindex
+        robots="noindex, nofollow"
       />
       <h1>Page Not Found</h1>
       <p>The page may have moved or no longer exists.</p>

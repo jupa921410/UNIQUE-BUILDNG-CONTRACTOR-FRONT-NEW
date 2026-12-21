@@ -17,10 +17,11 @@ export default function SpecializedPage() {
   return (
     <div className="specialized-page">
       <SEO
-        title="Specialized Construction Services in Tampa Bay"
-        description="Specialized construction planning, remodeling and project execution by licensed Tampa Bay contractors."
+        title="Specialized Renovations in Tampa Bay | UBC"
+        exactTitle
+        description="Specialized kitchen, bathroom and flooring renovations in Tampa Bay, with coordinated finishes, layouts and licensed construction. CBC1268844."
       />
-      <ConceptHero title="Extraordinary in every detail." label="Specialized renovations" description="From custom kitchens to carefully finished floors, discover the details that make your home uniquely yours." image={bathroom} imageAlt="Bathroom concept with a freestanding bathtub and custom finishes" cutout={false} />
+      <ConceptHero title="Specialized Kitchen, Bath and Flooring Renovations in Tampa Bay" label="Specialized renovations" description="From custom kitchens to carefully finished floors, discover the details that make your home uniquely yours." image={bathroom} imageAlt="Bathroom concept with a freestanding bathtub and custom finishes" cutout={false} />
       
       <motion.div
         initial={{ opacity: 0 }}

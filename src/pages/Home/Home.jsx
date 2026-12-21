@@ -56,7 +56,7 @@ export default function Home() {
     return () => { observer.disconnect(); mutations.disconnect(); };
   }, []);
   return <main className="studio-home" ref={pageRef}>
-    <SEO title="Remodeling Contractor Tampa Bay, FL | Unique Building Contractors" exactTitle path="/" />
+    <SEO title="Remodeling Contractor in Clearwater & Tampa Bay | UBC" exactTitle path="/" />
     <Hero />
     <div className="studio-values container"><span><Ruler size={20} /> Thoughtfully planned</span><span><ShieldCheck size={20} /> Licensed & insured</span><span><MessageSquare size={20} /> Personal communication</span><Link to="/aboutus">Meet Unique <ArrowUpRight size={18} /></Link></div>
     <section className="studio-expertise container" id="services">
@@ -74,7 +74,7 @@ export default function Home() {
       <div className="studio-financing-inner container">
       <div className="studio-financing-details">
         <span className="studio-financing-provider">Home improvement financing through <strong>GreenSky®</strong></span>
-        <img className="studio-financing-art" src="/financing/home-financing-realistic.webp" alt="Architectural home model with dollar bills and gold coins representing home improvement financing" width="1200" height="800" loading="lazy" decoding="async" />
+        <img className="studio-financing-art" src="/financing/home-financing-realistic.webp" srcSet="/financing/home-financing-realistic-480.webp 480w, /financing/home-financing-realistic-800.webp 800w, /financing/home-financing-realistic.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 560px" alt="Architectural home model with dollar bills and gold coins representing home improvement financing" width="1200" height="800" loading="lazy" decoding="async" />
         <span className="studio-financing-image-note">A new perspective on what's possible.</span>
       </div>
       <div className="studio-financing-copy">

@@ -36,4 +36,8 @@ export const cityHeroImages = {
   'land-o-lakes-fl': { image: flooringInstallation, imageAlt: 'Flooring installation in an open-plan living space' },
   'new-port-richey-fl': { image: materials, imageAlt: 'Architectural drawings and stone, wood and metal finish samples' },
   'sarasota-fl': { image: plans, imageAlt: 'Architectural floor plans for a home construction project' },
+  'belleair-beach-fl': { image: exterior, imageAlt: 'Coastal home concept with a pool terrace at dusk' },
+  'safety-harbor-fl': { image: waterfrontHome, imageAlt: 'Waterfront home concept surrounded by tropical landscaping' },
+  'oldsmar-fl': { image: renovatedKitchen, imageAlt: 'Remodeled kitchen with white cabinetry and a bright dining area' },
+  'tarpon-springs-fl': { image: interior, imageAlt: 'Open-plan kitchen concept overlooking tropical landscaping' },
 };
