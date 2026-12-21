@@ -82,6 +82,13 @@ if (!/<h1>Contact Unique Building Contractors in Clearwater, FL<\/h1>/.test(cont
 const faq = await readFile(join(dist, 'faq', 'index.html'), 'utf8');
 if (!/"@type":"FAQPage"/.test(faq)) errors.push('/faq is missing FAQPage JSON-LD');
 if (!sitemapPaths.has('/services/cabinet-installation')) errors.push('Sitemap is missing /services/cabinet-installation');
+const llms = await readFile(join(dist, 'llms.txt'), 'utf8').catch(() => '');
+if (!llms.startsWith('# Unique Building Contractors LLC')) errors.push('dist/llms.txt is missing or does not start with the company heading');
+for (const required of ['CBC1268844', '4500 140th Ave N #214, Clearwater, FL 33762', '(813) 523-7828', 'https://share.google/O4LG4B88T9RAUiKDE', '/services/cabinet-installation', '/service-areas/safety-harbor-fl', '/service-areas/oldsmar-fl', '/service-areas/tarpon-springs-fl', '/aboutus', '/portfolio', '/financing', '/faq', '/blog', '/contact']) {
+  if (!llms.includes(required)) errors.push(`dist/llms.txt is missing ${required}`);
+}
+const htaccess = await readFile(join(dist, '.htaccess'), 'utf8');
+if (!/RewriteRule \^llms\\\.txt\$ - \[L\]/.test(htaccess)) errors.push('dist/.htaccess must serve /llms.txt as a static file');
 const notFound = await readFile(join(dist, '404.html'), 'utf8');
 if (!/content="noindex, nofollow"/.test(notFound)) errors.push('404 must be noindex');
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }

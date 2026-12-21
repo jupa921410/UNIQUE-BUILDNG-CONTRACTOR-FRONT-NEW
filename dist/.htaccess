@@ -52,8 +52,11 @@ DirectorySlash Off
   # Never touch the shell itself (prevents a rewrite loop).
   RewriteRule ^index\.html$ - [L]
 
+  # Serve llms.txt as a static file. Do not rewrite it to the SPA shell.
+  RewriteRule ^llms\.txt$ - [L]
+
   # 1. Real files are served untouched — hashed JS/CSS/images, robots.txt,
-  #    sitemap.xml, the IndexNow key, portfolio-sitemap.php, and every
+  #    llms.txt, sitemap.xml, the IndexNow key, portfolio-sitemap.php, and every
   #    generated /portfolio/**/index.html page.
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
