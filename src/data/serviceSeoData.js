@@ -1,4 +1,5 @@
 import { PHASE1_CITIES } from './serviceAreasData.js';
+import { cityServiceSeoData } from './cityServicePages.js';
 
 export const confirmedServiceAreas = PHASE1_CITIES.map(({ city }) => city);
 
@@ -9,6 +10,8 @@ export const serviceSeoData = {
       { to: '/services/kitchens-bathrooms', label: 'Kitchen and bathroom remodeling in Clearwater and Tampa Bay' },
       { to: '/services/kitchen-remodeling-tampa-bay', label: 'Kitchen remodeling in Tampa Bay' },
       { to: '/services/cabinet-installation', label: 'Cabinet and vanity installation' },
+      { to: '/services/bathroom-remodeling-clearwater', label: 'Luxury bathroom remodeling in Clearwater' },
+      { to: '/services/bathroom-remodeling-clearwater-beach', label: 'Luxury bathroom remodeling on Clearwater Beach' },
     ],
     projects: [
       { to: '/portfolio/bathroom-remodel-st-petersburg-fl', label: 'Bathroom remodel in St. Petersburg' },
@@ -22,6 +25,8 @@ export const serviceSeoData = {
       { to: '/services/kitchens-bathrooms', label: 'Kitchen and bathroom remodeling in Clearwater and Tampa Bay' },
       { to: '/services/bathroom-remodeling-tampa-bay', label: 'Bathroom remodeling in Tampa Bay' },
       { to: '/services/cabinet-installation', label: 'Cabinet installation in Clearwater and Tampa Bay' },
+      { to: '/services/kitchen-remodeling-clearwater', label: 'Luxury kitchen remodeling in Clearwater' },
+      { to: '/services/kitchen-remodeling-clearwater-beach', label: 'Luxury kitchen remodeling on Clearwater Beach' },
     ],
     projects: [{ to: '/portfolio/apartment-renovation', label: 'Apartment renovation portfolio' }],
     faqs: [{ question: 'When should I choose my appliances?', answer: 'Confirm sizes and utility requirements during planning so the cabinetry, counters and trade work can accommodate them.' }],
@@ -29,6 +34,12 @@ export const serviceSeoData = {
   'condo-renovations': {
     projects: [{ to: '/portfolio/complete-unit-remodel', label: 'Complete unit remodel portfolio' }],
     intro: 'Condo renovations require a clear scope for the unit and coordination with the wider building. We plan finishes, access, protection and trade work together.',
+    related: [
+      { to: '/services/condo-remodeling-clearwater', label: 'Luxury condo remodeling in Clearwater' },
+      { to: '/services/condo-remodeling-clearwater-beach', label: 'Luxury condo remodeling on Clearwater Beach' },
+      { to: '/service-areas/clearwater-fl', label: 'Clearwater remodeling contractor' },
+      { to: '/service-areas/clearwater-beach-fl', label: 'Clearwater Beach remodeling contractor' },
+    ],
     faqs: [
       { question: 'Do you coordinate condo building requirements?', answer: 'We review association requirements, construction hours, delivery access and shared-space protection during planning.' },
       { question: 'Can you remodel a condo kitchen and bathroom?', answer: 'Yes. The scope is tailored to the existing layout, building systems, chosen finishes and applicable approvals.' },
@@ -80,7 +91,7 @@ export const serviceSeoData = {
       { question: 'Can I build an ADU or in-law suite on my property in Tampa Bay?', answer: 'It depends on the property. Zoning district, lot size, setbacks, lot coverage, flood zone, utilities and HOA or deed restrictions all affect what can be built. We review these items for your address and confirm requirements with the applicable county or city before design is finalized.' },
       { question: 'Should the unit be attached or detached?', answer: 'Attached in-law suites can share the home\'s structure and systems and may be simpler where the lot is tight. Detached ADUs offer more privacy but need their own foundation, utility connections and setbacks. We compare both options for your lot, budget priorities and household needs during planning.' },
       { question: 'Do ADUs and in-law suites require permits?', answer: 'Yes. New living space requires building permits covering structural, electrical, plumbing and mechanical work, and some jurisdictions require additional zoning or land-use approval. Unique Building Contractors prepares and submits permit applications and manages every required inspection as the licensed contractor of record (CBC1268844).' },
-      { question: 'How much does an ADU or in-law suite cost?', answer: 'Cost depends on size, attached versus detached construction, site work, utility connections, finishes and permit requirements. We provide a project-specific estimate after reviewing the property and defining the scope — call (813) 523-7828 to schedule a free estimate.' },
+      { question: 'How much does an ADU or in-law suite cost?', answer: 'Cost depends on size, attached versus detached construction, site work, utility connections, finishes and permit requirements. We provide a project-specific estimate after reviewing the property and defining the scope — call (813) 523-7828 to request a private consultation.' },
       { question: 'Can a garage be converted into an in-law suite?', answer: 'Often, yes. A garage conversion can create a bedroom, bathroom and living area, but it requires review of parking requirements, floor elevation, insulation, windows and egress, and the needed permits. We evaluate whether your garage is a good candidate before design begins.' },
     ],
   },
@@ -132,4 +143,5 @@ export const serviceSeoData = {
       { question: 'Does construction management include permit coordination?', answer: 'When Unique Building Contractors serves as the licensed contractor of record (CBC1268844), permit filing and inspection coordination with the applicable local authority are included as part of the management scope. Specific responsibilities are confirmed during project planning based on the project type and jurisdiction.' },
     ],
   },
+  ...cityServiceSeoData,
 };

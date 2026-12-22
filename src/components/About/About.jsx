@@ -113,7 +113,7 @@ export default function About() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="about-text"
             >
-              Led by <strong>Chad Nead, Julio Reyes and Reinay Rosete</strong>  and our expert construction managers, we take pride in being by your side from the initial free consultation through the final walkthrough. Every decision is made with your vision, budget, and timeline in mind.
+              Led by <strong>Chad Nead, Julio Reyes and Reinay Rosete</strong>  and our expert construction managers, we take pride in being by your side from the initial private consultation through the final walkthrough. Every decision is made with your vision, budget, and timeline in mind.
             </motion.p>
 
             {/* Values grid */}
@@ -150,7 +150,7 @@ export default function About() {
               transition={{ duration: 0.5, delay: 0.8 }}
             >
               <a href="#contact" className="btn btn-primary">
-                Free Consultation
+                Request a Private Consultation
                 <ArrowRight size={20} />
               </a>
               <a href="tel:+18135237828" className="btn btn-secondary">

@@ -112,7 +112,7 @@ export default function Services() {
             <p>Get in touch with our experts to discuss your vision.</p>
           </div>
           <NavHashLink smooth to="/#contact" className="btn btn-primary">
-            Schedule Free Consultation
+            Request a Private Consultation
             <ArrowRight size={20} />
           </NavHashLink>
         </motion.div>

@@ -368,7 +368,7 @@ export default function PortfolioPage() {
             <p>Let's discuss how we can transform your space.</p>
           </div>
           <a href="/#contact" className="btn btn-primary">
-            Get a Free Quote <ArrowUpRight size={18} />
+            Request a Private Consultation <ArrowUpRight size={18} />
           </a>
         </div>
       </section>

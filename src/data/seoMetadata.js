@@ -6,7 +6,7 @@ export const pageDescriptions = {
   '/resources': 'Plan your Tampa Bay renovation with guides to kitchens, bathrooms, flooring, additions, budgets and schedules from the team at Unique Building Contractors.',
   '/privacy': 'Read how Unique Building Contractors collects and uses website inquiries and messaging information, handles privacy requests and protects contact information.',
   '/terms': 'Review the terms for using the Unique Building Contractors website, including project information, written agreements and how to contact our Tampa Bay team.',
-  '/contact': 'Contact Unique Building Contractors: 4500 140th Ave N #214, Clearwater, FL 33762. Call (813) 523-7828, Mon–Fri 8 AM–4 PM, for a free estimate.',
+  '/contact': 'Contact Unique Building Contractors: 4500 140th Ave N #214, Clearwater, FL 33762. Call (813) 523-7828, Mon–Fri 8 AM–4 PM, to request a private consultation.',
 };
 
 export function metaDescription(value = '') {

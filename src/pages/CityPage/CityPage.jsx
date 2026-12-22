@@ -129,7 +129,7 @@ export default function CityPage() {
               </h2>
               <p className="cp-local-intro">
                 Our {city} office serves homeowners across Pinellas, Hillsborough and Pasco counties.
-                Call or send us a message to schedule a free estimate for your remodeling, addition
+                Call or send us a message to request a private consultation for your remodeling, addition
                 or new construction project.
               </p>
               <ul className="cp-local-list">
@@ -169,7 +169,7 @@ export default function CityPage() {
           </p>
 
           <div className="cp-services-grid">
-            {featuredServices.map(({ id, label, desc }) => (
+            {featuredServices.map(({ id, label, desc, path }) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, y: 20 }}
@@ -177,7 +177,7 @@ export default function CityPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Link to={`/services/${id === 'kitchens-bathrooms' ? (/bathroom/i.test(label) ? 'bathroom-remodeling-tampa-bay' : 'kitchen-remodeling-tampa-bay') : id}`} className="cp-service-card glass-card">
+                <Link to={path || `/services/${id === 'kitchens-bathrooms' ? (/bathroom/i.test(label) ? 'bathroom-remodeling-tampa-bay' : 'kitchen-remodeling-tampa-bay') : id}`} className="cp-service-card glass-card">
                   <CheckCircle2 size={22} className="text-green" />
                   <div>
                     <div className="cp-service-label">{label}</div>
@@ -273,6 +273,13 @@ export default function CityPage() {
             <p className="section-subtitle" style={{ marginBottom: 48 }}>
               {condoContent.intro}
             </p>
+            {(slug === 'clearwater-fl' || slug === 'clearwater-beach-fl') && (
+              <p className="section-subtitle" style={{ marginBottom: 32 }}>
+                <Link to={slug === 'clearwater-beach-fl' ? '/services/condo-remodeling-clearwater-beach' : '/services/condo-remodeling-clearwater'}>
+                  Luxury condo remodeling in {city}
+                </Link>
+              </p>
+            )}
             <div className="cp-condo-grid">
               {condoContent.items.map(({ icon, title, desc }) => (
                 <motion.div
@@ -405,15 +412,15 @@ export default function CityPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="section-badge">Free Consultation</div>
+            <div className="section-badge">Private Consultation</div>
             <h2 id="cp-cta-heading" className="section-title">
               Planning a Remodeling Project<br />
               <span>in {city}?</span>
             </h2>
             <p className="section-subtitle" style={{ margin: '0 auto 16px' }}>
-              Request a free consultation with Unique Building Contractors.
+              Request a private consultation with Unique Building Contractors.
               We'll review your project goals, walk your space, and provide
-              honest guidance — no obligation, no pressure.
+              honest guidance for the work ahead.
             </p>
             <div className="cp-cta-actions">
               <a href="tel:+18135237828" className="btn btn-terra">

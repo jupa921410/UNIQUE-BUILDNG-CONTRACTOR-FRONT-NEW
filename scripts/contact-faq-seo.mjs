@@ -5,7 +5,7 @@ export function contactFaqHtml(template, path, siteUrl) {
   const title = isFaq ? 'Tampa Bay Contractor FAQ | UBC' : 'Contact Unique Building Contractors | Clearwater, FL';
   const description = isFaq
     ? 'Answers to common questions about Tampa Bay construction and remodeling, consultations, estimates, project timelines and the Unique Building Contractors client portal.'
-    : 'Contact Unique Building Contractors: 4500 140th Ave N #214, Clearwater, FL 33762. Call (813) 523-7828, Mon–Fri 8:00 a.m.–4:00 p.m., for a free estimate.';
+    : 'Contact Unique Building Contractors: 4500 140th Ave N #214, Clearwater, FL 33762. Call (813) 523-7828, Mon–Fri 8:00 a.m.–4:00 p.m., to request a private consultation.';
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const url = `${siteUrl}${path}`;
   let html = template.replace(/<title>[^<]*<\/title>/i, `<title>${escape(title)}</title>`)

@@ -280,8 +280,9 @@ Unique Building Contractors is a Florida Certified Building Contractor (CBC12688
       ],
     },
     featuredServices: [
-      { id: 'kitchens-bathrooms', label: 'Condo Kitchen Remodeling',  desc: 'Full kitchen renovations in Clearwater condos with association-compliant processes.' },
-      { id: 'kitchens-bathrooms', label: 'Condo Bathroom Remodeling', desc: 'Tile, fixtures, glass showers, and vanity upgrades in Clearwater condo units.' },
+      { id: 'kitchen-remodeling-clearwater', path: '/services/kitchen-remodeling-clearwater', label: 'Luxury Kitchen Remodeling',  desc: 'Kitchen renovations for Clearwater homes and condos, planned around cabinetry, lighting and layout.' },
+      { id: 'bathroom-remodeling-clearwater', path: '/services/bathroom-remodeling-clearwater', label: 'Luxury Bathroom Remodeling', desc: 'Bathroom renovations in Clearwater with waterproofing, tile, glass and fixture coordination.' },
+      { id: 'condo-remodeling-clearwater', path: '/services/condo-remodeling-clearwater', label: 'Luxury Condo Remodeling', desc: 'Clearwater condo interiors coordinated with association rules, access and building protection.' },
       { id: 'remodeling',         label: 'Interior Remodeling',       desc: 'Complete interior renovations for Clearwater condos and single-family homes.' },
       { id: 'flooring',           label: 'Flooring',                  desc: 'Porcelain tile, LVP, and natural stone — materials suited to Clearwater\'s coastal climate.' },
       { id: 'additions',          label: 'Home Additions',            desc: 'Permitted additions for Clearwater single-family homes.' },
@@ -336,7 +337,7 @@ Unique Building Contractors is a Florida Certified Building Contractor (CBC12688
     faqs: [
       {
         question: 'Where is the Unique Building Contractors office?',
-        answer:   'Our office is at 4500 140th Ave N #214, Clearwater, FL 33762. Office hours are Monday through Friday, 8:00 AM to 4:00 PM; we are closed Saturday and Sunday. Call (813) 523-7828 to schedule a free estimate.',
+        answer:   'Our office is at 4500 140th Ave N #214, Clearwater, FL 33762. Office hours are Monday through Friday, 8:00 AM to 4:00 PM; we are closed Saturday and Sunday. Call (813) 523-7828 to request a private consultation.',
       },
       {
         question: 'Can UBC remodel a condo in Clearwater?',
@@ -691,7 +692,7 @@ Unique Building Contractors serves Palm Harbor homeowners as a Florida Certified
     h1:              'Kitchen, Home Remodeling & Addition Contractor in New Port Richey, FL',
     permitAuthority: 'Pasco County and the City of New Port Richey',
     localProjectsNote: 'New Port Richey\'s diverse housing inventory — post-war bungalows near the revitalized downtown corridor, canal-front waterfront homes, and newer suburban communities east of US-19 — means our team adapts its approach to the specific property type. UBC coordinates permits with both Pasco County and the City of New Port Richey depending on project location and scope.',
-    intro: `New Port Richey and the surrounding Pasco County coastline have seen growing homeowner investment in remodeling and renovation as the area's population has expanded northward from Tampa. The housing stock ranges from affordable post-war bungalows near the historic downtown corridor to canal-front homes along the Gulf Coast, along with newer suburban developments further inland. Each housing type presents different remodeling opportunities and considerations.
+    intro: `New Port Richey and the surrounding Pasco County coastline have seen growing homeowner investment in remodeling and renovation as the area's population has expanded northward from Tampa. The housing stock ranges from post-war bungalows near the historic downtown corridor to canal-front homes along the Gulf Coast, along with newer suburban developments further inland. Each housing type presents different remodeling opportunities and considerations.
 
 Unique Building Contractors serves New Port Richey homeowners with licensed general contracting services (CBC1268844), managing permits through Pasco County and the City of New Port Richey as applicable. Whether you're updating an older home's kitchen and bathrooms or planning a full interior renovation, we bring the same professional project management approach to every job.`,
     localContext: {

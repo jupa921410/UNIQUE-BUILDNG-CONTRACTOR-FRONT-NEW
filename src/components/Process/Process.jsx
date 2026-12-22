@@ -12,7 +12,7 @@ const steps = [
   {
     number: '01',
     icon: <MessagesSquare size={28} className="text-green" />,
-    title: 'Complimentary Consultation',
+    title: 'Private Consultation',
     desc: 'We start with a no-pressure conversation to understand your vision, goals, and budget. Our team listens carefully and asks the right questions.',
   },
   {
@@ -135,7 +135,7 @@ export default function Process() {
           <div className="trust-bar-divider"></div>
           <div className="trust-bar-item">
             <span className="trust-bar-icon">🆓</span>
-            <span><strong>Free Consultation</strong> — No Obligation</span>
+            <span><strong>Private Consultation</strong></span>
           </div>
           <div className="trust-bar-divider"></div>
           <div className="trust-bar-item">

@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
-import { servicesData } from '../../data/servicesData';
+import { allServicesData, servicesData } from '../../data/servicesData';
 import Contact from '../../components/Contact/Contact';
 import ProcessSteps from '../../components/ProcessSteps/ProcessSteps';
 import ConceptHero from '../../components/ConceptHero/ConceptHero';
@@ -33,7 +33,7 @@ const serviceHeroImages = {
 
 export default function ServicePage() {
   const { id } = useParams();
-  const service = servicesData.find(s => s.id === id);
+  const service = allServicesData.find(s => s.id === id);
   const seo = serviceSeoData[id];
 
   if (!service) {
@@ -61,7 +61,7 @@ export default function ServicePage() {
         ]}
       />
       <ConceptHero title={service.h1 || service.title} label={service.subtitle} description={service.desc}
-        cta="Request a Remodeling Consultation" to="/contact"
+        cta="Request a private consultation" to="/contact"
         {...(serviceHeroImages[id] || { image: service.image, imageAlt: service.title + ' project detail', imageCaption: 'From our project gallery' })} />
 
       <section className="service-details-section section">
@@ -114,10 +114,10 @@ export default function ServicePage() {
       <section className="service-seo-section section" aria-labelledby="service-area-heading">
         <div className="container service-seo-grid">
           <div>
-            <div className="section-badge">Tampa Bay Contractor</div>
-            <h2 id="service-area-heading" className="detail-heading">{service.title} Across Tampa Bay</h2>
+            <div className="section-badge">{service.cityName ? `${service.cityName} Contractor` : 'Tampa Bay Contractor'}</div>
+            <h2 id="service-area-heading" className="detail-heading">{service.areaHeading || `${service.title} Across Tampa Bay`}</h2>
             <p>{seo.intro}</p>
-            <p>Unique Building Contractors is a Florida Certified Building Contractor (CBC1268844) serving {confirmedServiceAreas.join(', ')} and surrounding Tampa Bay communities.</p>
+            <p>Unique Building Contractors is a Florida Certified Building Contractor (CBC1268844) serving {service.areaServed || `${confirmedServiceAreas.join(', ')} and surrounding Tampa Bay communities`}.</p>
             <div className="service-related-links" aria-label="Related services">
               {(seo.related || []).map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}
               {seo.projects?.map(project => <Link key={project.to} to={project.to}>{project.label}</Link>)}

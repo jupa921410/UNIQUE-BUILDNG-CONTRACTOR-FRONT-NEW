@@ -47,6 +47,14 @@ export const additionalAreas = [
       ],
     },
     nearbyAreas: ['clearwater-fl', 'belleair-beach-fl', 'dunedin-fl', 'belleair-fl'],
+    services: [
+      { id: 'kitchen-remodeling-clearwater-beach', path: '/services/kitchen-remodeling-clearwater-beach', label: 'Luxury Kitchen Remodeling', desc: 'Clearwater Beach kitchen renovations planned around cabinetry, coastal humidity and building access.' },
+      { id: 'bathroom-remodeling-clearwater-beach', path: '/services/bathroom-remodeling-clearwater-beach', label: 'Luxury Bathroom Remodeling', desc: 'Clearwater Beach bathroom renovations with waterproofing, tile and condo logistics.' },
+      { id: 'condo-remodeling-clearwater-beach', path: '/services/condo-remodeling-clearwater-beach', label: 'Luxury Condo Remodeling', desc: 'Clearwater Beach condo interiors coordinated with association rules, elevators and City of Clearwater permits.' },
+      { id: 'remodeling', label: 'Whole-Home Remodeling', desc: 'Interior renovations for Clearwater Beach residences, planned around the property and building requirements.' },
+      { id: 'flooring', label: 'Flooring', desc: 'Flooring selections and installation suited to coastal humidity and condominium buildings.' },
+      { id: 'projectmanagement', label: 'Construction Management', desc: 'Trade, access and schedule coordination for Clearwater Beach remodeling projects.' },
+    ],
     faqs: [
       { question: 'Can you remodel a Clearwater Beach condominium?', answer: 'Yes. We plan the unit scope together with association requirements, building access, protection of common areas and City of Clearwater permit needs.' },
       { question: 'Do Clearwater Beach renovations need coastal permits?', answer: 'Interior finish work may only need a building permit, while window, door or structural changes can trigger additional coastal or floodplain review. We confirm the path for the specific property and scope.' },

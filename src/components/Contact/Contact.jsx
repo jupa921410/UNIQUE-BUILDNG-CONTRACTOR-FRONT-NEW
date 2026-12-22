@@ -338,7 +338,7 @@ export default function Contact({ showSmsConsent = false }) {
                       </>
                     ) : (
                       <>
-                        Send Request — It's Free!
+                        Request a Private Consultation
                         <ArrowRight size={20} />
                       </>
                     )}
