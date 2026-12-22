@@ -55,13 +55,13 @@ export default function ThankYouPage() {
                   <span className="ty-step-num">2</span>
                   <div>
                     <strong>We reach out within 24 hours</strong>
-                    <p>A UBC team member contacts you by phone or email to schedule your free consultation.</p>
+                    <p>A UBC team member contacts you by phone or email to schedule your private consultation.</p>
                   </div>
                 </li>
                 <li>
                   <span className="ty-step-num">3</span>
                   <div>
-                    <strong>Free consultation &amp; site visit</strong>
+                    <strong>Private consultation &amp; site visit</strong>
                     <p>We evaluate your space, discuss your goals, and provide honest guidance on scope and approach.</p>
                   </div>
                 </li>

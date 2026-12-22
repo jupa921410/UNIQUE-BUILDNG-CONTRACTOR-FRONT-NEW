@@ -2,7 +2,7 @@ import { readFile, access, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { businessSchema, SITE_URL } from '../src/data/businessSchema.js';
 import { PHASE1_CITIES } from '../src/data/serviceAreasData.js';
-import { serviceContent } from '../src/data/serviceContent.js';
+import { indexableServiceContent } from '../src/data/serviceContent.js';
 import { blogPosts } from '../src/data/blogPosts.js';
 
 const dist = 'dist';
@@ -61,7 +61,7 @@ for (const [, path, component] of appSource.matchAll(/<Route\s+path="([^"]+)"\s+
   if (path === '/thank-you' || path === '/get-started') continue;
   if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing public route ${path}`);
 }
-for (const service of serviceContent) {
+for (const service of indexableServiceContent) {
   const path = `/services/${service.id}`;
   if (!sitemapPaths.has(path)) errors.push(`Sitemap is missing public service route ${path}`);
 }

@@ -2,7 +2,7 @@ import { normalizeProject, legacyPortfolioRoutes, retiredPortfolioRedirects } fr
 import { projectArea, projectBlocks, projectCity, projectDisplayName, projectImageAlt, projectMetaDescription, projectPageTitle, projectService, projectsForArea, relatedProjects } from '../src/data/projectContent.js';
 import { finalizeSeo } from './finalize-seo.mjs';
 import { writePrerenderedPages } from './prerender-pages.mjs';
-import { serviceContent, serviceHtml } from './service-seo.mjs';
+import { indexableServiceContent, serviceHtml } from './service-seo.mjs';
 import { contactFaqHtml } from './contact-faq-seo.mjs';
 import { writeBlogPages } from './blog-seo.mjs';
 import { renderSitemap, staticUrls } from './sitemap.mjs';
@@ -227,12 +227,12 @@ for (const path of ['/contact', '/faq']) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, contactFaqHtml(template, path, siteUrl), 'utf8');
 }
-for (const service of serviceContent) {
+for (const service of indexableServiceContent) {
   const output = join(dist, 'services', service.id, 'index.html');
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, serviceHtml(template, service, siteUrl), 'utf8');
 }
-console.log('Generated SEO HTML for ' + serviceContent.length + ' services.');
+console.log('Generated SEO HTML for ' + indexableServiceContent.length + ' services.');
 
 const projects = await fetchPublishedProjects();
 

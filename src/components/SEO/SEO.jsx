@@ -113,7 +113,7 @@ export function serviceSchema(service) {
     description: service.desc,
     url: `${SITE_URL}/services/${service.id}`,
     provider: { '@id': `${SITE_URL}/#business` },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Tampa Bay, Florida' },
+    areaServed: { '@type': service.areaServed ? 'City' : 'AdministrativeArea', name: service.areaServed || 'Tampa Bay, Florida' },
     serviceType: service.title,
   };
 }

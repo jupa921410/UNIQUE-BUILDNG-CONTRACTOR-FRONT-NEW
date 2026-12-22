@@ -24,12 +24,12 @@ const processContent = {
         {
           icon: <Calendar size={28} />,
           title: "Step 1",
-          text: "Schedule a complimentary in-home consultation and pricing break down."
+          text: "Request a private consultation to discuss your goals and the first planning details."
         },
         {
           icon: <Users size={28} />,
           title: "Step 2",
-          text: "Meet with one of our design and renovation experts for a complimentary in-home consultation and estimate."
+          text: "Meet with one of our design and renovation experts for a private consultation and project estimate."
         },
         {
           icon: <FileSignature size={28} />,
@@ -86,7 +86,7 @@ const processContent = {
         {
           icon: <Search size={28} />,
           title: "Consultation",
-          text: "Book your free on-site assessment and receive a detailed project investment breakdown."
+          text: "Request a private on-site consultation and receive a detailed project investment breakdown."
         },
         {
           icon: <Users size={28} />,
@@ -210,7 +210,7 @@ const processContent = {
         {
           icon: <MessageSquare size={28} />,
           title: "First Step",
-          text: "Request a free in-home consultation to discuss your kitchen or bathroom layout and pricing."
+          text: "Request a private in-home consultation to discuss your kitchen or bathroom layout and pricing."
         },
         {
           icon: <Users size={28} />,
@@ -272,7 +272,7 @@ const processContent = {
         {
           icon: <Calendar size={28} />,
           title: "Initial Talk",
-          text: "Schedule a free consultation to evaluate your property's potential for expansion and get a pricing overview."
+          text: "Request a private consultation to evaluate your property's potential for expansion and get a pricing overview."
         },
         {
           icon: <Users size={28} />,
@@ -334,7 +334,7 @@ const processContent = {
         {
           icon: <Search size={28} />,
           title: "Assessment",
-          text: "Book a complimentary in-home consultation to measure your spaces and discuss premium flooring options."
+          text: "Request a private in-home consultation to measure your spaces and discuss premium flooring options."
         },
         {
           icon: <Users size={28} />,
@@ -455,7 +455,20 @@ const processContent = {
 
 const ProcessSteps = ({ serviceId }) => {
   // ADU / in-law suite projects follow the same phases as home additions.
-  const phases = processContent[serviceId === 'adu-in-law-suites' ? 'additions' : serviceId] || processContent.default;
+  const processKey = {
+    'adu-in-law-suites': 'additions',
+    'kitchen-remodeling-tampa-bay': 'kitchens-bathrooms',
+    'bathroom-remodeling-tampa-bay': 'kitchens-bathrooms',
+    'cabinet-installation': 'kitchens-bathrooms',
+    'kitchen-remodeling-clearwater': 'kitchens-bathrooms',
+    'bathroom-remodeling-clearwater': 'kitchens-bathrooms',
+    'kitchen-remodeling-clearwater-beach': 'kitchens-bathrooms',
+    'bathroom-remodeling-clearwater-beach': 'kitchens-bathrooms',
+    'condo-renovations': 'remodeling',
+    'condo-remodeling-clearwater': 'remodeling',
+    'condo-remodeling-clearwater-beach': 'remodeling',
+  }[serviceId] || serviceId;
+  const phases = processContent[processKey] || processContent.default;
 
   return (
     <section className="process-steps-section">

@@ -10,13 +10,21 @@ const EMOJI = /\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|\u{FE0F}|\u{200D}
 const FOOTER_LINE = /^(project|built by|size|location|client)\s*:/i;
 const HASHTAG_LINE = /^(#[\w-]+\s*)+$/;
 
+export function rewritePublicCopy(text = '') {
+  return String(text)
+    .replace(/free remodeling estimates?/gi, 'private consultation')
+    .replace(/free estimates?/gi, 'private consultation')
+    .replace(/free consultations?/gi, 'private consultation')
+    .replace(/\baffordable\s+/gi, '');
+}
+
 function cleanLine(line = '') {
-  return String(line)
+  return rewritePublicCopy(String(line)
     .replace(EMOJI, '')
     .replace(/\*\*|__|`/g, '')
     .replace(/(^|\s)#[A-Za-z][\w-]*/g, '$1')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim());
 }
 
 /**

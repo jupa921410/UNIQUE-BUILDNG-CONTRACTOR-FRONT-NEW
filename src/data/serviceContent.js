@@ -1,3 +1,5 @@
+import { cityServicePages } from './cityServicePages.js';
+
 export const serviceContent = [
   {
     id: 'bathroom-remodeling-tampa-bay',
@@ -134,7 +136,7 @@ For bathrooms, we create spa-like retreats that offer a sanctuary from the outsi
     subtitle: 'Kitchens, baths and built-ins',
     seoTitle: 'Cabinet Installation in Clearwater & Tampa Bay, FL | UBC',
     h1: 'Cabinet Installation in Clearwater & Tampa Bay, FL',
-    metaDesc: 'Cabinet installation for kitchens, bathrooms and built-ins in Clearwater & Tampa Bay by licensed contractor CBC1268844. Free consultation: (813) 523-7828.',
+    metaDesc: 'Cabinet installation for kitchens, bathrooms and built-ins in Clearwater & Tampa Bay by licensed contractor CBC1268844. Private consultation: (813) 523-7828.',
     desc: 'Cabinet installation for kitchens, bathrooms, laundry rooms and built-in storage across Clearwater and Tampa Bay, coordinated with counters, appliances and finishes.',
     fullDesc: `Cabinet installation is more than setting boxes on a wall. We start with the room as it will be used: door swings, appliance clearances, plumbing locations and the height of counters or vanities. Those measurements decide whether stock, semi-custom or custom cabinets will fit, and whether walls, floors or soffits need correction before the first cabinet is hung.
 
@@ -223,3 +225,5 @@ Transparency is at the core of our management philosophy. We provide regular upd
   },
 
 ];
+
+export const indexableServiceContent = [...serviceContent, ...cityServicePages];

@@ -1,3 +1,5 @@
+import { rewritePublicCopy } from './projectContent.js';
+
 const projectCities = {
   'dental-clinic-addition': 'dunedin-fl',
   'bathroom-remodel': 'st-petersburg-fl',
@@ -26,5 +28,10 @@ export function formatProjectLocation(location = '') {
   return clean.replace(/\s*,\s*/g, ', ').replace(/,?\s+FL$/i, ', FL');
 }
 export function normalizeProject(project) {
-  return { ...project, slug: portfolioSlug(project.slug), location: formatProjectLocation(project.location) };
+  return {
+    ...project,
+    slug: portfolioSlug(project.slug),
+    location: formatProjectLocation(project.location),
+    description: rewritePublicCopy(project.description || ''),
+  };
 }

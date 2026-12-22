@@ -1,7 +1,7 @@
-import { serviceContent } from '../src/data/serviceContent.js';
+import { indexableServiceContent, serviceContent } from '../src/data/serviceContent.js';
 import { confirmedServiceAreas, serviceSeoData } from '../src/data/serviceSeoData.js';
 
-export { serviceContent };
+export { indexableServiceContent, serviceContent };
 
 const escapeHtml = (value = '') => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -35,7 +35,7 @@ export function serviceHtml(template, service, siteUrl) {
       '@context': 'https://schema.org', '@type': 'Service',
       name: service.title, description: service.desc, url: canonical,
       provider: { '@id': siteUrl + '/#business' },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Tampa Bay, Florida' },
+      areaServed: { '@type': service.areaServed ? 'City' : 'AdministrativeArea', name: service.areaServed || 'Tampa Bay, Florida' },
       serviceType: service.title,
     },
     {
@@ -50,9 +50,9 @@ export function serviceHtml(template, service, siteUrl) {
     '<h1>' + escapeHtml(service.h1 || service.title) + '</h1><p>' + escapeHtml(service.subtitle) + '</p>' +
     service.fullDesc.split('\n\n').map(p => '<p>' + escapeHtml(p) + '</p>').join('') +
     '<h2>Key Features</h2><ul>' + service.highlights.map(h => '<li>' + escapeHtml(h) + '</li>').join('') + '</ul>' +
-    '<h2>' + escapeHtml(service.title) + ' Across Tampa Bay</h2><p>' + escapeHtml(seo.intro) + '</p>' +
+    '<h2>' + escapeHtml(service.areaHeading || (service.title + ' Across Tampa Bay')) + '</h2><p>' + escapeHtml(seo.intro) + '</p>' +
     '<p>Unique Building Contractors is a Florida Certified Building Contractor (CBC1268844) serving ' +
-    escapeHtml(confirmedServiceAreas.join(', ')) + ' and surrounding Tampa Bay communities.</p>' +
+    escapeHtml(service.areaServed || (confirmedServiceAreas.join(', ') + ' and surrounding Tampa Bay communities')) + '.</p>' +
     '<h2>Frequently Asked Questions</h2>' + seo.faqs.map(({ question, answer }) =>
       '<details><summary>' + escapeHtml(question) + '</summary><p>' + escapeHtml(answer) + '</p></details>').join('') +
     '<nav aria-label="Related services">' +
@@ -60,7 +60,7 @@ export function serviceHtml(template, service, siteUrl) {
     '<a href="/portfolio">View related projects</a>' +
     serviceContent.filter(item => item.id !== service.id).slice(0, 3).map(item =>
       '<a href="/services/' + escapeHtml(item.id) + '">' + escapeHtml(item.title) + '</a>').join('') + '</nav>' +
-    '<h2>Contact Unique Building Contractors</h2><a href="/contact">Request a Remodeling Consultation</a> <a href="tel:+18135237828">(813) 523-7828</a> ' +
+    '<h2>Contact Unique Building Contractors</h2><a href="/contact">Request a private consultation</a> <a href="tel:+18135237828">(813) 523-7828</a> ' +
     '<a href="mailto:sales@uniquebuildingcontractors.com">sales@uniquebuildingcontractors.com</a></article>';
   return html.replace('</head>', '<script id="ubc-service-schema" type="application/ld+json">' +
     JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>\n</head>')

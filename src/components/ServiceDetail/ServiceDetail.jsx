@@ -138,7 +138,7 @@ export default function ServiceDetail() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.8 }}
                 >
-                  Get a Free Quote
+                  Request a Private Consultation
                   <ArrowRight size={20} />
                 </motion.a>
               </motion.div>

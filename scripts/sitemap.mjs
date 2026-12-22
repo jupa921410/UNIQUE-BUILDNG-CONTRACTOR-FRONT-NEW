@@ -1,10 +1,12 @@
 import { PHASE1_CITIES } from '../src/data/serviceAreasData.js';
 import { blogPosts } from '../src/data/blogPosts.js';
+import { cityServicePages } from '../src/data/cityServicePages.js';
 
 const CORE_LASTMOD = '2026-11-30';
 export const staticUrls = [
   { path: '/services/bathroom-remodeling-tampa-bay' },
   { path: '/services/kitchen-remodeling-tampa-bay' },
+  ...cityServicePages.map(({ id }) => ({ path: `/services/${id}`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' })),
   { path: '/financing', lastmod: CORE_LASTMOD, changefreq: 'monthly', priority: '0.7' },
   { path: '/blog', lastmod: CORE_LASTMOD },
   ...blogPosts.map(post => ({ path: `/blog/${post.slug}`, lastmod: post.date })),

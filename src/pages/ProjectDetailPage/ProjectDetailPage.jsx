@@ -475,7 +475,7 @@ export default function ProjectDetailPage() {
                 with the same level of craftsmanship and attention to detail.
               </p>
               <a href="/#contact" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                Get a Free Quote <ArrowUpRight size={18} />
+                Request a Private Consultation <ArrowUpRight size={18} />
               </a>
             </div>
 
